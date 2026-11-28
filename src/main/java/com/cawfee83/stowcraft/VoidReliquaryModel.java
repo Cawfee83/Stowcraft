@@ -50,10 +50,12 @@ public final class VoidReliquaryModel {
         partdefinition.addOrReplaceChild("runes", CubeListBuilder.create()
 		.texOffs(0, 64).addBox(-3.0F, -12.0F, -6.15F, 6.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 64).addBox(-3.0F, -12.0F, 5.15F, 6.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(0, 88).addBox(-6.15F, -12.0F, -3.0F, 1.0F, 6.0F, 6.0F, new CubeDeformation(0.0F))
-		.texOffs(0, 88).addBox(5.15F, -12.0F, -3.0F, 1.0F, 6.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
+		, PartPose.offset(0.0F, 24.0F, 0.0F));
 
-		PartDefinition lid = partdefinition.addOrReplaceChild("lid", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
+		PartDefinition runeRoot = partdefinition.getChild("runes");
+        runeRoot.addOrReplaceChild("left_rune", CubeListBuilder.create().texOffs(0, 64).addBox(-3F,-12F,-6.15F,6F,6F,1F), PartPose.offsetAndRotation(0F,0F,0F,(float)0,(float)Math.PI/2F,0F));
+        runeRoot.addOrReplaceChild("right_rune", CubeListBuilder.create().texOffs(0, 64).addBox(-3F,-12F,-6.15F,6F,6F,1F), PartPose.offsetAndRotation(0F,0F,0F,0F,-(float)Math.PI/2F,0F));
+        PartDefinition lid = partdefinition.addOrReplaceChild("lid", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
 
 		PartDefinition crown_front_left = lid.addOrReplaceChild("crown_front_left", CubeListBuilder.create().texOffs(32, 64).addBox(-3.5F, -1.45F, -3.5F, 7.0F, 3.0F, 7.0F, new CubeDeformation(-0.05F))
 		.texOffs(64, 64).addBox(-2.0F, -2.0F, -3.0F, 5.0F, 1.0F, 5.0F, new CubeDeformation(-0.05F)), PartPose.offset(-3.5F, -14.0F, -3.5F));
