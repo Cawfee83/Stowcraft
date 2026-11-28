@@ -27,7 +27,9 @@ public final class VoidReliquaryRenderer implements BlockEntityRenderer<VoidReli
         model.setOpenness(chest.getOpenNess(partialTick));
         model.render(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(new ResourceLocation(Stowcraft.MODID, "textures/block/" + net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(chest.getBlockState().getBlock()).getPath() + ".png"))), light, overlay);
 
-        // Stationary inset nameplate: y 10.5..12.5, on the -Z front face.
+        model.renderRunes(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(new ResourceLocation(Stowcraft.MODID, "textures/block/" + net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(chest.getBlockState().getBlock()).getPath() + ".png"))), 0x00F000F0, overlay);
+
+        // Stationary inset nameplate on the front face.
         String label = chest.getLabel();
         if (!label.isEmpty()) {
             var font = Minecraft.getInstance().font;

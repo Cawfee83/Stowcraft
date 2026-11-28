@@ -24,6 +24,15 @@ public final class VoidReliquaryBlock extends StowcraftContainerBlock {
         return Block.box(0.05, 0, 0.05, 15.95, 15.95, 15.95);
     }
 
+    @Override public void animateTick(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (random.nextInt(5) == 0) {
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.PORTAL,
+                pos.getX() + 0.25D + random.nextDouble() * 0.5D,
+                pos.getY() + 0.8D, pos.getZ() + 0.25D + random.nextDouble() * 0.5D,
+                (random.nextDouble() - 0.5D) * 0.2D, 0.1D, (random.nextDouble() - 0.5D) * 0.2D);
+        }
+    }
+
     @Override public float getDestroyProgress(BlockState state,
             net.minecraft.world.entity.player.Player player,
             net.minecraft.world.level.BlockGetter level, BlockPos pos) {

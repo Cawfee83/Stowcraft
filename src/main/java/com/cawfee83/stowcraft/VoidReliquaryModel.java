@@ -7,6 +7,7 @@ public final class VoidReliquaryModel {
 	// This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation(Stowcraft.MODID, "void_reliquary"), "main");
 	private final ModelPart base;
+    private final ModelPart runes;
 	private final ModelPart lid;
 	private final ModelPart crown_front_left;
 	private final ModelPart crown_front_right;
@@ -15,6 +16,7 @@ public final class VoidReliquaryModel {
 
 	public VoidReliquaryModel(ModelPart root) {
 		this.base = root.getChild("base");
+        this.runes = root.getChild("runes");
 		this.lid = root.getChild("lid");
 		this.crown_front_left = this.lid.getChild("crown_front_left");
 		this.crown_front_right = this.lid.getChild("crown_front_right");
@@ -44,7 +46,8 @@ public final class VoidReliquaryModel {
 		.texOffs(76, 32).addBox(-8.0F, -4.0F, 5.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
 		.texOffs(76, 32).addBox(5.0F, -4.0F, 5.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
 		.texOffs(76, 32).addBox(5.0F, -4.0F, -8.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
-		.texOffs(88, 32).addBox(-4.0F, -5.5F, -6.25F, 8.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
+		.texOffs(88, 32).addBox(-4.0F, -5.5F, -6.25F, 8.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))), PartPose.offset(0.0F, 24.0F, 0.0F));
+        partdefinition.addOrReplaceChild("runes", CubeListBuilder.create()
 		.texOffs(0, 64).addBox(-3.0F, -12.0F, -6.15F, 6.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 64).addBox(-3.0F, -12.0F, 5.15F, 6.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 88).addBox(-6.15F, -12.0F, -3.0F, 1.0F, 6.0F, 6.0F, new CubeDeformation(0.0F))
@@ -70,5 +73,6 @@ public final class VoidReliquaryModel {
 
  public void setOpenness(float openness) { float e=openness*openness*(3F-2F*openness); move(crown_front_left,-1,-1,e); move(crown_front_right,1,-1,e); move(crown_back_left,-1,1,e); move(crown_back_right,1,1,e); }
  private static void move(ModelPart part,int x,int z,float e) { part.x=x*(3.5F+3F*e); part.z=z*(3.5F+3F*e); part.y=-14F-3F*e; }
+ public void renderRunes(PoseStack pose, VertexConsumer consumer, int light, int overlay) { runes.render(pose, consumer, light, overlay); }
  public void render(PoseStack pose, VertexConsumer consumer,int light,int overlay) { base.render(pose,consumer,light,overlay); lid.render(pose,consumer,light,overlay); }
 }
