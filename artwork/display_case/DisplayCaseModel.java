@@ -18,14 +18,13 @@ public class display_case<T extends Entity> extends EntityModel<T> {
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition lid = partdefinition.addOrReplaceChild("lid", CubeListBuilder.create().texOffs(32, 19).addBox(-8.0F, -0.95F, -15.45F, 16.0F, 1.0F, 1.0F, new CubeDeformation(-0.05F))
-		.texOffs(32, 19).addBox(-8.0F, -0.95F, -0.45F, 16.0F, 1.0F, 1.0F, new CubeDeformation(-0.05F))
-		.texOffs(67, 19).addBox(-8.0F, -0.95F, -14.45F, 1.0F, 1.0F, 14.0F, new CubeDeformation(-0.05F))
-		.texOffs(67, 19).addBox(7.0F, -0.95F, -14.45F, 1.0F, 1.0F, 14.0F, new CubeDeformation(-0.05F))
+		PartDefinition lid = partdefinition.addOrReplaceChild("lid", CubeListBuilder.create().texOffs(32, 19).addBox(-8.0F, -0.95F, -15.45F, 16.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+		.texOffs(32, 19).addBox(-8.0F, -0.95F, -0.45F, 16.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+		.texOffs(67, 19).addBox(-8.0F, -0.95F, -14.45F, 1.0F, 1.0F, 14.0F, new CubeDeformation(0.0F))
+		.texOffs(67, 19).addBox(7.0F, -0.95F, -14.45F, 1.0F, 1.0F, 14.0F, new CubeDeformation(0.0F))
 		.texOffs(1, 48).addBox(-7.0F, -0.95F, -14.45F, 14.0F, 1.0F, 14.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 9.05F, 7.45F));
 
-		PartDefinition base = partdefinition.addOrReplaceChild("base", CubeListBuilder.create().texOffs(1, 1).addBox(-8.0F, -1.0F, -8.0F, 16.0F, 1.0F, 16.0F, new CubeDeformation(-0.05F))
-		.texOffs(66, 1).addBox(-7.95F, -14.95F, -7.95F, 1.0F, 14.0F, 1.0F, new CubeDeformation(0.0F))
+		PartDefinition base = partdefinition.addOrReplaceChild("base", CubeListBuilder.create().texOffs(66, 1).addBox(-7.95F, -14.95F, -7.95F, 1.0F, 14.0F, 1.0F, new CubeDeformation(0.0F))
 		.texOffs(66, 1).addBox(6.95F, -14.95F, -7.95F, 1.0F, 14.0F, 1.0F, new CubeDeformation(0.0F))
 		.texOffs(66, 1).addBox(-7.95F, -14.95F, 6.95F, 1.0F, 14.0F, 1.0F, new CubeDeformation(0.0F))
 		.texOffs(66, 1).addBox(6.95F, -14.95F, 6.95F, 1.0F, 14.0F, 1.0F, new CubeDeformation(0.0F))
@@ -33,7 +32,12 @@ public class display_case<T extends Entity> extends EntityModel<T> {
 		.texOffs(71, 1).addBox(-7.0F, -14.95F, 6.45F, 14.0F, 14.0F, 1.0F, new CubeDeformation(0.0F))
 		.texOffs(1, 19).addBox(-7.45F, -14.95F, -7.0F, 1.0F, 14.0F, 14.0F, new CubeDeformation(0.0F))
 		.texOffs(1, 19).addBox(6.45F, -14.95F, -7.0F, 1.0F, 14.0F, 14.0F, new CubeDeformation(0.0F))
-		.texOffs(58, 48).addBox(-5.0F, -3.0F, -7.5F, 10.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
+		.texOffs(58, 48).addBox(-5.0F, -3.0F, -7.5F, 10.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
+		.texOffs(1, 48).addBox(-7.0F, -1.05F, -7.0F, 14.0F, 1.0F, 14.0F, new CubeDeformation(0.0F))
+		.texOffs(67, 19).addBox(7.0F, -1.05F, -7.0F, 1.0F, 1.0F, 14.0F, new CubeDeformation(0.0F))
+		.texOffs(67, 19).addBox(-8.0F, -1.05F, -7.0F, 1.0F, 1.0F, 14.0F, new CubeDeformation(0.0F))
+		.texOffs(32, 19).addBox(-8.0F, -1.05F, 7.0F, 16.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+		.texOffs(32, 19).addBox(-8.0F, -1.05F, -8.0F, 16.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
 
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}
