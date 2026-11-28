@@ -47,22 +47,22 @@ public final class VoidReliquaryModel {
 		.texOffs(88, 32).addBox(-4.0F, -5.5F, -6.25F, 8.0F, 2.0F, 1.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 64).addBox(-3.0F, -12.0F, -6.15F, 6.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 64).addBox(-3.0F, -12.0F, 5.15F, 6.0F, 6.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(16, 64).addBox(-6.15F, -12.0F, -3.0F, 1.0F, 6.0F, 6.0F, new CubeDeformation(0.0F))
-		.texOffs(16, 64).addBox(5.15F, -12.0F, -3.0F, 1.0F, 6.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
+		.texOffs(0, 88).addBox(-6.15F, -12.0F, -3.0F, 1.0F, 6.0F, 6.0F, new CubeDeformation(0.0F))
+		.texOffs(0, 88).addBox(5.15F, -12.0F, -3.0F, 1.0F, 6.0F, 6.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
 
 		PartDefinition lid = partdefinition.addOrReplaceChild("lid", CubeListBuilder.create(), PartPose.offset(0.0F, 24.0F, 0.0F));
 
 		PartDefinition crown_front_left = lid.addOrReplaceChild("crown_front_left", CubeListBuilder.create().texOffs(32, 64).addBox(-3.5F, -1.45F, -3.5F, 7.0F, 3.0F, 7.0F, new CubeDeformation(-0.05F))
-		.texOffs(64, 64).addBox(-2.0F, -2.4F, -3.0F, 5.0F, 1.0F, 5.0F, new CubeDeformation(-0.05F)), PartPose.offset(-3.5F, -14.0F, -3.5F));
+		.texOffs(64, 64).addBox(-2.0F, -2.0F, -3.0F, 5.0F, 1.0F, 5.0F, new CubeDeformation(-0.05F)), PartPose.offset(-3.5F, -14.0F, -3.5F));
 
 		PartDefinition crown_front_right = lid.addOrReplaceChild("crown_front_right", CubeListBuilder.create().texOffs(32, 64).addBox(-3.5F, -1.45F, -3.5F, 7.0F, 3.0F, 7.0F, new CubeDeformation(-0.05F))
-		.texOffs(64, 64).addBox(-3.0F, -2.4F, -3.0F, 5.0F, 1.0F, 5.0F, new CubeDeformation(-0.05F)), PartPose.offset(3.5F, -14.0F, -3.5F));
+		.texOffs(64, 64).addBox(-3.0F, -2.0F, -3.0F, 5.0F, 1.0F, 5.0F, new CubeDeformation(-0.05F)), PartPose.offset(3.5F, -14.0F, -3.5F));
 
 		PartDefinition crown_back_left = lid.addOrReplaceChild("crown_back_left", CubeListBuilder.create().texOffs(32, 64).addBox(-3.5F, -1.45F, -3.5F, 7.0F, 3.0F, 7.0F, new CubeDeformation(-0.05F))
-		.texOffs(64, 64).addBox(-2.0F, -2.4F, -2.0F, 5.0F, 1.0F, 5.0F, new CubeDeformation(-0.05F)), PartPose.offset(-3.5F, -14.0F, 3.5F));
+		.texOffs(64, 64).addBox(-2.0F, -2.0F, -2.0F, 5.0F, 1.0F, 5.0F, new CubeDeformation(-0.05F)), PartPose.offset(-3.5F, -14.0F, 3.5F));
 
 		PartDefinition crown_back_right = lid.addOrReplaceChild("crown_back_right", CubeListBuilder.create().texOffs(32, 64).addBox(-3.5F, -1.45F, -3.5F, 7.0F, 3.0F, 7.0F, new CubeDeformation(-0.05F))
-		.texOffs(64, 64).addBox(-3.0F, -2.4F, -2.0F, 5.0F, 1.0F, 5.0F, new CubeDeformation(-0.05F)), PartPose.offset(3.5F, -14.0F, 3.5F));
+		.texOffs(64, 64).addBox(-3.0F, -2.0F, -2.0F, 5.0F, 1.0F, 5.0F, new CubeDeformation(-0.05F)), PartPose.offset(3.5F, -14.0F, 3.5F));
 
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}
