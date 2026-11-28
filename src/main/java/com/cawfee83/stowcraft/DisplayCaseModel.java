@@ -53,8 +53,8 @@ public final class DisplayCaseModel {
         frameBase.render(pose,vertex,light,overlay);
         frameLid.render(pose,vertex,light,overlay);
     }
-    public void renderGlass(PoseStack pose, VertexConsumer vertex, int light, int overlay) {
-        glassBase.render(pose,vertex,light,overlay);
-        glassLid.render(pose,vertex,light,overlay);
+    public void renderGlass(PoseStack pose, VertexConsumer vertex, int light, int overlay, float red, float green, float blue) {
+        glassBase.render(pose,vertex,light,overlay,red,green,blue,1F);
+        glassLid.render(pose,vertex,light,overlay,red,green,blue,1F);
     }
 }

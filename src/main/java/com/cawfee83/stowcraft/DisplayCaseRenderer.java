@@ -41,7 +41,9 @@ public final class DisplayCaseRenderer implements BlockEntityRenderer<DisplayCas
                     light,overlay,pose,buffer,0);
             pose.popPose();
         }
-        model.renderGlass(pose,buffer.getBuffer(RenderType.entityTranslucent(tex)),light,overlay);
+        float[] tint = entity.getGlassColor() < 0 ? new float[]{1F,1F,1F}
+                : net.minecraft.world.item.DyeColor.byId(entity.getGlassColor()).getTextureDiffuseColors();
+        model.renderGlass(pose,buffer.getBuffer(RenderType.entityTranslucent(tex)),light,overlay,tint[0],tint[1],tint[2]);
         String label = entity.getLabel();
         if (!label.isEmpty()) {
             var font = Minecraft.getInstance().font;

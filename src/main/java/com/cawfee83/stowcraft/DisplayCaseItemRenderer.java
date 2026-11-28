@@ -15,7 +15,9 @@ public final class DisplayCaseItemRenderer extends BlockEntityWithoutLevelRender
     @Override public void renderByItem(ItemStack stack, ItemTransforms.TransformType transform,
                                       PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
         var state = ((net.minecraft.world.item.BlockItem)stack.getItem()).getBlock().defaultBlockState();
-        Minecraft.getInstance().getBlockEntityRenderDispatcher().renderItem(
-                new DisplayCaseBlockEntity(BlockPos.ZERO,state),pose,buffer,light,overlay);
+        var entity = new DisplayCaseBlockEntity(BlockPos.ZERO,state);
+        var tag = stack.getTagElement("BlockEntityTag");
+        if (tag != null && tag.contains("GlassColor",99)) entity.setGlassColor(tag.getInt("GlassColor"));
+        Minecraft.getInstance().getBlockEntityRenderDispatcher().renderItem(entity,pose,buffer,light,overlay);
     }
 }
