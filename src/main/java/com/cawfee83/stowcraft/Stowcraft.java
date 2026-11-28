@@ -337,6 +337,37 @@ public class Stowcraft {
             BLOCK_ENTITIES.register("fortress_chest", () -> BlockEntityType.Builder.of(
                     FortressChestBlockEntity::new, FORTRESS_NETHER_BRICK.get(), FORTRESS_RED_NETHER_BRICK.get(), FORTRESS_POLISHED_BLACKSTONE_BRICK.get(), FORTRESS_GILDED_BLACKSTONE.get()).build(null));
 
+    public static final java.util.List<RegistryObject<Block>> VOID_RELIQUARYS = new java.util.ArrayList<>();
+    static {
+        for (String mineral : new String[]{"end_stone", "purpur", "obsidian", "crying_obsidian"}) {
+            String name = mineral + "_reliquary";
+            RegistryObject<Block> block = BLOCKS.register(name, () -> new VoidReliquaryBlock(
+                    BlockBehaviour.Properties.of(Material.STONE).strength(3.5F, 6.0F)
+                            .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.STONE)
+                            .noOcclusion()));
+            VOID_RELIQUARYS.add(block);
+            ITEMS.register(name, () -> new BlockItem(block.get(),
+                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                @Override
+                public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                    consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                        private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                        @Override
+                        public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                            if (renderer == null) renderer = new VoidReliquaryItemRenderer();
+                            return renderer;
+                        }
+                    });
+                }
+            });
+        }
+    }
+    public static final RegistryObject<BlockEntityType<VoidReliquaryBlockEntity>> VOID_RELIQUARY_ENTITY =
+            BLOCK_ENTITIES.register("void_reliquary", () -> BlockEntityType.Builder.of(
+                    VoidReliquaryBlockEntity::new,
+                    VOID_RELIQUARYS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
+
     public static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, MODID);
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<SatchelMenu>> SATCHEL_MENU = MENUS.register("satchel", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(SatchelMenu::new));
 

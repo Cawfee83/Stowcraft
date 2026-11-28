@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "ICI",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:end_stone"
+    },
+    "I": {
+      "item": "minecraft:ender_pearl"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "item": "stowcraft:end_stone_reliquary",
+    "count": 1
+  }
+}
