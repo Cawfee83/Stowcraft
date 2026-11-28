@@ -6,7 +6,7 @@ import net.minecraft.client.model.geom.*;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 
-/** Faithful 15-cube approved Blockbench export, split by render pass. */
+/** Faithful 19-cube approved Blockbench export, split by render pass. */
 public final class DisplayCaseModel {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
             new ResourceLocation(Stowcraft.MODID, "display_case"), "main");
@@ -19,16 +19,19 @@ public final class DisplayCaseModel {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("frame_lid", CubeListBuilder.create()
-            .texOffs(32,19).addBox(-8F,-.95F,-15.45F,16F,1F,1F,new CubeDeformation(-.05F))
-            .texOffs(32,19).addBox(-8F,-.95F,-.45F,16F,1F,1F,new CubeDeformation(-.05F))
-            .texOffs(67,19).addBox(-8F,-.95F,-14.45F,1F,1F,14F,new CubeDeformation(-.05F))
-            .texOffs(67,19).addBox(7F,-.95F,-14.45F,1F,1F,14F,new CubeDeformation(-.05F)),
+            .texOffs(32,19).addBox(-7.95F,-.95F,-15.4F,15.9F,1F,.95F)
+            .texOffs(32,19).addBox(-7.95F,-.95F,-.45F,15.9F,1F,.95F)
+            .texOffs(67,19).addBox(-7.95F,-.95F,-14.45F,.95F,1F,14F)
+            .texOffs(67,19).addBox(7F,-.95F,-14.45F,.95F,1F,14F),
             PartPose.offset(0F,9.05F,7.45F));
         root.addOrReplaceChild("glass_lid", CubeListBuilder.create()
             .texOffs(1,48).addBox(-7F,-.95F,-14.45F,14F,1F,14F,new CubeDeformation(0F)),
             PartPose.offset(0F,9.05F,7.45F));
         root.addOrReplaceChild("frame_base", CubeListBuilder.create()
-            .texOffs(1,1).addBox(-8F,-1F,-8F,16F,1F,16F,new CubeDeformation(-.05F))
+            .texOffs(32,19).addBox(-7.95F,-1.05F,-7.95F,15.9F,1F,.95F)
+            .texOffs(32,19).addBox(-7.95F,-1.05F,7F,15.9F,1F,.95F)
+            .texOffs(67,19).addBox(-7.95F,-1.05F,-7F,.95F,1F,14F)
+            .texOffs(67,19).addBox(7F,-1.05F,-7F,.95F,1F,14F)
             .texOffs(66,1).addBox(-7.95F,-14.95F,-7.95F,1F,14F,1F,new CubeDeformation(0F))
             .texOffs(66,1).addBox(6.95F,-14.95F,-7.95F,1F,14F,1F,new CubeDeformation(0F))
             .texOffs(66,1).addBox(-7.95F,-14.95F,6.95F,1F,14F,1F,new CubeDeformation(0F))
@@ -36,6 +39,7 @@ public final class DisplayCaseModel {
             .texOffs(58,48).addBox(-5F,-3F,-7.5F,10F,2F,1F,new CubeDeformation(0F)),
             PartPose.offset(0F,24F,0F));
         root.addOrReplaceChild("glass_base", CubeListBuilder.create()
+            .texOffs(1,48).addBox(-7F,-1.05F,-7F,14F,1F,14F)
             .texOffs(71,1).addBox(-7F,-14.95F,-7.45F,14F,14F,1F,new CubeDeformation(0F))
             .texOffs(71,1).addBox(-7F,-14.95F,6.45F,14F,14F,1F,new CubeDeformation(0F))
             .texOffs(1,19).addBox(-7.45F,-14.95F,-7F,1F,14F,14F,new CubeDeformation(0F))
@@ -53,8 +57,8 @@ public final class DisplayCaseModel {
         frameBase.render(pose,vertex,light,overlay);
         frameLid.render(pose,vertex,light,overlay);
     }
-    public void renderGlass(PoseStack pose, VertexConsumer vertex, int light, int overlay) {
-        glassBase.render(pose,vertex,light,overlay);
-        glassLid.render(pose,vertex,light,overlay);
+    public void renderGlass(PoseStack pose, VertexConsumer vertex, int light, int overlay, float red, float green, float blue) {
+        glassBase.render(pose,vertex,light,overlay,red,green,blue,1F);
+        glassLid.render(pose,vertex,light,overlay,red,green,blue,1F);
     }
 }

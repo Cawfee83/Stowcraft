@@ -11,6 +11,12 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** The sample is never part of the 27 real slots or exposed to automation. */
 public final class DisplayCaseBlockEntity extends StowcraftContainerBlockEntity {
+    private int glassColor = -1;
+    public int getGlassColor() { return glassColor; }
+    public void setGlassColor(int color) {
+        glassColor = color >= 0 && color < 16 ? color : -1;
+        sync();
+    }
     private ItemStack display = ItemStack.EMPTY;
     private boolean rotating;
     private float angle;
@@ -92,6 +98,8 @@ public final class DisplayCaseBlockEntity extends StowcraftContainerBlockEntity 
     }
 
     private void readDisplay(CompoundTag tag) {
+        glassColor = tag.contains("GlassColor", 99) ? tag.getInt("GlassColor") : -1;
+        if (glassColor < 0 || glassColor > 15) glassColor = -1;
         display = tag.contains("DisplayItem", 10) ? ItemStack.of(tag.getCompound("DisplayItem")) : ItemStack.EMPTY;
         if (!display.isEmpty()) display.setCount(1);
         rotating = tag.getBoolean("DisplayRotating");
@@ -101,6 +109,7 @@ public final class DisplayCaseBlockEntity extends StowcraftContainerBlockEntity 
     }
     private void writeDisplay(CompoundTag tag) {
         // Persist the resting orientation separately from the running spin phase.
+        tag.putInt("GlassColor", glassColor);
         tag.putBoolean("DisplayRotating", rotating);
         tag.putFloat("DisplayAngle", angle);
         tag.putFloat("DisplaySpinAngle", rotationAnchorAngle);
