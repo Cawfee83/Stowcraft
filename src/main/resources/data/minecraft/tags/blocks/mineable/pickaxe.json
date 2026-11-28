@@ -20,6 +20,10 @@
     "stowcraft:fortress_nether_brick",
     "stowcraft:fortress_red_nether_brick",
     "stowcraft:fortress_polished_blackstone_brick",
-    "stowcraft:fortress_gilded_blackstone"
+    "stowcraft:fortress_gilded_blackstone",
+    "stowcraft:end_stone_reliquary",
+    "stowcraft:purpur_reliquary",
+    "stowcraft:obsidian_reliquary",
+    "stowcraft:crying_obsidian_reliquary"
   ]
 }

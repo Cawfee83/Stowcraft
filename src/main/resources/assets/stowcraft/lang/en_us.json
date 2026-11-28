@@ -28,5 +28,9 @@
   "container.stowcraft.fortress_nether_brick": "Nether Brick Fortress Chest",
   "block.stowcraft.fortress_red_nether_brick": "Red Nether Fortress Chest",
   "block.stowcraft.fortress_polished_blackstone_brick": "Blackstone Fortress Chest",
-  "block.stowcraft.fortress_gilded_blackstone": "Gilded Fortress Chest"
+  "block.stowcraft.fortress_gilded_blackstone": "Gilded Fortress Chest",
+  "block.stowcraft.end_stone_reliquary": "End Stone Void Reliquary",
+  "block.stowcraft.purpur_reliquary": "Purpur Void Reliquary",
+  "block.stowcraft.obsidian_reliquary": "Obsidian Void Reliquary",
+  "block.stowcraft.crying_obsidian_reliquary": "Crying Obsidian Void Reliquary"
 }
