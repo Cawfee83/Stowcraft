@@ -18,5 +18,5 @@ public final class VoidReliquaryBlockEntity extends StowcraftContainerBlockEntit
     @Override protected float soundPitch(net.minecraft.world.level.Level level) { return 0.6F; }
     @Override protected float soundVolume() { return 1.0F; }
     @Override protected SoundEvent openingSound() { return SoundEvents.ENDERMAN_TELEPORT; }
-    @Override protected SoundEvent closingSound() { return SoundEvents.ENDERMAN_TELEPORT; }
+    @Override protected SoundEvent closingSound() { return SoundEvents.ENDER_EYE_DEATH; }
 }
