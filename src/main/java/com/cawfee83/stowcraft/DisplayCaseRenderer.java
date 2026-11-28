@@ -43,11 +43,10 @@ public final class DisplayCaseRenderer implements BlockEntityRenderer<DisplayCas
         }
         float[] tint = entity.getGlassColor() < 0 ? new float[]{1F,1F,1F}
                 : net.minecraft.world.item.DyeColor.byId(entity.getGlassColor()).getTextureDiffuseColors();
-        if (entity.getGlassColor() >= 0) {
-            ResourceLocation white = new ResourceLocation(Stowcraft.MODID,"textures/block/display_case_tint.png");
-            model.renderGlassTint(pose,buffer.getBuffer(RenderType.entityTranslucent(white)),light,overlay,tint[0],tint[1],tint[2]);
-        }
-        model.renderGlass(pose,buffer.getBuffer(RenderType.entityTranslucent(tex)),light,overlay,1F,1F,1F);
+        // Finish the opaque frame and sample before submitting translucent glass.
+        if (buffer instanceof MultiBufferSource.BufferSource source) source.endBatch();
+        ResourceLocation glass = entity.getGlassColor() < 0 ? tex : DisplayCaseGlassTexture.filled(tex);
+        model.renderGlass(pose,buffer.getBuffer(RenderType.entityTranslucent(glass)),light,overlay,tint[0],tint[1],tint[2]);
         String label = entity.getLabel();
         if (!label.isEmpty()) {
             var font = Minecraft.getInstance().font;
