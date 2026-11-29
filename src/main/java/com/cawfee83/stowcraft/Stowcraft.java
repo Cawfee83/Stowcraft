@@ -1,6 +1,10 @@
 
 package com.cawfee83.stowcraft;
 
+import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestBlock;
+import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestBlockEntity;
+import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestItemRenderer;
+
 import com.cawfee83.stowcraft.cryo.snowbound.SnowboundChestBlock;
 import com.cawfee83.stowcraft.cryo.snowbound.SnowboundChestBlockEntity;
 import com.cawfee83.stowcraft.cryo.snowbound.SnowboundChestItemRenderer;
@@ -386,6 +390,36 @@ public class Stowcraft {
             BLOCK_ENTITIES.register("glacial_chest", () -> BlockEntityType.Builder.of(
                     GlacialChestBlockEntity::new,
                     GLACIAL_CHESTS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
+
+    public static final java.util.List<RegistryObject<Block>> AQUARIUM_CHESTS = new java.util.ArrayList<>();
+    static {
+        for (String name : new String[]{"aquarium_chest"}) {
+            RegistryObject<Block> block = BLOCKS.register(name, () -> new AquariumChestBlock(
+                    BlockBehaviour.Properties.of(Material.STONE).strength(2.5F, 6.0F)
+                            .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.GLASS)
+                            .noOcclusion()));
+            AQUARIUM_CHESTS.add(block);
+            ITEMS.register(name, () -> new BlockItem(block.get(),
+                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                @Override
+                public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                    consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                        private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                        @Override
+                        public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                            if (renderer == null) renderer = new AquariumChestItemRenderer();
+                            return renderer;
+                        }
+                    });
+                }
+            });
+        }
+    }
+    public static final RegistryObject<BlockEntityType<AquariumChestBlockEntity>> AQUARIUM_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("aquarium_chest", () -> BlockEntityType.Builder.of(
+                    AquariumChestBlockEntity::new,
+                    AQUARIUM_CHESTS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
 
     public static final java.util.List<RegistryObject<Block>> SNOWBOUND_CHESTS = new java.util.ArrayList<>();
