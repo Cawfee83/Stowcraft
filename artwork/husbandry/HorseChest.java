@@ -45,11 +45,11 @@ public final class HorseChestModel {
             .texOffs(72,115).addBox(10.65F,-3.65F,-9.5F,2F,3F,3F,new CubeDeformation(0F)),PartPose.offset(0F,28.15F,12F));
         PartDefinition head = lid.addOrReplaceChild("head",CubeListBuilder.create()
             .texOffs(84,115).addBox(-4.7F,-7.7F,-2F,9F,7F,8F,new CubeDeformation(0F))
-            .texOffs(120,115).addBox(-4.9F,-10.05F,-5F,10F,4F,8F,new CubeDeformation(0F))
+            .texOffs(120,115).addBox(-4.9F,-10.05F,-3.5F,10F,4F,8F,new CubeDeformation(0F))
             .texOffs(158,115).addBox(-4.4F,-9.15F,-7.1F,9F,6F,6F,new CubeDeformation(0F))
             .texOffs(190,115).addBox(-4.1F,-5.6F,-9.1F,8F,4F,5F,new CubeDeformation(0F))
             .texOffs(218,115).addBox(-3.5F,-2.85F,-7.65F,7F,2F,4F,new CubeDeformation(0F))
-            .texOffs(0,132).addBox(-2.1F,-11.6F,-2.5F,4F,2F,7F,new CubeDeformation(0F))
+            .texOffs(170,132).addBox(-2.1F,-11F,-6F,4F,2F,12F,new CubeDeformation(0F))
             .texOffs(24,132).addBox(-2.05F,-10F,5F,4F,8F,2F,new CubeDeformation(0F))
             .texOffs(38,132).addBox(-1.65F,-11.05F,-7.35F,3F,3F,2F,new CubeDeformation(0F))
             .texOffs(50,132).addBox(-4.58F,-5.15F,-7.8F,9F,1F,2F,new CubeDeformation(0F)),PartPose.offset(0F,-4.15F,-20F));
