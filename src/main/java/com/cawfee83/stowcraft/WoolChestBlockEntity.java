@@ -13,6 +13,7 @@ public class WoolChestBlockEntity extends StowcraftContainerBlockEntity {
     }
     @Override protected SoundEvent openingSound() { return Stowcraft.SATCHEL_OPEN.get(); }
     @Override protected SoundEvent closingSound() { return Stowcraft.SATCHEL_CLOSE.get(); }
+    @Override protected boolean soundsFollowLid() { return true; }
     private int woolColor = 0;
     public int getWoolColor() { return woolColor; }
     public void setWoolColor(int color) {
