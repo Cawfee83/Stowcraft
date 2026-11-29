@@ -2,6 +2,7 @@
 package com.cawfee83.stowcraft;
 import com.cawfee83.stowcraft.aquatic.coral.TubeCoralChestModel;
 import com.cawfee83.stowcraft.aquatic.coral.BrainCoralChestModel;
+import com.cawfee83.stowcraft.aquatic.coral.BubbleCoralChestModel;
 import com.cawfee83.stowcraft.aquatic.coral.CoralChestRenderer;
 import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamModel;
 import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamRenderer;
@@ -107,6 +108,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(SnowboundChestModel.LAYER_LOCATION, SnowboundChestModel::createBodyLayer);
         event.registerLayerDefinition(TubeCoralChestModel.LAYER_LOCATION, TubeCoralChestModel::createBodyLayer);
         event.registerLayerDefinition(BrainCoralChestModel.LAYER_LOCATION, BrainCoralChestModel::createBodyLayer);
+        event.registerLayerDefinition(BubbleCoralChestModel.LAYER_LOCATION, BubbleCoralChestModel::createBodyLayer);
         event.registerLayerDefinition(DisplayCaseModel.LAYER_LOCATION, DisplayCaseModel::createBodyLayer);
         event.registerLayerDefinition(VoidReliquaryModel.LAYER_LOCATION, VoidReliquaryModel::createBodyLayer);
         event.registerLayerDefinition(FortressChestModel.LAYER_LOCATION, FortressChestModel::createBodyLayer);
