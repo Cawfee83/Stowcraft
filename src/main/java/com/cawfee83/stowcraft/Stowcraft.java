@@ -1,6 +1,10 @@
 
 package com.cawfee83.stowcraft;
 
+import com.cawfee83.stowcraft.cryo.glacial.GlacialChestBlock;
+import com.cawfee83.stowcraft.cryo.glacial.GlacialChestBlockEntity;
+import com.cawfee83.stowcraft.cryo.glacial.GlacialChestItemRenderer;
+
 import com.cawfee83.stowcraft.husbandry.chicken.ChickenChestBlock;
 import com.cawfee83.stowcraft.husbandry.chicken.ChickenChestBlockEntity;
 import com.cawfee83.stowcraft.husbandry.chicken.ChickenChestItemRenderer;
@@ -347,6 +351,37 @@ public class Stowcraft {
             BLOCK_ENTITIES.register("mineral_chest", () -> BlockEntityType.Builder.of(
                     MineralChestBlockEntity::new,
                     MINERAL_CHESTS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
+
+    public static final java.util.List<RegistryObject<Block>> GLACIAL_CHESTS = new java.util.ArrayList<>();
+    static {
+        for (String mineral : new String[]{"ice", "packed_ice", "blue_ice"}) {
+            String name = mineral + "_glacial_chest";
+            RegistryObject<Block> block = BLOCKS.register(name, () -> new GlacialChestBlock(
+                    BlockBehaviour.Properties.of(Material.ICE).strength(2.0F, 6.0F)
+                            .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.GLASS)
+                            .noOcclusion()));
+            GLACIAL_CHESTS.add(block);
+            ITEMS.register(name, () -> new BlockItem(block.get(),
+                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                @Override
+                public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                    consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                        private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                        @Override
+                        public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                            if (renderer == null) renderer = new GlacialChestItemRenderer();
+                            return renderer;
+                        }
+                    });
+                }
+            });
+        }
+    }
+    public static final RegistryObject<BlockEntityType<GlacialChestBlockEntity>> GLACIAL_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("glacial_chest", () -> BlockEntityType.Builder.of(
+                    GlacialChestBlockEntity::new,
+                    GLACIAL_CHESTS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
 
     public static final java.util.List<RegistryObject<Block>> DISPLAY_CASES = new java.util.ArrayList<>();

@@ -1,6 +1,9 @@
 
 package com.cawfee83.stowcraft;
 
+import com.cawfee83.stowcraft.cryo.glacial.GlacialChestModel;
+import com.cawfee83.stowcraft.cryo.glacial.GlacialChestRenderer;
+
 import com.cawfee83.stowcraft.husbandry.chicken.ChickenChestModel;
 import com.cawfee83.stowcraft.husbandry.chicken.ChickenChestRenderer;
 import com.cawfee83.stowcraft.husbandry.pig.PigChestModel;
@@ -60,6 +63,7 @@ public class ClientModEvents {
         event.registerBlockEntityRenderer(Stowcraft.LOG_CHEST_ENTITY.get(), LogChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.METAL_CHEST_ENTITY.get(), MetalChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.MINERAL_CHEST_ENTITY.get(), MineralChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.GLACIAL_CHEST_ENTITY.get(), GlacialChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.DISPLAY_CASE_ENTITY.get(), DisplayCaseRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.VOID_RELIQUARY_ENTITY.get(), VoidReliquaryRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.FORTRESS_CHEST_ENTITY.get(), FortressChestRenderer::new);
@@ -79,6 +83,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(LogChestModel.LAYER_LOCATION, LogChestModel::createBodyLayer);
         event.registerLayerDefinition(MetalChestModel.LAYER_LOCATION, MetalChestModel::createBodyLayer);
         event.registerLayerDefinition(MineralChestModel.LAYER_LOCATION, MineralChestModel::createBodyLayer);
+        event.registerLayerDefinition(GlacialChestModel.LAYER_LOCATION, GlacialChestModel::createBodyLayer);
         event.registerLayerDefinition(DisplayCaseModel.LAYER_LOCATION, DisplayCaseModel::createBodyLayer);
         event.registerLayerDefinition(VoidReliquaryModel.LAYER_LOCATION, VoidReliquaryModel::createBodyLayer);
         event.registerLayerDefinition(FortressChestModel.LAYER_LOCATION, FortressChestModel::createBodyLayer);
