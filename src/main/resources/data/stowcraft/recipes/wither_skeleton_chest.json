@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WAW",
+    "LCL",
+    "WBW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:blackstone"
+    },
+    "A": {
+      "item": "minecraft:coal"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "B": {
+      "item": "minecraft:bone"
+    }
+  },
+  "result": {
+    "item": "stowcraft:wither_skeleton_chest",
+    "count": 1
+  }
+}
