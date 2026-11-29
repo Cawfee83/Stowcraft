@@ -3,11 +3,11 @@
   "pattern": [
     "GFG",
     "GCG",
-    "PSP"
+    "KSK"
   ],
   "key": {
     "G": {
-      "item": "minecraft:glass"
+      "item": "minecraft:glass_pane"
     },
     "F": {
       "item": "minecraft:tropical_fish_bucket"
@@ -15,8 +15,8 @@
     "C": {
       "item": "minecraft:chest"
     },
-    "P": {
-      "item": "minecraft:dark_prismarine"
+    "K": {
+      "item": "minecraft:kelp"
     },
     "S": {
       "item": "minecraft:sand"
