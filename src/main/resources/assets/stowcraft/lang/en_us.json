@@ -61,5 +61,7 @@
   "block.stowcraft.cat_chest": "Cat Chest",
   "container.stowcraft.cat_chest": "Cat Chest",
   "block.stowcraft.fox_chest": "Fox Chest",
-  "container.stowcraft.fox_chest": "Fox Chest"
+  "container.stowcraft.fox_chest": "Fox Chest",
+  "block.stowcraft.rabbit_chest": "Rabbit Chest",
+  "container.stowcraft.rabbit_chest": "Rabbit Chest"
 }

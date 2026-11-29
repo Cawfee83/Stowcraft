@@ -1,5 +1,10 @@
 
 package com.cawfee83.stowcraft;
+import com.cawfee83.stowcraft.husbandry.rabbit.RabbitChestBlock;
+import com.cawfee83.stowcraft.husbandry.rabbit.RabbitChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.rabbit.RabbitChestItemRenderer;
+import com.cawfee83.stowcraft.husbandry.rabbit.RabbitChestMenu;
+import com.cawfee83.stowcraft.husbandry.rabbit.RabbitChestNetwork;
 import com.cawfee83.stowcraft.husbandry.fox.FoxChestBlock;
 import com.cawfee83.stowcraft.husbandry.fox.FoxChestBlockEntity;
 import com.cawfee83.stowcraft.husbandry.fox.FoxChestItemRenderer;
@@ -283,6 +288,40 @@ public class Stowcraft {
                     () -> BlockEntityType.Builder.of(
                             FoxChestBlockEntity::new,
                             FOX_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> RABBIT_CHEST =
+            BLOCKS.register("rabbit_chest",
+                    () -> new RabbitChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> RABBIT_CHEST_ITEM =
+            ITEMS.register("rabbit_chest",
+                    () -> new BlockItem(
+                            RABBIT_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new RabbitChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<RabbitChestBlockEntity>>
+            RABBIT_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("rabbit_chest",
+                    () -> BlockEntityType.Builder.of(
+                            RabbitChestBlockEntity::new,
+                            RABBIT_CHEST.get()
                     ).build(null));
 
     public static final RegistryObject<Block> PIG_CHEST =
@@ -834,6 +873,7 @@ public class Stowcraft {
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<AquariumChestMenu>> AQUARIUM_CHEST_MENU = MENUS.register("aquarium_chest", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(AquariumChestMenu::new));
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<CatChestMenu>> CAT_CHEST_MENU = MENUS.register("cat_chest", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(CatChestMenu::new));
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<FoxChestMenu>> FOX_CHEST_MENU = MENUS.register("fox_chest", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(FoxChestMenu::new));
+    public static final RegistryObject<net.minecraft.world.inventory.MenuType<RabbitChestMenu>> RABBIT_CHEST_MENU = MENUS.register("rabbit_chest", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(RabbitChestMenu::new));
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<NautilusClamMenu>> NAUTILUS_CLAM_MENU = MENUS.register("nautilus_clam", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(NautilusClamMenu::new));
 
     public Stowcraft(FMLJavaModLoadingContext context) {
@@ -851,5 +891,6 @@ public class Stowcraft {
         AquariumChestNetwork.init();
         CatChestNetwork.init();
         FoxChestNetwork.init();
+        RabbitChestNetwork.init();
     }
 }

@@ -4,6 +4,7 @@ import com.cawfee83.stowcraft.displaycase.DisplayCaseScreen;
 import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestScreen;
 import com.cawfee83.stowcraft.husbandry.cat.CatChestScreen;
 import com.cawfee83.stowcraft.husbandry.fox.FoxChestScreen;
+import com.cawfee83.stowcraft.husbandry.rabbit.RabbitChestScreen;
 import com.cawfee83.stowcraft.common.StowcraftContainerScreen;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.IModPlugin;
@@ -32,6 +33,7 @@ public final class StowcraftJeiPlugin implements IModPlugin {
         registerLayout(registration,AquariumChestScreen.class);
         registerLayout(registration,CatChestScreen.class);
         registerLayout(registration,FoxChestScreen.class);
+        registerLayout(registration,RabbitChestScreen.class);
         registration.addGhostIngredientHandler(DisplayCaseScreen.class, new IGhostIngredientHandler<DisplayCaseScreen>() {
             @Override public <I> List<Target<I>> getTargets(DisplayCaseScreen screen, I ingredient, boolean doStart) {
                 if (!(ingredient instanceof ItemStack stack) || stack.isEmpty()) return List.of();
