@@ -1,6 +1,10 @@
 
 package com.cawfee83.stowcraft;
 
+import com.cawfee83.stowcraft.cryo.snowbound.SnowboundChestBlock;
+import com.cawfee83.stowcraft.cryo.snowbound.SnowboundChestBlockEntity;
+import com.cawfee83.stowcraft.cryo.snowbound.SnowboundChestItemRenderer;
+
 import com.cawfee83.stowcraft.cryo.glacial.GlacialChestBlock;
 import com.cawfee83.stowcraft.cryo.glacial.GlacialChestBlockEntity;
 import com.cawfee83.stowcraft.cryo.glacial.GlacialChestItemRenderer;
@@ -382,6 +386,36 @@ public class Stowcraft {
             BLOCK_ENTITIES.register("glacial_chest", () -> BlockEntityType.Builder.of(
                     GlacialChestBlockEntity::new,
                     GLACIAL_CHESTS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
+
+    public static final java.util.List<RegistryObject<Block>> SNOWBOUND_CHESTS = new java.util.ArrayList<>();
+    static {
+        for (String name : new String[]{"snowbound_chest"}) {
+            RegistryObject<Block> block = BLOCKS.register(name, () -> new SnowboundChestBlock(
+                    BlockBehaviour.Properties.of(Material.WOOD).strength(2.0F, 3.0F)
+                            .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.SNOW)
+                            .noOcclusion()));
+            SNOWBOUND_CHESTS.add(block);
+            ITEMS.register(name, () -> new BlockItem(block.get(),
+                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                @Override
+                public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                    consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                        private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                        @Override
+                        public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                            if (renderer == null) renderer = new SnowboundChestItemRenderer();
+                            return renderer;
+                        }
+                    });
+                }
+            });
+        }
+    }
+    public static final RegistryObject<BlockEntityType<SnowboundChestBlockEntity>> SNOWBOUND_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("snowbound_chest", () -> BlockEntityType.Builder.of(
+                    SnowboundChestBlockEntity::new,
+                    SNOWBOUND_CHESTS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
 
     public static final java.util.List<RegistryObject<Block>> DISPLAY_CASES = new java.util.ArrayList<>();
