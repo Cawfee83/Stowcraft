@@ -117,5 +117,19 @@
   "block.stowcraft.ender_dragon_chest": "Ender Dragon Chest",
   "container.stowcraft.ender_dragon_chest": "Ender Dragon Chest",
   "block.stowcraft.wither_chest": "Wither Chest",
-  "container.stowcraft.wither_chest": "Wither Chest"
+  "container.stowcraft.wither_chest": "Wither Chest",
+  "block.stowcraft.guardian_chest": "Guardian Chest",
+  "container.stowcraft.guardian_chest": "Guardian Chest",
+  "block.stowcraft.vex_chest": "Vex Chest",
+  "container.stowcraft.vex_chest": "Vex Chest",
+  "block.stowcraft.phantom_chest": "Phantom Chest",
+  "container.stowcraft.phantom_chest": "Phantom Chest",
+  "block.stowcraft.parrot_chest": "Parrot Chest",
+  "container.stowcraft.parrot_chest": "Parrot Chest",
+  "block.stowcraft.bat_chest": "Bat Chest",
+  "container.stowcraft.bat_chest": "Bat Chest",
+  "block.stowcraft.villager_chest": "Villager Chest",
+  "container.stowcraft.villager_chest": "Villager Chest",
+  "block.stowcraft.strider_chest": "Strider Chest",
+  "container.stowcraft.strider_chest": "Strider Chest"
 }
