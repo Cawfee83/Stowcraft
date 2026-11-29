@@ -18,8 +18,10 @@ public class StowcraftContainerScreen extends AbstractContainerScreen<StowcraftC
         imageHeight=195;
         inventoryLabelY=72;
     }
+    protected int topExtension() { return 0; }
     @Override protected void init(){
         super.init();
+        topPos += topExtension()/2;
         label=new EditBox(font,leftPos+8,topPos+171,112,16,Component.literal("Nameplate"));
         label.setMaxLength(24);
         if(minecraft.level.getBlockEntity(menu.pos) instanceof StowcraftContainerBlockEntity s) label.setValue(s.getLabel());

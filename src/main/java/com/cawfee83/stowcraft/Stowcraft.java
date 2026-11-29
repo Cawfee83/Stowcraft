@@ -29,6 +29,8 @@ import com.cawfee83.stowcraft.displaycase.DisplayCaseBlock;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseBlockEntity;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseItemRenderer;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseMenu;
+import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestMenu;
+import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestNetwork;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseNetwork;
 import com.cawfee83.stowcraft.fortress.FortressChestBlock;
 import com.cawfee83.stowcraft.fortress.FortressChestBlockEntity;
@@ -612,6 +614,7 @@ public class Stowcraft {
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<StowcraftContainerMenu>> SATCHEL_MENU = MENUS.register("satchel", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(StowcraftContainerMenu::new));
 
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<DisplayCaseMenu>> DISPLAY_CASE_MENU = MENUS.register("display_case", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(DisplayCaseMenu::new));
+    public static final RegistryObject<net.minecraft.world.inventory.MenuType<AquariumChestMenu>> AQUARIUM_CHEST_MENU = MENUS.register("aquarium_chest", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(AquariumChestMenu::new));
 
     public Stowcraft(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
@@ -623,5 +626,6 @@ public class Stowcraft {
         MENUS.register(modEventBus);
         StowcraftContainerNetwork.init();
         DisplayCaseNetwork.init();
+        AquariumChestNetwork.init();
     }
 }

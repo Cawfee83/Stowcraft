@@ -14,17 +14,24 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class AquariumChestRenderer implements BlockEntityRenderer<AquariumChestBlockEntity> {
     private static final ResourceLocation TEXTURE = new ResourceLocation(Stowcraft.MODID,"textures/block/aquarium_chest.png");
-    private static final ResourceLocation FISH = new ResourceLocation("minecraft","textures/entity/fish/tropical_a.png");
-    private static final ResourceLocation[] PATTERNS = new ResourceLocation[6];
-    private static final float[][] COLORS = {{1F,.57F,.19F},{.94F,.88F,.52F},{.40F,.85F,.94F},{1F,.44F,.67F},{.77F,.67F,1F},{.95F,.95F,.95F}};
-    static { for(int i=0;i<6;i++) PATTERNS[i]=new ResourceLocation("minecraft","textures/entity/fish/tropical_a_pattern_"+(i+1)+".png"); }
+    private static final ResourceLocation[] FISH = {
+        new ResourceLocation("minecraft","textures/entity/fish/tropical_a.png"),
+        new ResourceLocation("minecraft","textures/entity/fish/tropical_b.png")
+    };
+    private static final ResourceLocation[][] PATTERNS = new ResourceLocation[2][6];
+    static {
+        for(int shape=0;shape<2;shape++) for(int i=0;i<6;i++)
+            PATTERNS[shape][i]=new ResourceLocation("minecraft","textures/entity/fish/tropical_"+(shape==0?"a":"b")+"_pattern_"+(i+1)+".png");
+    }
     private final AquariumChestModel model;
-    private final ModelPart fish, fishPattern, tail, patternTail;
+    private final ModelPart[] fish=new ModelPart[2], fishPattern=new ModelPart[2], tail=new ModelPart[2], patternTail=new ModelPart[2];
     public AquariumChestRenderer(BlockEntityRendererProvider.Context context) {
         model=new AquariumChestModel(context.bakeLayer(AquariumChestModel.LAYER_LOCATION));
-        fish=context.bakeLayer(ModelLayers.TROPICAL_FISH_SMALL);
-        fishPattern=context.bakeLayer(ModelLayers.TROPICAL_FISH_SMALL_PATTERN);
-        tail=fish.getChild("tail"); patternTail=fishPattern.getChild("tail");
+        fish[0]=context.bakeLayer(ModelLayers.TROPICAL_FISH_SMALL);
+        fishPattern[0]=context.bakeLayer(ModelLayers.TROPICAL_FISH_SMALL_PATTERN);
+        fish[1]=context.bakeLayer(ModelLayers.TROPICAL_FISH_LARGE);
+        fishPattern[1]=context.bakeLayer(ModelLayers.TROPICAL_FISH_LARGE_PATTERN);
+        for(int i=0;i<2;i++){tail[i]=fish[i].getChild("tail");patternTail[i]=fishPattern[i].getChild("tail");}
     }
     @Override public void render(AquariumChestBlockEntity chest,float partialTick,PoseStack pose,MultiBufferSource buffer,int light,int overlay) {
         pose.pushPose();
@@ -35,7 +42,7 @@ public final class AquariumChestRenderer implements BlockEntityRenderer<Aquarium
         model.renderFrame(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),light,overlay);
 
         // No entity is spawned: the vanilla model swims inside a bounded parametric path.
-        // Position-derived appearance survives reloads and is identical for all clients.
+        // Position controls swimming phase only; the selected appearance travels with the item.
         long seed=chest.getBlockPos().asLong();
         seed=(seed^(seed>>>33))*0xff51afd7ed558ccdL;
         seed=(seed^(seed>>>33))*0xc4ceb9fe1a85ec53L;
@@ -48,20 +55,22 @@ public final class AquariumChestRenderer implements BlockEntityRenderer<Aquarium
         double dr=.025D*.63D*Math.cos(a*.63D);
         double dx=dr*Math.cos(a)-radius*Math.sin(a),dz=dr*Math.sin(a)+radius*Math.cos(a);
         float yaw=(float)Math.toDegrees(Math.atan2(-dx,-dz));
-        float scale=.68F;
+        AquariumFish selection=chest.getFish();
+        int shape=selection.large()?1:0;
+        float scale=shape==0?.68F:.49F;
         pose.pushPose();
         pose.translate(x,1.5D-y,z);
         pose.mulPose(Vector3f.YP.rotationDegrees(yaw));
         pose.scale(scale,scale,scale);
         // Vanilla fish layer has its body centered at Y=22 model units.
-        pose.translate(0,-22D/16D,0);
-        tail.yRot=patternTail.yRot=.55F*(float)Math.sin(time*.55D+phase);
-        float[] base=COLORS[(int)Math.floorMod(seed,6L)];
-        float[] pattern=COLORS[(int)Math.floorMod(seed/7L+3L,6L)];
-        int variant=(int)Math.floorMod(seed/43L,6L);
+        pose.translate(0,-(shape==0?22D:20D)/16D,0);
+        tail[shape].yRot=patternTail[shape].yRot=.55F*(float)Math.sin(time*.55D+phase);
+        float[] base=selection.bodyRGB();
+        float[] pattern=selection.patternRGB();
+        int variant=selection.texturePattern();
         int fishLight=net.minecraft.client.renderer.LightTexture.pack(Math.max(9,net.minecraft.client.renderer.LightTexture.block(light)), Math.max(9,net.minecraft.client.renderer.LightTexture.sky(light)));
-        fish.render(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(FISH)),fishLight,overlay,base[0],base[1],base[2],1F);
-        fishPattern.render(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(PATTERNS[variant])),fishLight,overlay,pattern[0],pattern[1],pattern[2],1F);
+        fish[shape].render(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(FISH[shape])),fishLight,overlay,base[0],base[1],base[2],1F);
+        fishPattern[shape].render(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(PATTERNS[shape][variant])),fishLight,overlay,pattern[0],pattern[1],pattern[2],1F);
         pose.popPose();
 
         // Render-only bubbles rise inside the aquarium and disappear below the waterline.

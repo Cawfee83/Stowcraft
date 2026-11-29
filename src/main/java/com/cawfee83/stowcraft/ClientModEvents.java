@@ -21,6 +21,7 @@ import com.cawfee83.stowcraft.husbandry.sheep.SheepChestRenderer;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseModel;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseRenderer;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseScreen;
+import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestScreen;
 import com.cawfee83.stowcraft.fortress.FortressChestModel;
 import com.cawfee83.stowcraft.fortress.FortressChestRenderer;
 import com.cawfee83.stowcraft.log.LogChestModel;
@@ -52,6 +53,7 @@ public class ClientModEvents {
         event.enqueueWork(() -> {
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.SATCHEL_MENU.get(), StowcraftContainerScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.DISPLAY_CASE_MENU.get(), DisplayCaseScreen::new);
+            net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.AQUARIUM_CHEST_MENU.get(), AquariumChestScreen::new);
         });
     }
 
