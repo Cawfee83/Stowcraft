@@ -33,6 +33,9 @@ import com.cawfee83.stowcraft.husbandry.cow.CowChestModel;
 import com.cawfee83.stowcraft.husbandry.cow.CowChestRenderer;
 import com.cawfee83.stowcraft.husbandry.sheep.SheepChestModel;
 import com.cawfee83.stowcraft.husbandry.wolf.WolfChestModel;
+import com.cawfee83.stowcraft.husbandry.cat.CatChestModel;
+import com.cawfee83.stowcraft.husbandry.cat.CatChestRenderer;
+import com.cawfee83.stowcraft.husbandry.cat.CatChestScreen;
 import com.cawfee83.stowcraft.husbandry.wolf.WolfChestRenderer;
 import com.cawfee83.stowcraft.husbandry.sheep.SheepChestRenderer;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseModel;
@@ -71,6 +74,7 @@ public class ClientModEvents {
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.SATCHEL_MENU.get(), StowcraftContainerScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.DISPLAY_CASE_MENU.get(), DisplayCaseScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.AQUARIUM_CHEST_MENU.get(), AquariumChestScreen::new);
+            net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.CAT_CHEST_MENU.get(), CatChestScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.NAUTILUS_CLAM_MENU.get(), StowcraftContainerScreen::new);
         });
     }
@@ -81,6 +85,7 @@ public class ClientModEvents {
 
         event.registerBlockEntityRenderer(Stowcraft.WOOL_CHEST_ENTITY.get(), SheepChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.WOLF_CHEST_ENTITY.get(), WolfChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.CAT_CHEST_ENTITY.get(), CatChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.PIG_CHEST_ENTITY.get(), PigChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.CHICKEN_CHEST_ENTITY.get(), ChickenChestRenderer::new);
         event.registerBlockEntityRenderer(
@@ -107,6 +112,7 @@ public class ClientModEvents {
 
         event.registerLayerDefinition(SheepChestModel.LAYER_LOCATION, SheepChestModel::createBodyLayer);
         event.registerLayerDefinition(WolfChestModel.LAYER_LOCATION, WolfChestModel::createBodyLayer);
+        event.registerLayerDefinition(CatChestModel.LAYER_LOCATION, CatChestModel::createBodyLayer);
         event.registerLayerDefinition(PigChestModel.LAYER_LOCATION, PigChestModel::createBodyLayer);
         event.registerLayerDefinition(ChickenChestModel.LAYER_LOCATION, ChickenChestModel::createBodyLayer);
         event.registerLayerDefinition(
