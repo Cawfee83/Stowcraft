@@ -13,9 +13,11 @@ import net.minecraft.resources.ResourceLocation;
 public final class CoralChestRenderer implements BlockEntityRenderer<CoralChestBlockEntity> {
     private final TubeCoralChestModel tubeModel;
     private final BrainCoralChestModel brainModel;
+    private final BubbleCoralChestModel bubbleModel;
     public CoralChestRenderer(BlockEntityRendererProvider.Context context) {
         tubeModel = new TubeCoralChestModel(context.bakeLayer(TubeCoralChestModel.LAYER_LOCATION));
         brainModel = new BrainCoralChestModel(context.bakeLayer(BrainCoralChestModel.LAYER_LOCATION));
+        bubbleModel = new BubbleCoralChestModel(context.bakeLayer(BubbleCoralChestModel.LAYER_LOCATION));
     }
     @Override public void render(CoralChestBlockEntity chest, float partialTick, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
         String variant = chest.variant();
@@ -25,7 +27,10 @@ public final class CoralChestRenderer implements BlockEntityRenderer<CoralChestB
         pose.mulPose(Vector3f.YP.rotationDegrees(180.0F - chest.getBlockState().getValue(CoralChestBlock.FACING).toYRot()));
         pose.scale(-1.0F, -1.0F, 1.0F);
         var consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(texture));
-        if (variant.equals("brain_coral_chest")) {
+        if (variant.equals("bubble_coral_chest")) {
+            bubbleModel.setOpenness(chest.getOpenNess(partialTick));
+            bubbleModel.render(pose, consumer, light, overlay);
+        } else if (variant.equals("brain_coral_chest")) {
             brainModel.setOpenness(chest.getOpenNess(partialTick));
             brainModel.render(pose, consumer, light, overlay);
         } else {
