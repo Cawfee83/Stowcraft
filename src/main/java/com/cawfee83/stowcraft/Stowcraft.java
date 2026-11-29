@@ -495,7 +495,7 @@ public class Stowcraft {
 
     public static final java.util.List<RegistryObject<Block>> CORAL_CHESTS = new java.util.ArrayList<>();
     static {
-        for (String name : new String[]{"tube_coral_chest", "brain_coral_chest", "bubble_coral_chest", "fire_coral_chest"}) {
+        for (String name : new String[]{"tube_coral_chest", "brain_coral_chest", "bubble_coral_chest", "fire_coral_chest", "horn_coral_chest"}) {
             RegistryObject<Block> block = BLOCKS.register(name, () -> new CoralChestBlock(
                     BlockBehaviour.Properties.of(Material.STONE).strength(2.0F, 3.0F)
                             .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.CORAL_BLOCK)
