@@ -15,11 +15,13 @@ public final class CoralChestRenderer implements BlockEntityRenderer<CoralChestB
     private final BrainCoralChestModel brainModel;
     private final BubbleCoralChestModel bubbleModel;
     private final FireCoralChestModel fireModel;
+    private final HornCoralChestModel hornModel;
     public CoralChestRenderer(BlockEntityRendererProvider.Context context) {
         tubeModel = new TubeCoralChestModel(context.bakeLayer(TubeCoralChestModel.LAYER_LOCATION));
         brainModel = new BrainCoralChestModel(context.bakeLayer(BrainCoralChestModel.LAYER_LOCATION));
         bubbleModel = new BubbleCoralChestModel(context.bakeLayer(BubbleCoralChestModel.LAYER_LOCATION));
         fireModel = new FireCoralChestModel(context.bakeLayer(FireCoralChestModel.LAYER_LOCATION));
+        hornModel = new HornCoralChestModel(context.bakeLayer(HornCoralChestModel.LAYER_LOCATION));
     }
     @Override public void render(CoralChestBlockEntity chest, float partialTick, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
         String variant = chest.variant();
@@ -29,7 +31,10 @@ public final class CoralChestRenderer implements BlockEntityRenderer<CoralChestB
         pose.mulPose(Vector3f.YP.rotationDegrees(180.0F - chest.getBlockState().getValue(CoralChestBlock.FACING).toYRot()));
         pose.scale(-1.0F, -1.0F, 1.0F);
         var consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(texture));
-        if (variant.equals("fire_coral_chest")) {
+        if (variant.equals("horn_coral_chest")) {
+            hornModel.setOpenness(chest.getOpenNess(partialTick));
+            hornModel.render(pose, consumer, light, overlay);
+        } else if (variant.equals("fire_coral_chest")) {
             fireModel.setOpenness(chest.getOpenNess(partialTick));
             fireModel.render(pose, consumer, light, overlay);
         } else if (variant.equals("bubble_coral_chest")) {
