@@ -16,7 +16,10 @@ public class StowcraftContainerMenu extends ChestMenu {
         this(Stowcraft.SATCHEL_MENU.get(), id, inv, container, pos);
     }
     protected StowcraftContainerMenu(MenuType<?> type, int id, Inventory inv, net.minecraft.world.Container container, BlockPos pos) {
-        super((MenuType<? extends ChestMenu>)type, id, inv, container, 3);
+        this(type,id,inv,container,pos,3);
+    }
+    protected StowcraftContainerMenu(MenuType<?> type, int id, Inventory inv, net.minecraft.world.Container container, BlockPos pos, int rows) {
+        super((MenuType<? extends ChestMenu>)type, id, inv, container, rows);
         this.pos = pos;
     }
 }

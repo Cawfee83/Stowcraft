@@ -1,5 +1,10 @@
 
 package com.cawfee83.stowcraft;
+import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamBlock;
+import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamBlockEntity;
+import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamProxy;
+import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamItemRenderer;
+import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamMenu;
 
 import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestBlock;
 import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestBlockEntity;
@@ -424,6 +429,38 @@ public class Stowcraft {
                     AQUARIUM_CHESTS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
 
+    public static final java.util.List<RegistryObject<Block>> NAUTILUS_CLAMS = new java.util.ArrayList<>();
+    static {
+        for (String name : new String[]{"nautilus_clam"}) {
+            RegistryObject<Block> block = BLOCKS.register(name, () -> new NautilusClamBlock(
+                    BlockBehaviour.Properties.of(Material.STONE).strength(2.5F, 6.0F)
+                            .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.STONE)
+                            .noOcclusion()));
+            NAUTILUS_CLAMS.add(block);
+            ITEMS.register(name, () -> new BlockItem(block.get(),
+                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                @Override
+                public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                    consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                        private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                        @Override
+                        public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                            if (renderer == null) renderer = new NautilusClamItemRenderer();
+                            return renderer;
+                        }
+                    });
+                }
+            });
+        }
+    }
+    public static final RegistryObject<BlockEntityType<NautilusClamBlockEntity>> NAUTILUS_CLAM_ENTITY =
+            BLOCK_ENTITIES.register("nautilus_clam", () -> BlockEntityType.Builder.of(
+                    NautilusClamBlockEntity::new,
+                    NAUTILUS_CLAMS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+    public static final RegistryObject<BlockEntityType<NautilusClamProxy>> NAUTILUS_CLAM_PROXY =
+            BLOCK_ENTITIES.register("nautilus_clam_proxy", () -> BlockEntityType.Builder.of(
+                    NautilusClamProxy::new, NAUTILUS_CLAMS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
     public static final java.util.List<RegistryObject<Block>> SNOWBOUND_CHESTS = new java.util.ArrayList<>();
     static {
         for (String name : new String[]{"snowbound_chest"}) {
@@ -615,6 +652,7 @@ public class Stowcraft {
 
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<DisplayCaseMenu>> DISPLAY_CASE_MENU = MENUS.register("display_case", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(DisplayCaseMenu::new));
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<AquariumChestMenu>> AQUARIUM_CHEST_MENU = MENUS.register("aquarium_chest", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(AquariumChestMenu::new));
+    public static final RegistryObject<net.minecraft.world.inventory.MenuType<NautilusClamMenu>> NAUTILUS_CLAM_MENU = MENUS.register("nautilus_clam", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(NautilusClamMenu::new));
 
     public Stowcraft(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
