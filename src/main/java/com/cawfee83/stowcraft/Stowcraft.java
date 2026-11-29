@@ -1,5 +1,10 @@
 
 package com.cawfee83.stowcraft;
+import com.cawfee83.stowcraft.husbandry.frog.FrogChestBlock;
+import com.cawfee83.stowcraft.husbandry.frog.FrogChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.frog.FrogChestItemRenderer;
+import com.cawfee83.stowcraft.husbandry.frog.FrogChestMenu;
+import com.cawfee83.stowcraft.husbandry.frog.FrogChestNetwork;
 import com.cawfee83.stowcraft.husbandry.rabbit.RabbitChestBlock;
 import com.cawfee83.stowcraft.husbandry.rabbit.RabbitChestBlockEntity;
 import com.cawfee83.stowcraft.husbandry.rabbit.RabbitChestItemRenderer;
@@ -322,6 +327,40 @@ public class Stowcraft {
                     () -> BlockEntityType.Builder.of(
                             RabbitChestBlockEntity::new,
                             RABBIT_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> FROG_CHEST =
+            BLOCKS.register("frog_chest",
+                    () -> new FrogChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> FROG_CHEST_ITEM =
+            ITEMS.register("frog_chest",
+                    () -> new BlockItem(
+                            FROG_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new FrogChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<FrogChestBlockEntity>>
+            FROG_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("frog_chest",
+                    () -> BlockEntityType.Builder.of(
+                            FrogChestBlockEntity::new,
+                            FROG_CHEST.get()
                     ).build(null));
 
     public static final RegistryObject<Block> PIG_CHEST =
@@ -874,6 +913,7 @@ public class Stowcraft {
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<CatChestMenu>> CAT_CHEST_MENU = MENUS.register("cat_chest", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(CatChestMenu::new));
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<FoxChestMenu>> FOX_CHEST_MENU = MENUS.register("fox_chest", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(FoxChestMenu::new));
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<RabbitChestMenu>> RABBIT_CHEST_MENU = MENUS.register("rabbit_chest", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(RabbitChestMenu::new));
+    public static final RegistryObject<net.minecraft.world.inventory.MenuType<FrogChestMenu>> FROG_CHEST_MENU = MENUS.register("frog_chest", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(FrogChestMenu::new));
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<NautilusClamMenu>> NAUTILUS_CLAM_MENU = MENUS.register("nautilus_clam", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(NautilusClamMenu::new));
 
     public Stowcraft(FMLJavaModLoadingContext context) {
@@ -892,5 +932,6 @@ public class Stowcraft {
         CatChestNetwork.init();
         FoxChestNetwork.init();
         RabbitChestNetwork.init();
+        FrogChestNetwork.init();
     }
 }
