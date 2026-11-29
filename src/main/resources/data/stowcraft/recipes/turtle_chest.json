@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WAW",
+    "LCL",
+    "WBW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:green_wool"
+    },
+    "A": {
+      "item": "minecraft:scute"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "B": {
+      "item": "minecraft:seagrass"
+    }
+  },
+  "result": {
+    "item": "stowcraft:turtle_chest",
+    "count": 1
+  }
+}

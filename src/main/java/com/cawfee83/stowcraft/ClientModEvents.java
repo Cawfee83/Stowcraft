@@ -32,9 +32,19 @@ import com.cawfee83.stowcraft.husbandry.panda.PandaChestModel;
 import com.cawfee83.stowcraft.husbandry.polarbear.PolarBearChestModel;
 import com.cawfee83.stowcraft.husbandry.bee.BeeChestModel;
 import com.cawfee83.stowcraft.husbandry.horse.HorseChestModel;
+import com.cawfee83.stowcraft.husbandry.camel.CamelChestModel;
+import com.cawfee83.stowcraft.husbandry.mooshroom.MooshroomChestModel;
+import com.cawfee83.stowcraft.husbandry.llama.LlamaChestModel;
+import com.cawfee83.stowcraft.husbandry.turtle.TurtleChestModel;
+import com.cawfee83.stowcraft.husbandry.goat.GoatChestModel;
 import com.cawfee83.stowcraft.husbandry.donkey.DonkeyChestModel;
 import com.cawfee83.stowcraft.husbandry.bee.BeeChestRenderer;
 import com.cawfee83.stowcraft.husbandry.horse.HorseChestRenderer;
+import com.cawfee83.stowcraft.husbandry.camel.CamelChestRenderer;
+import com.cawfee83.stowcraft.husbandry.mooshroom.MooshroomChestRenderer;
+import com.cawfee83.stowcraft.husbandry.llama.LlamaChestRenderer;
+import com.cawfee83.stowcraft.husbandry.turtle.TurtleChestRenderer;
+import com.cawfee83.stowcraft.husbandry.goat.GoatChestRenderer;
 import com.cawfee83.stowcraft.husbandry.donkey.DonkeyChestRenderer;
 import com.cawfee83.stowcraft.husbandry.polarbear.PolarBearChestRenderer;
 import com.cawfee83.stowcraft.husbandry.panda.PandaChestRenderer;
@@ -121,6 +131,11 @@ public class ClientModEvents {
         event.registerBlockEntityRenderer(Stowcraft.POLAR_BEAR_CHEST_ENTITY.get(), PolarBearChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.BEE_CHEST_ENTITY.get(), BeeChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.HORSE_CHEST_ENTITY.get(), HorseChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.CAMEL_CHEST_ENTITY.get(), CamelChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.MOOSHROOM_CHEST_ENTITY.get(), MooshroomChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.LLAMA_CHEST_ENTITY.get(), LlamaChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.TURTLE_CHEST_ENTITY.get(), TurtleChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.GOAT_CHEST_ENTITY.get(), GoatChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.DONKEY_CHEST_ENTITY.get(), DonkeyChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.CHICKEN_CHEST_ENTITY.get(), ChickenChestRenderer::new);
         event.registerBlockEntityRenderer(
@@ -157,6 +172,11 @@ public class ClientModEvents {
         event.registerLayerDefinition(PolarBearChestModel.LAYER_LOCATION, PolarBearChestModel::createBodyLayer);
         event.registerLayerDefinition(BeeChestModel.LAYER_LOCATION, BeeChestModel::createBodyLayer);
         event.registerLayerDefinition(HorseChestModel.LAYER_LOCATION, HorseChestModel::createBodyLayer);
+        event.registerLayerDefinition(CamelChestModel.LAYER_LOCATION, CamelChestModel::createBodyLayer);
+        event.registerLayerDefinition(MooshroomChestModel.LAYER_LOCATION, MooshroomChestModel::createBodyLayer);
+        event.registerLayerDefinition(LlamaChestModel.LAYER_LOCATION, LlamaChestModel::createBodyLayer);
+        event.registerLayerDefinition(TurtleChestModel.LAYER_LOCATION, TurtleChestModel::createBodyLayer);
+        event.registerLayerDefinition(GoatChestModel.LAYER_LOCATION, GoatChestModel::createBodyLayer);
         event.registerLayerDefinition(DonkeyChestModel.LAYER_LOCATION, DonkeyChestModel::createBodyLayer);
         event.registerLayerDefinition(ChickenChestModel.LAYER_LOCATION, ChickenChestModel::createBodyLayer);
         event.registerLayerDefinition(

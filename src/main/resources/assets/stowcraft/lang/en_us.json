@@ -77,5 +77,15 @@
   "block.stowcraft.horse_chest": "Horse Chest",
   "container.stowcraft.horse_chest": "Horse Chest",
   "block.stowcraft.donkey_chest": "Donkey Chest",
-  "container.stowcraft.donkey_chest": "Donkey Chest"
+  "container.stowcraft.donkey_chest": "Donkey Chest",
+  "block.stowcraft.goat_chest": "Goat Chest",
+  "container.stowcraft.goat_chest": "Goat Chest",
+  "block.stowcraft.turtle_chest": "Turtle Chest",
+  "container.stowcraft.turtle_chest": "Turtle Chest",
+  "block.stowcraft.llama_chest": "Llama Chest",
+  "container.stowcraft.llama_chest": "Llama Chest",
+  "block.stowcraft.mooshroom_chest": "Mooshroom Chest",
+  "container.stowcraft.mooshroom_chest": "Mooshroom Chest",
+  "block.stowcraft.camel_chest": "Camel Chest",
+  "container.stowcraft.camel_chest": "Camel Chest"
 }
