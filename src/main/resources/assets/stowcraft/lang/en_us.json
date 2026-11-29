@@ -36,5 +36,7 @@
   "block.stowcraft.wool_chest": "Sheep Chest",
   "container.stowcraft.wool_chest": "Sheep Chest",
   "block.stowcraft.pig_chest": "Pig Chest",
-  "container.stowcraft.pig_chest": "Pig Chest"
+  "container.stowcraft.pig_chest": "Pig Chest",
+  "block.stowcraft.chicken_chest": "Chicken Chest",
+  "container.stowcraft.chicken_chest": "Chicken Chest"
 }
