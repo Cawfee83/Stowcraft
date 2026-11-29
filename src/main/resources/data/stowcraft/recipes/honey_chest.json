@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WAW",
+    "LCL",
+    "WBW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:honey_block"
+    },
+    "A": {
+      "item": "minecraft:honey_bottle"
+    },
+    "L": {
+      "item": "minecraft:oak_planks"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "B": {
+      "item": "minecraft:honeycomb"
+    }
+  },
+  "result": {
+    "item": "stowcraft:honey_chest",
+    "count": 1
+  }
+}

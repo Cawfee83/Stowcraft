@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WAW",
+    "LCL",
+    "WBW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:beehive"
+    },
+    "A": {
+      "item": "minecraft:honeycomb"
+    },
+    "L": {
+      "item": "minecraft:oak_planks"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "B": {
+      "item": "minecraft:oak_planks"
+    }
+  },
+  "result": {
+    "item": "stowcraft:beehive_chest",
+    "count": 1
+  }
+}
