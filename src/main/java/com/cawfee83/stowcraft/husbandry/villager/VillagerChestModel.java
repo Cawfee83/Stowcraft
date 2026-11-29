@@ -34,8 +34,8 @@ public final class VillagerChestModel {
             .texOffs(230,68).addBox(-4.5F,-16.1F,-14.2F,9F,4F,4F,new CubeDeformation(0F)),PartPose.offset(0F,48F,0F));
         PartDefinition lid=root.addOrReplaceChild("lid",CubeListBuilder.create()
             .texOffs(128,33).addBox(-12F,-9F,-24F,24F,9F,24F,new CubeDeformation(0F))
-            .texOffs(92,68).addBox(-8.5F,-17.6F,-22F,17F,10F,16F,new CubeDeformation(0F))
-            .texOffs(160,68).addBox(-2F,-17.5F,-25.15F,4F,7F,4F,new CubeDeformation(0F)),PartPose.offset(0F,31F,12F));
+            .texOffs(0,112).addBox(-8.5F,-21F,-25F,17F,17F,16F,new CubeDeformation(0F))
+            .texOffs(80,112).addBox(-2F,-12.4F,-28F,4F,13F,4F,new CubeDeformation(0F)),PartPose.offset(0F,31F,12F));
         return LayerDefinition.create(mesh,256,256);
     }
     public void setAnimation(float open,double time){
