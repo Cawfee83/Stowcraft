@@ -131,5 +131,11 @@
   "block.stowcraft.villager_chest": "Villager Chest",
   "container.stowcraft.villager_chest": "Villager Chest",
   "block.stowcraft.strider_chest": "Strider Chest",
-  "container.stowcraft.strider_chest": "Strider Chest"
+  "container.stowcraft.strider_chest": "Strider Chest",
+  "block.stowcraft.honey_chest": "Honey Chest",
+  "container.stowcraft.honey_chest": "Honey Chest",
+  "block.stowcraft.honeycomb_chest": "Honeycomb Chest",
+  "container.stowcraft.honeycomb_chest": "Honeycomb Chest",
+  "block.stowcraft.beehive_chest": "Beehive Chest",
+  "container.stowcraft.beehive_chest": "Beehive Chest"
 }

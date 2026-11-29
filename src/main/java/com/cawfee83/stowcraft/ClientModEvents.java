@@ -43,6 +43,9 @@ import com.cawfee83.stowcraft.hostility.zombified_piglin.ZombifiedPiglinChestMod
 import com.cawfee83.stowcraft.hostility.enderman.EndermanChestModel;
 import com.cawfee83.stowcraft.hostility.ender_dragon.EnderDragonChestModel;
 import com.cawfee83.stowcraft.hostility.wither.WitherChestModel;
+import com.cawfee83.stowcraft.apiary.beehive.BeehiveChestModel;
+import com.cawfee83.stowcraft.apiary.honeycomb.HoneycombChestModel;
+import com.cawfee83.stowcraft.apiary.honey.HoneyChestModel;
 import com.cawfee83.stowcraft.husbandry.strider.StriderChestModel;
 import com.cawfee83.stowcraft.husbandry.villager.VillagerChestModel;
 import com.cawfee83.stowcraft.husbandry.bat.BatChestModel;
@@ -73,6 +76,9 @@ import com.cawfee83.stowcraft.hostility.zombified_piglin.ZombifiedPiglinChestRen
 import com.cawfee83.stowcraft.hostility.enderman.EndermanChestRenderer;
 import com.cawfee83.stowcraft.hostility.ender_dragon.EnderDragonChestRenderer;
 import com.cawfee83.stowcraft.hostility.wither.WitherChestRenderer;
+import com.cawfee83.stowcraft.apiary.beehive.BeehiveChestRenderer;
+import com.cawfee83.stowcraft.apiary.honeycomb.HoneycombChestRenderer;
+import com.cawfee83.stowcraft.apiary.honey.HoneyChestRenderer;
 import com.cawfee83.stowcraft.husbandry.strider.StriderChestRenderer;
 import com.cawfee83.stowcraft.husbandry.villager.VillagerChestRenderer;
 import com.cawfee83.stowcraft.husbandry.bat.BatChestRenderer;
@@ -186,6 +192,9 @@ public class ClientModEvents {
         event.registerBlockEntityRenderer(Stowcraft.ENDERMAN_CHEST_ENTITY.get(), EndermanChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.ENDER_DRAGON_CHEST_ENTITY.get(), EnderDragonChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.WITHER_CHEST_ENTITY.get(), WitherChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.BEEHIVE_CHEST_ENTITY.get(), BeehiveChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.HONEYCOMB_CHEST_ENTITY.get(), HoneycombChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.HONEY_CHEST_ENTITY.get(), HoneyChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.STRIDER_CHEST_ENTITY.get(), StriderChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.VILLAGER_CHEST_ENTITY.get(), VillagerChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.BAT_CHEST_ENTITY.get(), BatChestRenderer::new);
@@ -249,6 +258,9 @@ public class ClientModEvents {
         event.registerLayerDefinition(EndermanChestModel.LAYER_LOCATION, EndermanChestModel::createBodyLayer);
         event.registerLayerDefinition(EnderDragonChestModel.LAYER_LOCATION, EnderDragonChestModel::createBodyLayer);
         event.registerLayerDefinition(WitherChestModel.LAYER_LOCATION, WitherChestModel::createBodyLayer);
+        event.registerLayerDefinition(BeehiveChestModel.LAYER_LOCATION, BeehiveChestModel::createBodyLayer);
+        event.registerLayerDefinition(HoneycombChestModel.LAYER_LOCATION, HoneycombChestModel::createBodyLayer);
+        event.registerLayerDefinition(HoneyChestModel.LAYER_LOCATION, HoneyChestModel::createBodyLayer);
         event.registerLayerDefinition(StriderChestModel.LAYER_LOCATION, StriderChestModel::createBodyLayer);
         event.registerLayerDefinition(VillagerChestModel.LAYER_LOCATION, VillagerChestModel::createBodyLayer);
         event.registerLayerDefinition(BatChestModel.LAYER_LOCATION, BatChestModel::createBodyLayer);

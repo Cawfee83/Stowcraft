@@ -39,6 +39,15 @@ import com.cawfee83.stowcraft.hostility.wither.WitherChestBlockEntity;
 import com.cawfee83.stowcraft.hostility.enderman.EndermanChestItemRenderer;
 import com.cawfee83.stowcraft.hostility.ender_dragon.EnderDragonChestItemRenderer;
 import com.cawfee83.stowcraft.hostility.wither.WitherChestItemRenderer;
+import com.cawfee83.stowcraft.apiary.beehive.BeehiveChestBlock;
+import com.cawfee83.stowcraft.apiary.beehive.BeehiveChestBlockEntity;
+import com.cawfee83.stowcraft.apiary.beehive.BeehiveChestItemRenderer;
+import com.cawfee83.stowcraft.apiary.honeycomb.HoneycombChestBlock;
+import com.cawfee83.stowcraft.apiary.honeycomb.HoneycombChestBlockEntity;
+import com.cawfee83.stowcraft.apiary.honeycomb.HoneycombChestItemRenderer;
+import com.cawfee83.stowcraft.apiary.honey.HoneyChestBlock;
+import com.cawfee83.stowcraft.apiary.honey.HoneyChestBlockEntity;
+import com.cawfee83.stowcraft.apiary.honey.HoneyChestItemRenderer;
 import com.cawfee83.stowcraft.husbandry.strider.StriderChestBlock;
 import com.cawfee83.stowcraft.husbandry.strider.StriderChestBlockEntity;
 import com.cawfee83.stowcraft.husbandry.strider.StriderChestItemRenderer;
@@ -1040,6 +1049,108 @@ public class Stowcraft {
                     () -> BlockEntityType.Builder.of(
                             WitherChestBlockEntity::new,
                             WITHER_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> BEEHIVE_CHEST =
+            BLOCKS.register("beehive_chest",
+                    () -> new BeehiveChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> BEEHIVE_CHEST_ITEM =
+            ITEMS.register("beehive_chest",
+                    () -> new BlockItem(
+                            BEEHIVE_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new BeehiveChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<BeehiveChestBlockEntity>>
+            BEEHIVE_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("beehive_chest",
+                    () -> BlockEntityType.Builder.of(
+                            BeehiveChestBlockEntity::new,
+                            BEEHIVE_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> HONEYCOMB_CHEST =
+            BLOCKS.register("honeycomb_chest",
+                    () -> new HoneycombChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> HONEYCOMB_CHEST_ITEM =
+            ITEMS.register("honeycomb_chest",
+                    () -> new BlockItem(
+                            HONEYCOMB_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new HoneycombChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<HoneycombChestBlockEntity>>
+            HONEYCOMB_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("honeycomb_chest",
+                    () -> BlockEntityType.Builder.of(
+                            HoneycombChestBlockEntity::new,
+                            HONEYCOMB_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> HONEY_CHEST =
+            BLOCKS.register("honey_chest",
+                    () -> new HoneyChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> HONEY_CHEST_ITEM =
+            ITEMS.register("honey_chest",
+                    () -> new BlockItem(
+                            HONEY_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new HoneyChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<HoneyChestBlockEntity>>
+            HONEY_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("honey_chest",
+                    () -> BlockEntityType.Builder.of(
+                            HoneyChestBlockEntity::new,
+                            HONEY_CHEST.get()
                     ).build(null));
 
     public static final RegistryObject<Block> STRIDER_CHEST =
