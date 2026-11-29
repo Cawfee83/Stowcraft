@@ -32,5 +32,7 @@
   "block.stowcraft.end_stone_reliquary": "End Stone Void Reliquary",
   "block.stowcraft.purpur_reliquary": "Purpur Void Reliquary",
   "block.stowcraft.obsidian_reliquary": "Obsidian Void Reliquary",
-  "block.stowcraft.crying_obsidian_reliquary": "Crying Obsidian Void Reliquary"
+  "block.stowcraft.crying_obsidian_reliquary": "Crying Obsidian Void Reliquary",
+  "block.stowcraft.wool_chest": "Wool Chest",
+  "container.stowcraft.wool_chest": "Wool Chest"
 }

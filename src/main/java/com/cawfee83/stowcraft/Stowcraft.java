@@ -76,6 +76,40 @@ public class Stowcraft {
                             LEATHER_SATCHEL.get()
                     ).build(null));
 
+    public static final RegistryObject<Block> WOOL_CHEST =
+            BLOCKS.register("wool_chest",
+                    () -> new WoolChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> WOOL_CHEST_ITEM =
+            ITEMS.register("wool_chest",
+                    () -> new BlockItem(
+                            WOOL_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new WoolChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<WoolChestBlockEntity>>
+            WOOL_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("wool_chest",
+                    () -> BlockEntityType.Builder.of(
+                            WoolChestBlockEntity::new,
+                            WOOL_CHEST.get()
+                    ).build(null));
+
     public static final RegistryObject<Block> STONE_BRICK_COFFER =
             BLOCKS.register("stone_brick_coffer",
                     () -> new StoneBrickCofferBlock(
