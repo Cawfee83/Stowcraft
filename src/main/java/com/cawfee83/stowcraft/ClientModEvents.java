@@ -1,5 +1,7 @@
 
 package com.cawfee83.stowcraft;
+import com.cawfee83.stowcraft.aquatic.coral.TubeCoralChestModel;
+import com.cawfee83.stowcraft.aquatic.coral.CoralChestRenderer;
 import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamModel;
 import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamRenderer;
 
@@ -78,6 +80,7 @@ public class ClientModEvents {
         event.registerBlockEntityRenderer(Stowcraft.AQUARIUM_CHEST_ENTITY.get(), AquariumChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.NAUTILUS_CLAM_ENTITY.get(), NautilusClamRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.SNOWBOUND_CHEST_ENTITY.get(), SnowboundChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.CORAL_CHEST_ENTITY.get(), CoralChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.DISPLAY_CASE_ENTITY.get(), DisplayCaseRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.VOID_RELIQUARY_ENTITY.get(), VoidReliquaryRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.FORTRESS_CHEST_ENTITY.get(), FortressChestRenderer::new);
@@ -101,6 +104,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(AquariumChestModel.LAYER_LOCATION, AquariumChestModel::createBodyLayer);
         event.registerLayerDefinition(NautilusClamModel.LAYER_LOCATION, NautilusClamModel::createBodyLayer);
         event.registerLayerDefinition(SnowboundChestModel.LAYER_LOCATION, SnowboundChestModel::createBodyLayer);
+        event.registerLayerDefinition(TubeCoralChestModel.LAYER_LOCATION, TubeCoralChestModel::createBodyLayer);
         event.registerLayerDefinition(DisplayCaseModel.LAYER_LOCATION, DisplayCaseModel::createBodyLayer);
         event.registerLayerDefinition(VoidReliquaryModel.LAYER_LOCATION, VoidReliquaryModel::createBodyLayer);
         event.registerLayerDefinition(FortressChestModel.LAYER_LOCATION, FortressChestModel::createBodyLayer);

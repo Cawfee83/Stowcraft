@@ -1,5 +1,8 @@
 
 package com.cawfee83.stowcraft;
+import com.cawfee83.stowcraft.aquatic.coral.CoralChestBlock;
+import com.cawfee83.stowcraft.aquatic.coral.CoralChestBlockEntity;
+import com.cawfee83.stowcraft.aquatic.coral.CoralChestItemRenderer;
 import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamBlock;
 import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamBlockEntity;
 import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamProxy;
@@ -489,6 +492,35 @@ public class Stowcraft {
             BLOCK_ENTITIES.register("snowbound_chest", () -> BlockEntityType.Builder.of(
                     SnowboundChestBlockEntity::new,
                     SNOWBOUND_CHESTS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
+    public static final java.util.List<RegistryObject<Block>> CORAL_CHESTS = new java.util.ArrayList<>();
+    static {
+        for (String name : new String[]{"tube_coral_chest"}) {
+            RegistryObject<Block> block = BLOCKS.register(name, () -> new CoralChestBlock(
+                    BlockBehaviour.Properties.of(Material.STONE).strength(2.0F, 3.0F)
+                            .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.CORAL_BLOCK)
+                            .noOcclusion()));
+            CORAL_CHESTS.add(block);
+            ITEMS.register(name, () -> new BlockItem(block.get(),
+                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                @Override
+                public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                    consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                        private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                        @Override
+                        public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                            if (renderer == null) renderer = new CoralChestItemRenderer();
+                            return renderer;
+                        }
+                    });
+                }
+            });
+        }
+    }
+    public static final RegistryObject<BlockEntityType<CoralChestBlockEntity>> CORAL_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("coral_chest", () -> BlockEntityType.Builder.of(
+                    CoralChestBlockEntity::new,
+                    CORAL_CHESTS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
 
     public static final java.util.List<RegistryObject<Block>> DISPLAY_CASES = new java.util.ArrayList<>();
