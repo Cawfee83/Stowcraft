@@ -18,7 +18,8 @@ public final class GlacialChestBlockEntity extends StowcraftContainerBlockEntity
     @Override protected SoundEvent openingSound() { return SoundEvents.AMETHYST_BLOCK_CHIME; }
     @Override protected SoundEvent closingSound() { return SoundEvents.GLASS_HIT; }
     @Override protected boolean soundsFollowLid() { return true; }
-    @Override protected float soundVolume() { return 0.45F; }
+    @Override protected float soundVolume() { return 1.0F; }
+    @Override protected float closingSoundVolume() { return 0.45F; }
     @Override protected float lidOpeningPitch() { return 1.25F; }
     @Override protected float lidClosingPitch() { return 0.85F; }
 }
