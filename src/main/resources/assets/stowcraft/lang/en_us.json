@@ -137,5 +137,15 @@
   "block.stowcraft.honeycomb_chest": "Honeycomb Chest",
   "container.stowcraft.honeycomb_chest": "Honeycomb Chest",
   "block.stowcraft.beehive_chest": "Beehive Chest",
-  "container.stowcraft.beehive_chest": "Beehive Chest"
+  "container.stowcraft.beehive_chest": "Beehive Chest",
+  "block.stowcraft.steel_crate_chest": "Steel Crate Chest",
+  "container.stowcraft.steel_crate_chest": "Steel Crate Chest",
+  "block.stowcraft.hazard_locker_chest": "Hazard Locker Chest",
+  "container.stowcraft.hazard_locker_chest": "Hazard Locker Chest",
+  "block.stowcraft.gearbox_chest": "Gearbox Chest",
+  "container.stowcraft.gearbox_chest": "Gearbox Chest",
+  "block.stowcraft.piston_vault_chest": "Piston Vault Chest",
+  "container.stowcraft.piston_vault_chest": "Piston Vault Chest",
+  "block.stowcraft.toolbox_chest": "Toolbox Chest",
+  "container.stowcraft.toolbox_chest": "Toolbox Chest"
 }

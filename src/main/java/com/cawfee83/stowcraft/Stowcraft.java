@@ -39,6 +39,21 @@ import com.cawfee83.stowcraft.hostility.wither.WitherChestBlockEntity;
 import com.cawfee83.stowcraft.hostility.enderman.EndermanChestItemRenderer;
 import com.cawfee83.stowcraft.hostility.ender_dragon.EnderDragonChestItemRenderer;
 import com.cawfee83.stowcraft.hostility.wither.WitherChestItemRenderer;
+import com.cawfee83.stowcraft.industrial.toolbox.ToolboxChestBlock;
+import com.cawfee83.stowcraft.industrial.toolbox.ToolboxChestBlockEntity;
+import com.cawfee83.stowcraft.industrial.toolbox.ToolboxChestItemRenderer;
+import com.cawfee83.stowcraft.industrial.piston_vault.PistonVaultChestBlock;
+import com.cawfee83.stowcraft.industrial.piston_vault.PistonVaultChestBlockEntity;
+import com.cawfee83.stowcraft.industrial.piston_vault.PistonVaultChestItemRenderer;
+import com.cawfee83.stowcraft.industrial.gearbox.GearboxChestBlock;
+import com.cawfee83.stowcraft.industrial.gearbox.GearboxChestBlockEntity;
+import com.cawfee83.stowcraft.industrial.gearbox.GearboxChestItemRenderer;
+import com.cawfee83.stowcraft.industrial.hazard_locker.HazardLockerChestBlock;
+import com.cawfee83.stowcraft.industrial.hazard_locker.HazardLockerChestBlockEntity;
+import com.cawfee83.stowcraft.industrial.hazard_locker.HazardLockerChestItemRenderer;
+import com.cawfee83.stowcraft.industrial.steel_crate.SteelCrateChestBlock;
+import com.cawfee83.stowcraft.industrial.steel_crate.SteelCrateChestBlockEntity;
+import com.cawfee83.stowcraft.industrial.steel_crate.SteelCrateChestItemRenderer;
 import com.cawfee83.stowcraft.apiary.beehive.BeehiveChestBlock;
 import com.cawfee83.stowcraft.apiary.beehive.BeehiveChestBlockEntity;
 import com.cawfee83.stowcraft.apiary.beehive.BeehiveChestItemRenderer;
@@ -1049,6 +1064,176 @@ public class Stowcraft {
                     () -> BlockEntityType.Builder.of(
                             WitherChestBlockEntity::new,
                             WITHER_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> TOOLBOX_CHEST =
+            BLOCKS.register("toolbox_chest",
+                    () -> new ToolboxChestBlock(
+                            BlockBehaviour.Properties.of(Material.METAL)
+                                    .strength(3.0F).sound(net.minecraft.world.level.block.SoundType.METAL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> TOOLBOX_CHEST_ITEM =
+            ITEMS.register("toolbox_chest",
+                    () -> new BlockItem(
+                            TOOLBOX_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new ToolboxChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<ToolboxChestBlockEntity>>
+            TOOLBOX_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("toolbox_chest",
+                    () -> BlockEntityType.Builder.of(
+                            ToolboxChestBlockEntity::new,
+                            TOOLBOX_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> PISTON_VAULT_CHEST =
+            BLOCKS.register("piston_vault_chest",
+                    () -> new PistonVaultChestBlock(
+                            BlockBehaviour.Properties.of(Material.METAL)
+                                    .strength(3.0F).sound(net.minecraft.world.level.block.SoundType.METAL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> PISTON_VAULT_CHEST_ITEM =
+            ITEMS.register("piston_vault_chest",
+                    () -> new BlockItem(
+                            PISTON_VAULT_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new PistonVaultChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<PistonVaultChestBlockEntity>>
+            PISTON_VAULT_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("piston_vault_chest",
+                    () -> BlockEntityType.Builder.of(
+                            PistonVaultChestBlockEntity::new,
+                            PISTON_VAULT_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> GEARBOX_CHEST =
+            BLOCKS.register("gearbox_chest",
+                    () -> new GearboxChestBlock(
+                            BlockBehaviour.Properties.of(Material.METAL)
+                                    .strength(3.0F).sound(net.minecraft.world.level.block.SoundType.METAL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> GEARBOX_CHEST_ITEM =
+            ITEMS.register("gearbox_chest",
+                    () -> new BlockItem(
+                            GEARBOX_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new GearboxChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<GearboxChestBlockEntity>>
+            GEARBOX_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("gearbox_chest",
+                    () -> BlockEntityType.Builder.of(
+                            GearboxChestBlockEntity::new,
+                            GEARBOX_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> HAZARD_LOCKER_CHEST =
+            BLOCKS.register("hazard_locker_chest",
+                    () -> new HazardLockerChestBlock(
+                            BlockBehaviour.Properties.of(Material.METAL)
+                                    .strength(3.0F).sound(net.minecraft.world.level.block.SoundType.METAL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> HAZARD_LOCKER_CHEST_ITEM =
+            ITEMS.register("hazard_locker_chest",
+                    () -> new BlockItem(
+                            HAZARD_LOCKER_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new HazardLockerChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<HazardLockerChestBlockEntity>>
+            HAZARD_LOCKER_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("hazard_locker_chest",
+                    () -> BlockEntityType.Builder.of(
+                            HazardLockerChestBlockEntity::new,
+                            HAZARD_LOCKER_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> STEEL_CRATE_CHEST =
+            BLOCKS.register("steel_crate_chest",
+                    () -> new SteelCrateChestBlock(
+                            BlockBehaviour.Properties.of(Material.METAL)
+                                    .strength(3.0F).sound(net.minecraft.world.level.block.SoundType.METAL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> STEEL_CRATE_CHEST_ITEM =
+            ITEMS.register("steel_crate_chest",
+                    () -> new BlockItem(
+                            STEEL_CRATE_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new SteelCrateChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<SteelCrateChestBlockEntity>>
+            STEEL_CRATE_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("steel_crate_chest",
+                    () -> BlockEntityType.Builder.of(
+                            SteelCrateChestBlockEntity::new,
+                            STEEL_CRATE_CHEST.get()
                     ).build(null));
 
     public static final RegistryObject<Block> BEEHIVE_CHEST =

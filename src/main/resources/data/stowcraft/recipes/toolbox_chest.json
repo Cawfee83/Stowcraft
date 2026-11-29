@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WAW",
+    "LCL",
+    "WBW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:iron_ingot"
+    },
+    "A": {
+      "item": "minecraft:red_dye"
+    },
+    "L": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "B": {
+      "item": "minecraft:tripwire_hook"
+    }
+  },
+  "result": {
+    "item": "stowcraft:toolbox_chest",
+    "count": 1
+  }
+}

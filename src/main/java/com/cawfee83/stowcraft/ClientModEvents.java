@@ -43,6 +43,11 @@ import com.cawfee83.stowcraft.hostility.zombified_piglin.ZombifiedPiglinChestMod
 import com.cawfee83.stowcraft.hostility.enderman.EndermanChestModel;
 import com.cawfee83.stowcraft.hostility.ender_dragon.EnderDragonChestModel;
 import com.cawfee83.stowcraft.hostility.wither.WitherChestModel;
+import com.cawfee83.stowcraft.industrial.toolbox.ToolboxChestModel;
+import com.cawfee83.stowcraft.industrial.piston_vault.PistonVaultChestModel;
+import com.cawfee83.stowcraft.industrial.gearbox.GearboxChestModel;
+import com.cawfee83.stowcraft.industrial.hazard_locker.HazardLockerChestModel;
+import com.cawfee83.stowcraft.industrial.steel_crate.SteelCrateChestModel;
 import com.cawfee83.stowcraft.apiary.beehive.BeehiveChestModel;
 import com.cawfee83.stowcraft.apiary.honeycomb.HoneycombChestModel;
 import com.cawfee83.stowcraft.apiary.honey.HoneyChestModel;
@@ -76,6 +81,11 @@ import com.cawfee83.stowcraft.hostility.zombified_piglin.ZombifiedPiglinChestRen
 import com.cawfee83.stowcraft.hostility.enderman.EndermanChestRenderer;
 import com.cawfee83.stowcraft.hostility.ender_dragon.EnderDragonChestRenderer;
 import com.cawfee83.stowcraft.hostility.wither.WitherChestRenderer;
+import com.cawfee83.stowcraft.industrial.toolbox.ToolboxChestRenderer;
+import com.cawfee83.stowcraft.industrial.piston_vault.PistonVaultChestRenderer;
+import com.cawfee83.stowcraft.industrial.gearbox.GearboxChestRenderer;
+import com.cawfee83.stowcraft.industrial.hazard_locker.HazardLockerChestRenderer;
+import com.cawfee83.stowcraft.industrial.steel_crate.SteelCrateChestRenderer;
 import com.cawfee83.stowcraft.apiary.beehive.BeehiveChestRenderer;
 import com.cawfee83.stowcraft.apiary.honeycomb.HoneycombChestRenderer;
 import com.cawfee83.stowcraft.apiary.honey.HoneyChestRenderer;
@@ -192,6 +202,11 @@ public class ClientModEvents {
         event.registerBlockEntityRenderer(Stowcraft.ENDERMAN_CHEST_ENTITY.get(), EndermanChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.ENDER_DRAGON_CHEST_ENTITY.get(), EnderDragonChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.WITHER_CHEST_ENTITY.get(), WitherChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.TOOLBOX_CHEST_ENTITY.get(), ToolboxChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.PISTON_VAULT_CHEST_ENTITY.get(), PistonVaultChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.GEARBOX_CHEST_ENTITY.get(), GearboxChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.HAZARD_LOCKER_CHEST_ENTITY.get(), HazardLockerChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.STEEL_CRATE_CHEST_ENTITY.get(), SteelCrateChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.BEEHIVE_CHEST_ENTITY.get(), BeehiveChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.HONEYCOMB_CHEST_ENTITY.get(), HoneycombChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.HONEY_CHEST_ENTITY.get(), HoneyChestRenderer::new);
@@ -258,6 +273,11 @@ public class ClientModEvents {
         event.registerLayerDefinition(EndermanChestModel.LAYER_LOCATION, EndermanChestModel::createBodyLayer);
         event.registerLayerDefinition(EnderDragonChestModel.LAYER_LOCATION, EnderDragonChestModel::createBodyLayer);
         event.registerLayerDefinition(WitherChestModel.LAYER_LOCATION, WitherChestModel::createBodyLayer);
+        event.registerLayerDefinition(ToolboxChestModel.LAYER_LOCATION, ToolboxChestModel::createBodyLayer);
+        event.registerLayerDefinition(PistonVaultChestModel.LAYER_LOCATION, PistonVaultChestModel::createBodyLayer);
+        event.registerLayerDefinition(GearboxChestModel.LAYER_LOCATION, GearboxChestModel::createBodyLayer);
+        event.registerLayerDefinition(HazardLockerChestModel.LAYER_LOCATION, HazardLockerChestModel::createBodyLayer);
+        event.registerLayerDefinition(SteelCrateChestModel.LAYER_LOCATION, SteelCrateChestModel::createBodyLayer);
         event.registerLayerDefinition(BeehiveChestModel.LAYER_LOCATION, BeehiveChestModel::createBodyLayer);
         event.registerLayerDefinition(HoneycombChestModel.LAYER_LOCATION, HoneycombChestModel::createBodyLayer);
         event.registerLayerDefinition(HoneyChestModel.LAYER_LOCATION, HoneyChestModel::createBodyLayer);

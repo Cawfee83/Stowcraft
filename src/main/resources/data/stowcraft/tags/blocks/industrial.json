@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "stowcraft:iron_chest",
+    "stowcraft:gold_chest",
+    "stowcraft:copper_chest",
+    "stowcraft:steel_crate_chest",
+    "stowcraft:hazard_locker_chest",
+    "stowcraft:gearbox_chest",
+    "stowcraft:piston_vault_chest",
+    "stowcraft:toolbox_chest"
+  ]
+}

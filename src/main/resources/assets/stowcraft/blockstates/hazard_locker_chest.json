@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "stowcraft:block/hazard_locker_chest"
+    }
+  }
+}
