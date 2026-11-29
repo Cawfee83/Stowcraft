@@ -10,6 +10,9 @@ import net.minecraft.network.chat.Component;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.resources.ResourceLocation;
+import com.cawfee83.stowcraft.client.StowcraftClientSettings;
+import net.minecraft.client.renderer.Rect2i;
+import java.util.List;
 public class StowcraftContainerScreen extends AbstractContainerScreen<StowcraftContainerMenu> {
     private static final ResourceLocation BG=new ResourceLocation("textures/gui/container/generic_54.png");
     private EditBox label;
@@ -20,9 +23,17 @@ public class StowcraftContainerScreen extends AbstractContainerScreen<StowcraftC
     }
     private int extraRowsHeight(){return (menu.getRowCount()-3)*18;}
     protected int topExtension() { return 0; }
+    protected int panelColor(int argb){return StowcraftClientSettings.alpha(argb,StowcraftClientSettings.get().opacity());}
+    public List<Rect2i> extraGuiAreas(){
+        int header=topExtension();
+        return header==0?List.of():List.of(new Rect2i(leftPos,Math.max(0,topPos-header),imageWidth,Math.min(header,Math.max(0,topPos))));
+    }
     @Override protected void init(){
         super.init();
-        topPos += topExtension()/2;
+        var layout=StowcraftClientSettings.get();
+        leftPos=StowcraftClientSettings.horizontal(width,imageWidth,layout);
+        int fullHeight=imageHeight+topExtension();
+        topPos=StowcraftClientSettings.position(height,fullHeight,layout.vertical())+topExtension();
         label=new EditBox(font,leftPos+8,topPos+171+extraRowsHeight(),112,16,Component.literal("Nameplate"));
         label.setMaxLength(24);
         if(minecraft.level.getBlockEntity(menu.pos) instanceof StowcraftContainerBlockEntity s) label.setValue(s.getLabel());
@@ -33,16 +44,29 @@ public class StowcraftContainerScreen extends AbstractContainerScreen<StowcraftC
     private void save(){StowcraftContainerNetwork.CHANNEL.sendToServer(new StowcraftContainerNetwork.Rename(menu.containerId,label.getValue()));}
     @Override protected void renderBg(PoseStack p,float partial,int x,int y){
         RenderSystem.setShaderTexture(0,BG);
-        blit(p,leftPos,topPos,0,0,176,71+extraRowsHeight());
-        blit(p,leftPos,topPos+71+extraRowsHeight(),0,126,176,95);
-        fill(p,leftPos,topPos+166+extraRowsHeight(),leftPos+176,topPos+195+extraRowsHeight(),0xff000000);
-        fill(p,leftPos+1,topPos+166+extraRowsHeight(),leftPos+175,topPos+194+extraRowsHeight(),0xff555555);
-        fill(p,leftPos+2,topPos+166+extraRowsHeight(),leftPos+174,topPos+192+extraRowsHeight(),0xffc6c6c6);
-        fill(p,leftPos+1,topPos+166+extraRowsHeight(),leftPos+3,topPos+192+extraRowsHeight(),0xffffffff);
-        fill(p,leftPos+3,topPos+192+extraRowsHeight(),leftPos+173,topPos+194+extraRowsHeight(),0xff555555);
+        RenderSystem.enableBlend();RenderSystem.defaultBlendFunc();
+        RenderSystem.setShaderColor(1F,1F,1F,StowcraftClientSettings.get().opacity()/100F);
+        try{
+            blit(p,leftPos,topPos,0,0,176,71+extraRowsHeight());
+            blit(p,leftPos,topPos+71+extraRowsHeight(),0,126,176,95);
+        }finally{
+            RenderSystem.setShaderColor(1F,1F,1F,1F);RenderSystem.disableBlend();
+        }
+        int y=topPos+166+extraRowsHeight();
+        // Non-overlapping strips avoid stacking translucent fills into an opaque footer.
+        fill(p,leftPos,y,leftPos+176,y+1,panelColor(0xff000000));
+        fill(p,leftPos,y+28,leftPos+176,y+29,panelColor(0xff000000));
+        fill(p,leftPos,y+1,leftPos+1,y+28,panelColor(0xff000000));
+        fill(p,leftPos+175,y+1,leftPos+176,y+28,panelColor(0xff000000));
+        fill(p,leftPos+1,y+1,leftPos+175,y+2,panelColor(0xffffffff));
+        fill(p,leftPos+1,y+2,leftPos+3,y+26,panelColor(0xffffffff));
+        fill(p,leftPos+3,y+2,leftPos+173,y+26,panelColor(0xffc6c6c6));
+        fill(p,leftPos+173,y+2,leftPos+175,y+26,panelColor(0xff555555));
+        fill(p,leftPos+1,y+26,leftPos+175,y+28,panelColor(0xff555555));
     }
     @Override public void render(PoseStack p,int x,int y,float partial){
-        renderBackground(p);super.render(p,x,y,partial);renderTooltip(p,x,y);
+        if(StowcraftClientSettings.get().dimWorld())renderBackground(p);
+        super.render(p,x,y,partial);renderTooltip(p,x,y);
     }
     @Override public boolean keyPressed(int key,int scan,int mods){
         if(label.isFocused() && key!=256){

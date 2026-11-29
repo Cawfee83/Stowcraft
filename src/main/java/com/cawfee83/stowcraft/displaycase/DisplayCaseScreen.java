@@ -28,6 +28,7 @@ public final class DisplayCaseScreen extends StowcraftContainerScreen {
     private void send(int action) {
         DisplayCaseNetwork.CHANNEL.sendToServer(new DisplayCaseNetwork.Action(menu.containerId, action));
     }
+    @Override protected int topExtension(){return 32;}
     @Override protected void init() {
         super.init();
         addRenderableWidget(new Button(leftPos, topPos - 30, 24, 20,
@@ -42,9 +43,9 @@ public final class DisplayCaseScreen extends StowcraftContainerScreen {
     @Override protected void renderBg(PoseStack pose, float partialTick, int mouseX, int mouseY) {
         super.renderBg(pose, partialTick, mouseX, mouseY);
         int x = leftPos + PREVIEW_X, y = topPos + PREVIEW_Y;
-        fill(pose, x - 2, y - 2, x + 20, y + 20, 0xff242424);
-        fill(pose, x - 1, y - 1, x + 19, y + 19, 0xff8b8b8b);
-        fill(pose, x, y, x + 18, y + 18, 0xff373737);
+        fill(pose, x - 2, y - 2, x + 20, y + 20, panelColor(0xff242424));
+        fill(pose, x - 1, y - 1, x + 19, y + 19, panelColor(0xff8b8b8b));
+        fill(pose, x, y, x + 18, y + 18, panelColor(0xff373737));
     }
     @Override public void render(PoseStack pose, int mouseX, int mouseY, float partialTick) {
         super.render(pose, mouseX, mouseY, partialTick);

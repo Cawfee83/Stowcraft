@@ -656,6 +656,8 @@ public class Stowcraft {
 
     public Stowcraft(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
+        net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                () -> com.cawfee83.stowcraft.client.StowcraftClientConfig::register);
 
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);

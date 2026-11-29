@@ -49,9 +49,13 @@ public final class AquariumChestScreen extends StowcraftContainerScreen {
     }
     @Override protected void renderBg(PoseStack pose,float partial,int mouseX,int mouseY){
         super.renderBg(pose,partial,mouseX,mouseY);
-        fill(pose,leftPos,topPos-HEADER,leftPos+176,topPos-1,0xff373737);
-        fill(pose,leftPos+1,topPos-HEADER+1,leftPos+175,topPos-2,0xffc6c6c6);
-        fill(pose,leftPos+3,topPos-HEADER+3,leftPos+39,topPos-4,0xff24454d);
+        int y=topPos-HEADER;
+        fill(pose,leftPos,y,leftPos+176,y+1,panelColor(0xff373737));
+        fill(pose,leftPos,topPos-2,leftPos+176,topPos-1,panelColor(0xff373737));
+        fill(pose,leftPos,y+1,leftPos+1,topPos-2,panelColor(0xff373737));
+        fill(pose,leftPos+175,y+1,leftPos+176,topPos-2,panelColor(0xff373737));
+        fill(pose,leftPos+1,y+1,leftPos+175,topPos-2,panelColor(0xffc6c6c6));
+        fill(pose,leftPos+3,y+3,leftPos+39,topPos-4,panelColor(0xff24454d));
         AquariumFish f=selection();
         String[] values={f.typeName(),colorName(f.body()),colorName(f.pattern())};
         for(int i=0;i<3;i++){
