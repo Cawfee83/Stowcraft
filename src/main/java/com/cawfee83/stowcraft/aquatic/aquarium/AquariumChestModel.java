@@ -18,7 +18,7 @@ public final class AquariumChestModel {
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh=new MeshDefinition();
         PartDefinition root=mesh.getRoot();
-        root.addOrReplaceChild("frame_base", CubeListBuilder.create().texOffs(0, 0).addBox(-7.8F, -2.0F, -7.8F, 15.6F, 2.0F, 15.6F, new CubeDeformation(0.0F))
+        root.addOrReplaceChild("frame_base", CubeListBuilder.create().texOffs(0, 0).addBox(-7.8F, -2.035F, -7.8F, 15.6F, 2.0F, 15.6F, new CubeDeformation(0.0F))
                 .texOffs(62, 0).addBox(-6.55F, -3.02F, -6.55F, 13.1F, 1.0F, 13.1F, new CubeDeformation(0.0F))
                 .texOffs(116, 0).addBox(6.783F, -13.98F, -7.783F, 1.0F, 12.0F, 1.0F, new CubeDeformation(0.0F))
                 .texOffs(122, 0).addBox(6.783F, -13.98F, 6.7F, 1.0F, 12.0F, 1.0F, new CubeDeformation(0.0F))
