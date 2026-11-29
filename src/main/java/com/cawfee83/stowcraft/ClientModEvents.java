@@ -31,7 +31,9 @@ import com.cawfee83.stowcraft.husbandry.pig.PigChestModel;
 import com.cawfee83.stowcraft.husbandry.panda.PandaChestModel;
 import com.cawfee83.stowcraft.husbandry.polarbear.PolarBearChestModel;
 import com.cawfee83.stowcraft.husbandry.bee.BeeChestModel;
+import com.cawfee83.stowcraft.husbandry.horse.HorseChestModel;
 import com.cawfee83.stowcraft.husbandry.bee.BeeChestRenderer;
+import com.cawfee83.stowcraft.husbandry.horse.HorseChestRenderer;
 import com.cawfee83.stowcraft.husbandry.polarbear.PolarBearChestRenderer;
 import com.cawfee83.stowcraft.husbandry.panda.PandaChestRenderer;
 import com.cawfee83.stowcraft.husbandry.pig.PigChestRenderer;
@@ -116,6 +118,7 @@ public class ClientModEvents {
         event.registerBlockEntityRenderer(Stowcraft.PANDA_CHEST_ENTITY.get(), PandaChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.POLAR_BEAR_CHEST_ENTITY.get(), PolarBearChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.BEE_CHEST_ENTITY.get(), BeeChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.HORSE_CHEST_ENTITY.get(), HorseChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.CHICKEN_CHEST_ENTITY.get(), ChickenChestRenderer::new);
         event.registerBlockEntityRenderer(
                 Stowcraft.LEATHER_SATCHEL_ENTITY.get(),
@@ -150,6 +153,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(PandaChestModel.LAYER_LOCATION, PandaChestModel::createBodyLayer);
         event.registerLayerDefinition(PolarBearChestModel.LAYER_LOCATION, PolarBearChestModel::createBodyLayer);
         event.registerLayerDefinition(BeeChestModel.LAYER_LOCATION, BeeChestModel::createBodyLayer);
+        event.registerLayerDefinition(HorseChestModel.LAYER_LOCATION, HorseChestModel::createBodyLayer);
         event.registerLayerDefinition(ChickenChestModel.LAYER_LOCATION, ChickenChestModel::createBodyLayer);
         event.registerLayerDefinition(
                 CowChestModel.LAYER_LOCATION,
