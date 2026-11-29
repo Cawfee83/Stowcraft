@@ -1,5 +1,7 @@
 
 package com.cawfee83.stowcraft;
+import com.cawfee83.stowcraft.aquatic.prismarine.PrismarineChestModel;
+import com.cawfee83.stowcraft.aquatic.prismarine.PrismarineChestRenderer;
 import com.cawfee83.stowcraft.aquatic.coral.TubeCoralChestModel;
 import com.cawfee83.stowcraft.aquatic.coral.BrainCoralChestModel;
 import com.cawfee83.stowcraft.aquatic.coral.BubbleCoralChestModel;
@@ -85,6 +87,7 @@ public class ClientModEvents {
         event.registerBlockEntityRenderer(Stowcraft.AQUARIUM_CHEST_ENTITY.get(), AquariumChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.NAUTILUS_CLAM_ENTITY.get(), NautilusClamRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.SNOWBOUND_CHEST_ENTITY.get(), SnowboundChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.PRISMARINE_CHEST_ENTITY.get(), PrismarineChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.CORAL_CHEST_ENTITY.get(), CoralChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.DISPLAY_CASE_ENTITY.get(), DisplayCaseRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.VOID_RELIQUARY_ENTITY.get(), VoidReliquaryRenderer::new);
@@ -109,6 +112,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(AquariumChestModel.LAYER_LOCATION, AquariumChestModel::createBodyLayer);
         event.registerLayerDefinition(NautilusClamModel.LAYER_LOCATION, NautilusClamModel::createBodyLayer);
         event.registerLayerDefinition(SnowboundChestModel.LAYER_LOCATION, SnowboundChestModel::createBodyLayer);
+        event.registerLayerDefinition(PrismarineChestModel.LAYER_LOCATION, PrismarineChestModel::createBodyLayer);
         event.registerLayerDefinition(TubeCoralChestModel.LAYER_LOCATION, TubeCoralChestModel::createBodyLayer);
         event.registerLayerDefinition(BrainCoralChestModel.LAYER_LOCATION, BrainCoralChestModel::createBodyLayer);
         event.registerLayerDefinition(BubbleCoralChestModel.LAYER_LOCATION, BubbleCoralChestModel::createBodyLayer);
