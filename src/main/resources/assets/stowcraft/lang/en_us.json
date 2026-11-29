@@ -63,5 +63,7 @@
   "block.stowcraft.fox_chest": "Fox Chest",
   "container.stowcraft.fox_chest": "Fox Chest",
   "block.stowcraft.rabbit_chest": "Rabbit Chest",
-  "container.stowcraft.rabbit_chest": "Rabbit Chest"
+  "container.stowcraft.rabbit_chest": "Rabbit Chest",
+  "block.stowcraft.frog_chest": "Frog Chest",
+  "container.stowcraft.frog_chest": "Frog Chest"
 }
