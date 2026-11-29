@@ -75,5 +75,7 @@
   "block.stowcraft.bee_chest": "Bee Chest",
   "container.stowcraft.bee_chest": "Bee Chest",
   "block.stowcraft.horse_chest": "Horse Chest",
-  "container.stowcraft.horse_chest": "Horse Chest"
+  "container.stowcraft.horse_chest": "Horse Chest",
+  "block.stowcraft.donkey_chest": "Donkey Chest",
+  "container.stowcraft.donkey_chest": "Donkey Chest"
 }
