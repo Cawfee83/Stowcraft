@@ -35,8 +35,8 @@ public final class AquariumChestRenderer implements BlockEntityRenderer<Aquarium
         model.renderFrame(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),light,overlay);
 
         // No entity is spawned: the vanilla model swims inside a bounded parametric path.
-        // Saved identity follows the aquarium into its item and back into the world.
-        long seed=chest.getFishSeed();
+        // Position-derived appearance survives reloads and is identical for all clients.
+        long seed=chest.getBlockPos().asLong();
         seed=(seed^(seed>>>33))*0xff51afd7ed558ccdL;
         seed=(seed^(seed>>>33))*0xc4ceb9fe1a85ec53L;
         seed^=seed>>>33;

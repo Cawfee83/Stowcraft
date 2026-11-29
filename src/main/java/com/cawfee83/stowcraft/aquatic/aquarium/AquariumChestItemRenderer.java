@@ -22,7 +22,6 @@ public final class AquariumChestItemRenderer extends BlockEntityWithoutLevelRend
                              MultiBufferSource buffer, int light, int overlay) {
         AquariumChestBlockEntity entity = new AquariumChestBlockEntity(BlockPos.ZERO,
                 ((BlockItem) stack.getItem()).getBlock().defaultBlockState());
-        entity.readFishIdentity(stack.getTagElement("BlockEntityTag"));
         Minecraft.getInstance().getBlockEntityRenderDispatcher().renderItem(entity, pose, buffer, light, overlay);
     }
 }

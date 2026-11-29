@@ -6,20 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "stowcraft:aquarium_chest",
-          "functions": [
-            {
-              "function": "minecraft:copy_nbt",
-              "source": "block_entity",
-              "ops": [
-                {
-                  "source": "AquariumFishSeed",
-                  "target": "BlockEntityTag.AquariumFishSeed",
-                  "op": "replace"
-                }
-              ]
-            }
-          ]
+          "name": "stowcraft:aquarium_chest"
         }
       ],
       "conditions": [
