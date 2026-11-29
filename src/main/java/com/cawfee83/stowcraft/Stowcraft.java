@@ -39,6 +39,27 @@ import com.cawfee83.stowcraft.hostility.wither.WitherChestBlockEntity;
 import com.cawfee83.stowcraft.hostility.enderman.EndermanChestItemRenderer;
 import com.cawfee83.stowcraft.hostility.ender_dragon.EnderDragonChestItemRenderer;
 import com.cawfee83.stowcraft.hostility.wither.WitherChestItemRenderer;
+import com.cawfee83.stowcraft.husbandry.strider.StriderChestBlock;
+import com.cawfee83.stowcraft.husbandry.strider.StriderChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.strider.StriderChestItemRenderer;
+import com.cawfee83.stowcraft.husbandry.villager.VillagerChestBlock;
+import com.cawfee83.stowcraft.husbandry.villager.VillagerChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.villager.VillagerChestItemRenderer;
+import com.cawfee83.stowcraft.husbandry.bat.BatChestBlock;
+import com.cawfee83.stowcraft.husbandry.bat.BatChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.bat.BatChestItemRenderer;
+import com.cawfee83.stowcraft.husbandry.parrot.ParrotChestBlock;
+import com.cawfee83.stowcraft.husbandry.parrot.ParrotChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.parrot.ParrotChestItemRenderer;
+import com.cawfee83.stowcraft.hostility.phantom.PhantomChestBlock;
+import com.cawfee83.stowcraft.hostility.phantom.PhantomChestBlockEntity;
+import com.cawfee83.stowcraft.hostility.phantom.PhantomChestItemRenderer;
+import com.cawfee83.stowcraft.hostility.vex.VexChestBlock;
+import com.cawfee83.stowcraft.hostility.vex.VexChestBlockEntity;
+import com.cawfee83.stowcraft.hostility.vex.VexChestItemRenderer;
+import com.cawfee83.stowcraft.hostility.guardian.GuardianChestBlock;
+import com.cawfee83.stowcraft.hostility.guardian.GuardianChestBlockEntity;
+import com.cawfee83.stowcraft.hostility.guardian.GuardianChestItemRenderer;
 import com.cawfee83.stowcraft.hostility.spider.SpiderChestBlock;
 import com.cawfee83.stowcraft.hostility.spider.SpiderChestBlockEntity;
 import com.cawfee83.stowcraft.hostility.spider.SpiderChestItemRenderer;
@@ -1019,6 +1040,244 @@ public class Stowcraft {
                     () -> BlockEntityType.Builder.of(
                             WitherChestBlockEntity::new,
                             WITHER_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> STRIDER_CHEST =
+            BLOCKS.register("strider_chest",
+                    () -> new StriderChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> STRIDER_CHEST_ITEM =
+            ITEMS.register("strider_chest",
+                    () -> new BlockItem(
+                            STRIDER_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new StriderChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<StriderChestBlockEntity>>
+            STRIDER_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("strider_chest",
+                    () -> BlockEntityType.Builder.of(
+                            StriderChestBlockEntity::new,
+                            STRIDER_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> VILLAGER_CHEST =
+            BLOCKS.register("villager_chest",
+                    () -> new VillagerChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> VILLAGER_CHEST_ITEM =
+            ITEMS.register("villager_chest",
+                    () -> new BlockItem(
+                            VILLAGER_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new VillagerChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<VillagerChestBlockEntity>>
+            VILLAGER_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("villager_chest",
+                    () -> BlockEntityType.Builder.of(
+                            VillagerChestBlockEntity::new,
+                            VILLAGER_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> BAT_CHEST =
+            BLOCKS.register("bat_chest",
+                    () -> new BatChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> BAT_CHEST_ITEM =
+            ITEMS.register("bat_chest",
+                    () -> new BlockItem(
+                            BAT_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new BatChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<BatChestBlockEntity>>
+            BAT_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("bat_chest",
+                    () -> BlockEntityType.Builder.of(
+                            BatChestBlockEntity::new,
+                            BAT_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> PARROT_CHEST =
+            BLOCKS.register("parrot_chest",
+                    () -> new ParrotChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> PARROT_CHEST_ITEM =
+            ITEMS.register("parrot_chest",
+                    () -> new BlockItem(
+                            PARROT_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new ParrotChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<ParrotChestBlockEntity>>
+            PARROT_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("parrot_chest",
+                    () -> BlockEntityType.Builder.of(
+                            ParrotChestBlockEntity::new,
+                            PARROT_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> PHANTOM_CHEST =
+            BLOCKS.register("phantom_chest",
+                    () -> new PhantomChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> PHANTOM_CHEST_ITEM =
+            ITEMS.register("phantom_chest",
+                    () -> new BlockItem(
+                            PHANTOM_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new PhantomChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<PhantomChestBlockEntity>>
+            PHANTOM_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("phantom_chest",
+                    () -> BlockEntityType.Builder.of(
+                            PhantomChestBlockEntity::new,
+                            PHANTOM_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> VEX_CHEST =
+            BLOCKS.register("vex_chest",
+                    () -> new VexChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> VEX_CHEST_ITEM =
+            ITEMS.register("vex_chest",
+                    () -> new BlockItem(
+                            VEX_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new VexChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<VexChestBlockEntity>>
+            VEX_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("vex_chest",
+                    () -> BlockEntityType.Builder.of(
+                            VexChestBlockEntity::new,
+                            VEX_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> GUARDIAN_CHEST =
+            BLOCKS.register("guardian_chest",
+                    () -> new GuardianChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> GUARDIAN_CHEST_ITEM =
+            ITEMS.register("guardian_chest",
+                    () -> new BlockItem(
+                            GUARDIAN_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new GuardianChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<GuardianChestBlockEntity>>
+            GUARDIAN_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("guardian_chest",
+                    () -> BlockEntityType.Builder.of(
+                            GuardianChestBlockEntity::new,
+                            GUARDIAN_CHEST.get()
                     ).build(null));
 
     public static final RegistryObject<Block> SPIDER_CHEST =
