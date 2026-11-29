@@ -71,5 +71,7 @@
   "block.stowcraft.panda_chest": "Panda Chest",
   "container.stowcraft.panda_chest": "Panda Chest",
   "block.stowcraft.polar_bear_chest": "Polar Bear Chest",
-  "container.stowcraft.polar_bear_chest": "Polar Bear Chest"
+  "container.stowcraft.polar_bear_chest": "Polar Bear Chest",
+  "block.stowcraft.bee_chest": "Bee Chest",
+  "container.stowcraft.bee_chest": "Bee Chest"
 }
