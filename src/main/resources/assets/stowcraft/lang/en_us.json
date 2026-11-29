@@ -41,5 +41,6 @@
   "container.stowcraft.chicken_chest": "Chicken Chest",
   "block.stowcraft.ice_glacial_chest": "Ice Glacial Chest",
   "block.stowcraft.packed_ice_glacial_chest": "Packed Ice Glacial Chest",
-  "block.stowcraft.blue_ice_glacial_chest": "Blue Ice Glacial Chest"
+  "block.stowcraft.blue_ice_glacial_chest": "Blue Ice Glacial Chest",
+  "block.stowcraft.snowbound_chest": "Snowbound Chest"
 }
