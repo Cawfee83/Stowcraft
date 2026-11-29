@@ -144,6 +144,40 @@ public class Stowcraft {
                             PIG_CHEST.get()
                     ).build(null));
 
+    public static final RegistryObject<Block> CHICKEN_CHEST =
+            BLOCKS.register("chicken_chest",
+                    () -> new ChickenChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> CHICKEN_CHEST_ITEM =
+            ITEMS.register("chicken_chest",
+                    () -> new BlockItem(
+                            CHICKEN_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new ChickenChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<ChickenChestBlockEntity>>
+            CHICKEN_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("chicken_chest",
+                    () -> BlockEntityType.Builder.of(
+                            ChickenChestBlockEntity::new,
+                            CHICKEN_CHEST.get()
+                    ).build(null));
+
     public static final RegistryObject<Block> STONE_BRICK_COFFER =
             BLOCKS.register("stone_brick_coffer",
                     () -> new StoneBrickCofferBlock(
