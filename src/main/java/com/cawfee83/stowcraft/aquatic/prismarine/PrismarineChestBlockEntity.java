@@ -15,8 +15,8 @@ public final class PrismarineChestBlockEntity extends StowcraftContainerBlockEnt
     }
     public String variant() { return ForgeRegistries.BLOCKS.getKey(getBlockState().getBlock()).getPath(); }
     @Override protected Component getDefaultName() { return Component.translatable("block.stowcraft." + variant()); }
-    @Override protected SoundEvent openingSound() { return SoundEvents.STONE_STEP; }
-    @Override protected SoundEvent closingSound() { return SoundEvents.STONE_PLACE; }
+    @Override protected SoundEvent openingSound() { return variant().equals("sea_lantern_chest") ? SoundEvents.AMETHYST_BLOCK_STEP : SoundEvents.STONE_STEP; }
+    @Override protected SoundEvent closingSound() { return variant().equals("sea_lantern_chest") ? SoundEvents.AMETHYST_BLOCK_PLACE : SoundEvents.STONE_PLACE; }
     @Override protected boolean soundsFollowLid() { return true; }
     @Override protected float soundVolume() { return 0.55F; }
     @Override protected float closingSoundVolume() { return 0.4F; }
