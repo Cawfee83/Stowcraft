@@ -12,8 +12,10 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class PrismarineChestRenderer implements BlockEntityRenderer<PrismarineChestBlockEntity> {
     private final PrismarineChestModel model;
+    private final PrismarineBricksChestModel bricksModel;
     public PrismarineChestRenderer(BlockEntityRendererProvider.Context context) {
         model = new PrismarineChestModel(context.bakeLayer(PrismarineChestModel.LAYER_LOCATION));
+        bricksModel = new PrismarineBricksChestModel(context.bakeLayer(PrismarineBricksChestModel.LAYER_LOCATION));
     }
     @Override public void render(PrismarineChestBlockEntity chest, float partialTick, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
         String variant = chest.variant();
@@ -22,8 +24,14 @@ public final class PrismarineChestRenderer implements BlockEntityRenderer<Prisma
         pose.translate(0.5D, 1.5D, 0.5D);
         pose.mulPose(Vector3f.YP.rotationDegrees(180.0F - chest.getBlockState().getValue(PrismarineChestBlock.FACING).toYRot()));
         pose.scale(-1.0F, -1.0F, 1.0F);
-        model.setOpenness(chest.getOpenNess(partialTick));
-        model.render(pose, buffer.getBuffer(RenderType.entityCutoutNoCull(texture)), light, overlay);
+        var consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(texture));
+        if (variant.equals("prismarine_bricks_chest")) {
+            bricksModel.setOpenness(chest.getOpenNess(partialTick));
+            bricksModel.render(pose, consumer, light, overlay);
+        } else {
+            model.setOpenness(chest.getOpenNess(partialTick));
+            model.render(pose, consumer, light, overlay);
+        }
         String label = chest.getLabel();
         if (!label.isEmpty()) {
             var font = Minecraft.getInstance().font;
