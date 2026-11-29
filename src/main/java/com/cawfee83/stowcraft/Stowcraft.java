@@ -32,10 +32,13 @@ import com.cawfee83.stowcraft.hostility.zombified_piglin.ZombifiedPiglinChestBlo
 import com.cawfee83.stowcraft.hostility.zombified_piglin.ZombifiedPiglinChestItemRenderer;
 import com.cawfee83.stowcraft.hostility.enderman.EndermanChestBlock;
 import com.cawfee83.stowcraft.hostility.ender_dragon.EnderDragonChestBlock;
+import com.cawfee83.stowcraft.hostility.wither.WitherChestBlock;
 import com.cawfee83.stowcraft.hostility.enderman.EndermanChestBlockEntity;
 import com.cawfee83.stowcraft.hostility.ender_dragon.EnderDragonChestBlockEntity;
+import com.cawfee83.stowcraft.hostility.wither.WitherChestBlockEntity;
 import com.cawfee83.stowcraft.hostility.enderman.EndermanChestItemRenderer;
 import com.cawfee83.stowcraft.hostility.ender_dragon.EnderDragonChestItemRenderer;
+import com.cawfee83.stowcraft.hostility.wither.WitherChestItemRenderer;
 import com.cawfee83.stowcraft.hostility.spider.SpiderChestBlock;
 import com.cawfee83.stowcraft.hostility.spider.SpiderChestBlockEntity;
 import com.cawfee83.stowcraft.hostility.spider.SpiderChestItemRenderer;
@@ -982,6 +985,40 @@ public class Stowcraft {
                     () -> BlockEntityType.Builder.of(
                             EnderDragonChestBlockEntity::new,
                             ENDER_DRAGON_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> WITHER_CHEST =
+            BLOCKS.register("wither_chest",
+                    () -> new WitherChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> WITHER_CHEST_ITEM =
+            ITEMS.register("wither_chest",
+                    () -> new BlockItem(
+                            WITHER_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new WitherChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<WitherChestBlockEntity>>
+            WITHER_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("wither_chest",
+                    () -> BlockEntityType.Builder.of(
+                            WitherChestBlockEntity::new,
+                            WITHER_CHEST.get()
                     ).build(null));
 
     public static final RegistryObject<Block> SPIDER_CHEST =
