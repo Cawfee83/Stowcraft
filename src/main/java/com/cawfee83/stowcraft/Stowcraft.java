@@ -498,10 +498,11 @@ public class Stowcraft {
 
     public static final java.util.List<RegistryObject<Block>> PRISMARINE_CHESTS = new java.util.ArrayList<>();
     static {
-        for (String name : new String[]{"prismarine_chest", "prismarine_bricks_chest", "dark_prismarine_chest"}) {
+        for (String name : new String[]{"prismarine_chest", "prismarine_bricks_chest", "dark_prismarine_chest", "sea_lantern_chest"}) {
             RegistryObject<Block> block = BLOCKS.register(name, () -> new PrismarineChestBlock(
                     BlockBehaviour.Properties.of(Material.STONE).strength(2.0F, 3.0F)
                             .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.STONE)
+                            .lightLevel(state -> name.equals("sea_lantern_chest") ? 15 : 0)
                             .noOcclusion()));
             PRISMARINE_CHESTS.add(block);
             ITEMS.register(name, () -> new BlockItem(block.get(),
