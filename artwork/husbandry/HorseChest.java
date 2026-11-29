@@ -52,9 +52,7 @@ public final class HorseChestModel {
             .texOffs(0,132).addBox(-2.1F,-11.6F,-2.5F,4F,2F,7F,new CubeDeformation(0F))
             .texOffs(24,132).addBox(-2.05F,-10F,5F,4F,8F,2F,new CubeDeformation(0F))
             .texOffs(38,132).addBox(-1.65F,-11.05F,-7.35F,3F,3F,2F,new CubeDeformation(0F))
-            .texOffs(50,132).addBox(-4.58F,-5.15F,-7.8F,9F,1F,2F,new CubeDeformation(0F))
-            .texOffs(74,132).addBox(-5.14F,-9.2F,-1.2F,1F,4F,2F,new CubeDeformation(0F))
-            .texOffs(82,132).addBox(4.28F,-9.2F,-1.2F,1F,4F,2F,new CubeDeformation(0F)),PartPose.offset(0F,-4.15F,-20F));
+            .texOffs(50,132).addBox(-4.58F,-5.15F,-7.8F,9F,1F,2F,new CubeDeformation(0F)),PartPose.offset(0F,-4.15F,-20F));
         PartDefinition ear_left = head.addOrReplaceChild("ear_left",CubeListBuilder.create()
             .texOffs(90,132).addBox(-1.2F,-4F,-1.1F,3F,4F,3F,new CubeDeformation(0F)),PartPose.offset(-3.6F,-9F,-2F));
         PartDefinition ear_right = head.addOrReplaceChild("ear_right",CubeListBuilder.create()
