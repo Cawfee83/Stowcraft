@@ -3,6 +3,9 @@ package com.cawfee83.stowcraft;
 import com.cawfee83.stowcraft.husbandry.bee.BeeChestBlock;
 import com.cawfee83.stowcraft.husbandry.bee.BeeChestBlockEntity;
 import com.cawfee83.stowcraft.husbandry.bee.BeeChestItemRenderer;
+import com.cawfee83.stowcraft.husbandry.horse.HorseChestBlock;
+import com.cawfee83.stowcraft.husbandry.horse.HorseChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.horse.HorseChestItemRenderer;
 import com.cawfee83.stowcraft.husbandry.polarbear.PolarBearChestBlock;
 import com.cawfee83.stowcraft.husbandry.polarbear.PolarBearChestBlockEntity;
 import com.cawfee83.stowcraft.husbandry.polarbear.PolarBearChestItemRenderer;
@@ -545,6 +548,40 @@ public class Stowcraft {
                     () -> BlockEntityType.Builder.of(
                             BeeChestBlockEntity::new,
                             BEE_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> HORSE_CHEST =
+            BLOCKS.register("horse_chest",
+                    () -> new HorseChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> HORSE_CHEST_ITEM =
+            ITEMS.register("horse_chest",
+                    () -> new BlockItem(
+                            HORSE_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new HorseChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<HorseChestBlockEntity>>
+            HORSE_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("horse_chest",
+                    () -> BlockEntityType.Builder.of(
+                            HorseChestBlockEntity::new,
+                            HORSE_CHEST.get()
                     ).build(null));
 
     public static final RegistryObject<Block> CHICKEN_CHEST =
