@@ -8,6 +8,9 @@
     "stowcraft:hazard_locker_chest",
     "stowcraft:gearbox_chest",
     "stowcraft:piston_vault_chest",
-    "stowcraft:toolbox_chest"
+    "stowcraft:toolbox_chest",
+    "stowcraft:battery_chest",
+    "stowcraft:compressor_chest",
+    "stowcraft:security_vault_chest"
   ]
 }

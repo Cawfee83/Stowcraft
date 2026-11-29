@@ -147,5 +147,11 @@
   "block.stowcraft.piston_vault_chest": "Piston Vault Chest",
   "container.stowcraft.piston_vault_chest": "Piston Vault Chest",
   "block.stowcraft.toolbox_chest": "Toolbox Chest",
-  "container.stowcraft.toolbox_chest": "Toolbox Chest"
+  "container.stowcraft.toolbox_chest": "Toolbox Chest",
+  "block.stowcraft.battery_chest": "Battery Chest",
+  "container.stowcraft.battery_chest": "Battery Chest",
+  "block.stowcraft.compressor_chest": "Compressor Chest",
+  "container.stowcraft.compressor_chest": "Compressor Chest",
+  "block.stowcraft.security_vault_chest": "Heavy Security Vault",
+  "container.stowcraft.security_vault_chest": "Heavy Security Vault"
 }

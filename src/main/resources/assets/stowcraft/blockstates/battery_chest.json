@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "stowcraft:block/battery_chest"
+    }
+  }
+}
