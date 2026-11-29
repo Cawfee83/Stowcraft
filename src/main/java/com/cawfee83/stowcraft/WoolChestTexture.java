@@ -18,10 +18,12 @@ final class WoolChestTexture {
             NativeImage image=NativeImage.read(stream);
             float[] tint=DyeColor.byId(color).getTextureDiffuseColors();
             for(int y=0;y<image.getHeight();y++) for(int x=0;x<image.getWidth();x++) {
-                int u=x*128/image.getWidth(),v=y*128/image.getHeight();
-                if(!((u<64 && v<66)||(v>=100 && v<108 && (u<60 || (u>=80 && u<90))))) continue;
+                // The upper half of the Sheep Chest atlas contains wool only.
+                // Permanent face, ears, hooves and plate occupy the lower half.
+                if(y >= image.getHeight()/2) continue;
                 int pixel=image.getPixelRGBA(x,y),r=pixel&255,g=(pixel>>>8)&255,b=(pixel>>>16)&255;
-                if(Math.max(r,Math.max(g,b))-Math.min(r,Math.min(g,b))>22) continue;
+                // Preserve the saturated pink signature and transparent texels.
+                if((pixel >>> 24) == 0 || Math.max(r,Math.max(g,b))-Math.min(r,Math.min(g,b))>22) continue;
                 image.setPixelRGBA(x,y,(pixel&0xff000000)|((int)(b*tint[2])<<16)|((int)(g*tint[1])<<8)|(int)(r*tint[0]));
             }
             return mc.getTextureManager().register("stowcraft_wool_"+color,new DynamicTexture(image));

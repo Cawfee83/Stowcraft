@@ -11,9 +11,12 @@ public class WoolChestBlockEntity extends StowcraftContainerBlockEntity {
     @Override protected Component getDefaultName() {
         return Component.translatable("container.stowcraft.wool_chest");
     }
-    @Override protected SoundEvent openingSound() { return Stowcraft.SATCHEL_OPEN.get(); }
-    @Override protected SoundEvent closingSound() { return Stowcraft.SATCHEL_CLOSE.get(); }
+    @Override protected SoundEvent openingSound() { return net.minecraft.sounds.SoundEvents.SHEEP_AMBIENT; }
+    @Override protected SoundEvent closingSound() { return net.minecraft.sounds.SoundEvents.SHEEP_AMBIENT; }
     @Override protected boolean soundsFollowLid() { return true; }
+    @Override protected float soundVolume() { return 0.6F; }
+    @Override protected float lidOpeningPitch() { return 1.2F; }
+    @Override protected float lidClosingPitch() { return 0.8F; }
     private int woolColor = 0;
     public int getWoolColor() { return woolColor; }
     public void setWoolColor(int color) {

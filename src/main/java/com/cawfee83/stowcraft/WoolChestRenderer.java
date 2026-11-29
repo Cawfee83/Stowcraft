@@ -63,9 +63,9 @@ public class WoolChestRenderer
             int width = font.width(label);
             float scale = Math.min(0.010F, 0.31F / Math.max(1, width));
             poseStack.pushPose();
-            poseStack.translate(0, 19.0 / 16.0, -7.86 / 16.0);
+            poseStack.translate(0, 19.0 / 16.0, -6.87 / 16.0);
             poseStack.scale(scale, scale, scale);
-            font.drawInBatch(label, -width / 2.0F, -4.0F, 0xffead8b5, false, poseStack.last().pose(), buffer, false, 0, packedLight);
+            font.drawInBatch(label, -width / 2.0F, -4.0F, 0xfffff2d6, false, poseStack.last().pose(), buffer, false, 0, packedLight);
             poseStack.popPose();
         }
         poseStack.popPose();

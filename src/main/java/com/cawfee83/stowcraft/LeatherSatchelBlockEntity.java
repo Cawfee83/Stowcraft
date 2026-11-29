@@ -11,6 +11,10 @@ public class LeatherSatchelBlockEntity extends StowcraftContainerBlockEntity {
     @Override protected Component getDefaultName() {
         return Component.translatable("container.stowcraft.leather_satchel");
     }
-    @Override protected SoundEvent openingSound() { return Stowcraft.SATCHEL_OPEN.get(); }
-    @Override protected SoundEvent closingSound() { return Stowcraft.SATCHEL_CLOSE.get(); }
+    @Override protected SoundEvent openingSound() { return net.minecraft.sounds.SoundEvents.COW_AMBIENT; }
+    @Override protected SoundEvent closingSound() { return net.minecraft.sounds.SoundEvents.COW_AMBIENT; }
+    @Override protected boolean soundsFollowLid() { return true; }
+    @Override protected float soundVolume() { return 0.6F; }
+    @Override protected float lidOpeningPitch() { return 1.15F; }
+    @Override protected float lidClosingPitch() { return 0.8F; }
 }
