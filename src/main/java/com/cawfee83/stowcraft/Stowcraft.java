@@ -1,5 +1,8 @@
 
 package com.cawfee83.stowcraft;
+import com.cawfee83.stowcraft.husbandry.wolf.WolfChestBlock;
+import com.cawfee83.stowcraft.husbandry.wolf.WolfChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.wolf.WolfChestItemRenderer;
 import com.cawfee83.stowcraft.aquatic.prismarine.PrismarineChestBlock;
 import com.cawfee83.stowcraft.aquatic.prismarine.PrismarineChestBlockEntity;
 import com.cawfee83.stowcraft.aquatic.prismarine.PrismarineChestItemRenderer;
@@ -168,6 +171,40 @@ public class Stowcraft {
                     () -> BlockEntityType.Builder.of(
                             SheepChestBlockEntity::new,
                             WOOL_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> WOLF_CHEST =
+            BLOCKS.register("wolf_chest",
+                    () -> new WolfChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> WOLF_CHEST_ITEM =
+            ITEMS.register("wolf_chest",
+                    () -> new BlockItem(
+                            WOLF_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new WolfChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<WolfChestBlockEntity>>
+            WOLF_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("wolf_chest",
+                    () -> BlockEntityType.Builder.of(
+                            WolfChestBlockEntity::new,
+                            WOLF_CHEST.get()
                     ).build(null));
 
     public static final RegistryObject<Block> PIG_CHEST =
