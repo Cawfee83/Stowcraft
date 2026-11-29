@@ -1,5 +1,8 @@
 
 package com.cawfee83.stowcraft;
+import com.cawfee83.stowcraft.husbandry.panda.PandaChestBlock;
+import com.cawfee83.stowcraft.husbandry.panda.PandaChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.panda.PandaChestItemRenderer;
 import com.cawfee83.stowcraft.husbandry.axolotl.AxolotlChestBlock;
 import com.cawfee83.stowcraft.husbandry.axolotl.AxolotlChestBlockEntity;
 import com.cawfee83.stowcraft.husbandry.axolotl.AxolotlChestItemRenderer;
@@ -434,6 +437,40 @@ public class Stowcraft {
                     () -> BlockEntityType.Builder.of(
                             PigChestBlockEntity::new,
                             PIG_CHEST.get()
+                    ).build(null));
+
+    public static final RegistryObject<Block> PANDA_CHEST =
+            BLOCKS.register("panda_chest",
+                    () -> new PandaChestBlock(
+                            BlockBehaviour.Properties.of(Material.WOOL)
+                                    .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
+                                    .noOcclusion()));
+
+    public static final RegistryObject<Item> PANDA_CHEST_ITEM =
+            ITEMS.register("panda_chest",
+                    () -> new BlockItem(
+                            PANDA_CHEST.get(),
+                            new Item.Properties()
+                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                        @Override
+                        public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                            consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                                private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                                @Override
+                                public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                                    if (renderer == null) renderer = new PandaChestItemRenderer();
+                                    return renderer;
+                                }
+                            });
+                        }
+                    });
+
+    public static final RegistryObject<BlockEntityType<PandaChestBlockEntity>>
+            PANDA_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("panda_chest",
+                    () -> BlockEntityType.Builder.of(
+                            PandaChestBlockEntity::new,
+                            PANDA_CHEST.get()
                     ).build(null));
 
     public static final RegistryObject<Block> CHICKEN_CHEST =
