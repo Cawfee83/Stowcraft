@@ -1,13 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "SSS",
+    "SQS",
     "NCN",
-    "SSS"
+    "SQS"
   ],
   "key": {
     "S": {
-      "item": "minecraft:quartz_bricks"
+      "item": "minecraft:stone_bricks"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
     },
     "N": {
       "item": "minecraft:iron_nugget"

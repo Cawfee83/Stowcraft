@@ -1,13 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "III",
-    "ICI",
-    "III"
+    "GSG",
+    " C ",
+    "GSG"
   ],
   "key": {
-    "I": {
-      "item": "minecraft:ice"
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "S": {
+      "item": "minecraft:snowball"
     },
     "C": {
       "item": "minecraft:chest"

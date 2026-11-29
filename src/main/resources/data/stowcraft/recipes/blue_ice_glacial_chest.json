@@ -1,13 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "III",
-    "ICI",
-    "III"
+    "GSG",
+    "DCD",
+    "GSG"
   ],
   "key": {
-    "I": {
-      "item": "minecraft:blue_ice"
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "S": {
+      "item": "minecraft:snow_block"
+    },
+    "D": {
+      "item": "minecraft:blue_dye"
     },
     "C": {
       "item": "minecraft:chest"

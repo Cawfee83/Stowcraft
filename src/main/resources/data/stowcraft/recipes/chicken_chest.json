@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "EEE",
+    " E ",
     "FCF",
-    "EEE"
+    " E "
   ],
   "key": {
     "E": {

@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "WPW",
+    "W W",
     "PCP",
-    "WPW"
+    "W W"
   ],
   "key": {
     "W": {

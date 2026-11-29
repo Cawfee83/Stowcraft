@@ -1,16 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "BBB",
-    "ICI",
-    "BBB"
+    "SES",
+    "MCM",
+    "SES"
   ],
   "key": {
-    "B": {
-      "item": "minecraft:purpur_block"
+    "S": {
+      "item": "minecraft:sandstone"
     },
-    "I": {
-      "item": "minecraft:ender_pearl"
+    "E": {
+      "item": "minecraft:end_stone"
+    },
+    "M": {
+      "item": "minecraft:magenta_dye"
     },
     "C": {
       "item": "minecraft:chest"
