@@ -10,13 +10,13 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.resources.ResourceLocation;
 public final class GhastChestModel {
     public static final ModelLayerLocation LAYER_LOCATION=new ModelLayerLocation(new ResourceLocation(Stowcraft.MODID,"ghast_chest"),"main");
-    private final ModelPart base,lid,head,tentacle_00,tentacle_01,tentacle_02,tentacle_10,tentacle_11,tentacle_12,tentacle_20,tentacle_21,tentacle_22;
+    private final ModelPart base,lid,tentacle_00,tentacle_01,tentacle_02,tentacle_10,tentacle_11,tentacle_12,tentacle_20,tentacle_21,tentacle_22;
     private float openness;
     private double animationTime;
     public GhastChestModel(ModelPart root){
         base=root.getChild("base");
         lid=root.getChild("lid");
-        head=lid.getChild("head");
+
         tentacle_00=base.getChild("tentacle_00");
         tentacle_01=base.getChild("tentacle_01");
         tentacle_02=base.getChild("tentacle_02");
@@ -31,18 +31,12 @@ public final class GhastChestModel {
         MeshDefinition mesh=new MeshDefinition(); PartDefinition root=mesh.getRoot();
         PartDefinition base=root.addOrReplaceChild("base",CubeListBuilder.create()
             .texOffs(0,0).addBox(-12.82F,-9F,-12.8F,25F,2F,25F,new CubeDeformation(0F))
-            .texOffs(102,0).addBox(-13.1F,-22.77F,-13.13F,26F,14F,2F,new CubeDeformation(0F))
-            .texOffs(160,0).addBox(-12.9F,-22.82F,11.12F,26F,14F,2F,new CubeDeformation(0F))
-            .texOffs(0,29).addBox(-13.2F,-22.87F,-11.23F,2F,14F,22F,new CubeDeformation(0F))
-            .texOffs(50,29).addBox(11.2F,-22.92F,-10.95F,2F,14F,22F,new CubeDeformation(0F))
+            .texOffs(102,0).addBox(-13.1F,-23.31F,-13.13F,26F,14.54F,2F,new CubeDeformation(0F))
+            .texOffs(160,0).addBox(-12.9F,-23.31F,11.12F,26F,14.49F,2F,new CubeDeformation(0F))
+            .texOffs(0,29).addBox(-13.2F,-23.31F,-11.23F,2F,14.44F,22F,new CubeDeformation(0F))
+            .texOffs(50,29).addBox(11.2F,-23.31F,-10.95F,2F,14.39F,22F,new CubeDeformation(0F))
             .texOffs(100,29).addBox(-11.15F,-10.15F,-11.14F,22F,1F,22F,new CubeDeformation(0F))
-            .texOffs(190,29).addBox(-7.4F,-16F,-14.25F,15F,4F,1F,new CubeDeformation(0F))
-            .texOffs(224,29).addBox(-9.4F,-15.35F,-13.93F,2F,3F,1F,new CubeDeformation(0F))
-            .texOffs(232,29).addBox(7.63F,-15.4F,-13.87F,2F,3F,1F,new CubeDeformation(0F)),PartPose.offset(0F,48F,0F));
-        PartDefinition lid=root.addOrReplaceChild("lid",CubeListBuilder.create()
-            .texOffs(0,67).addBox(-13F,-6.03F,-26F,26F,6F,26F,new CubeDeformation(0F)),PartPose.offset(0F,24.72F,13F));
-        PartDefinition head=lid.addOrReplaceChild("head",CubeListBuilder.create()
-            .texOffs(106,67).addBox(-12.4F,-8F,-27.3F,25F,9F,3F,new CubeDeformation(0F)),PartPose.offset(0F,0F,0F));
+            .texOffs(190,29).addBox(-7.4F,-16F,-14.25F,15F,4F,1F,new CubeDeformation(0F)),PartPose.offset(0F,48F,0F));
         PartDefinition tentacle_00=base.addOrReplaceChild("tentacle_00",CubeListBuilder.create()
             .texOffs(164,67).addBox(-1.5F,-1.3F,-1.5F,3F,8F,3F,new CubeDeformation(0F)),PartPose.offset(-6.5F,-7.2F,-6.5F));
         PartDefinition tentacle_01=base.addOrReplaceChild("tentacle_01",CubeListBuilder.create()
@@ -61,6 +55,8 @@ public final class GhastChestModel {
             .texOffs(14,101).addBox(-1.5F,-1.3F,-1.5F,3F,8F,3F,new CubeDeformation(0F)),PartPose.offset(7.9F,-7.2F,0.7F));
         PartDefinition tentacle_22=base.addOrReplaceChild("tentacle_22",CubeListBuilder.create()
             .texOffs(28,101).addBox(-1.5F,-0.8F,-1.5F,3F,7F,3F,new CubeDeformation(0F)),PartPose.offset(7.9F,-7.2F,7.9F));
+        PartDefinition lid=root.addOrReplaceChild("lid",CubeListBuilder.create()
+            .texOffs(0,67).addBox(-13F,-6.03F,-26F,26F,6F,26F,new CubeDeformation(0F)),PartPose.offset(0F,24.72F,13F));
         return LayerDefinition.create(mesh,256,256);
     }
     public void setAnimation(float open,double time){

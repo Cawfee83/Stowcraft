@@ -20,8 +20,8 @@ public final class WardenChestRenderer implements BlockEntityRenderer<WardenChes
         String label=chest.getLabel();
         if(!label.isEmpty()){
             var font=net.minecraft.client.Minecraft.getInstance().font;
-            int width=font.width(label); float scale=Math.min(.010F,.37F/Math.max(1,width));
-            pose.pushPose(); pose.translate(0,18.75/16.0,-6.765/16.0); pose.scale(scale,scale,scale);
+            int width=font.width(label); float scale=Math.min(.010F,0.4375F/Math.max(1,width));
+            pose.pushPose(); pose.translate(0,18.5/16.0,-7.35/16.0); pose.scale(scale,scale,scale);
             font.drawInBatch(label,-width/2F,-4F,0xffffffff,false,pose.last().pose(),buffer,false,0,light); pose.popPose();
         }
         pose.popPose();

@@ -31,18 +31,14 @@ public final class SpiderChestModel {
         MeshDefinition mesh=new MeshDefinition(); PartDefinition root=mesh.getRoot();
         PartDefinition base=root.addOrReplaceChild("base",CubeListBuilder.create()
             .texOffs(0,0).addBox(-12.82F,-5F,-12.8F,25F,2F,25F,new CubeDeformation(0F))
-            .texOffs(102,0).addBox(-13.1F,-13.77F,-13.13F,26F,9F,2F,new CubeDeformation(0F))
-            .texOffs(160,0).addBox(-12.9F,-13.82F,11.12F,26F,9F,2F,new CubeDeformation(0F))
-            .texOffs(0,29).addBox(-13.2F,-13.87F,-11.23F,2F,9F,22F,new CubeDeformation(0F))
-            .texOffs(50,29).addBox(11.2F,-13.92F,-10.95F,2F,9F,22F,new CubeDeformation(0F))
+            .texOffs(102,0).addBox(-13.1F,-14.31F,-13.13F,26F,9.54F,2F,new CubeDeformation(0F))
+            .texOffs(160,0).addBox(-12.9F,-14.31F,11.12F,26F,9.49F,2F,new CubeDeformation(0F))
+            .texOffs(0,29).addBox(-13.2F,-14.31F,-11.23F,2F,9.44F,22F,new CubeDeformation(0F))
+            .texOffs(50,29).addBox(11.2F,-14.31F,-10.95F,2F,9.39F,22F,new CubeDeformation(0F))
             .texOffs(100,29).addBox(-11.15F,-6.15F,-11.14F,22F,1F,22F,new CubeDeformation(0F))
             .texOffs(190,29).addBox(-7.4F,-11F,-14.25F,15F,4F,1F,new CubeDeformation(0F))
             .texOffs(224,29).addBox(-9.4F,-10.35F,-13.93F,2F,3F,1F,new CubeDeformation(0F))
             .texOffs(232,29).addBox(7.63F,-10.4F,-13.87F,2F,3F,1F,new CubeDeformation(0F)),PartPose.offset(0F,48F,0F));
-        PartDefinition lid=root.addOrReplaceChild("lid",CubeListBuilder.create()
-            .texOffs(0,62).addBox(-13F,-5.03F,-26F,26F,5F,26F,new CubeDeformation(0F)),PartPose.offset(0F,33.72F,13F));
-        PartDefinition head=lid.addOrReplaceChild("head",CubeListBuilder.create()
-            .texOffs(106,62).addBox(-7.5F,-8.9F,-5.2F,15F,9F,9F,new CubeDeformation(0F)),PartPose.offset(0F,-1F,-26F));
         PartDefinition leg_l0=base.addOrReplaceChild("leg_l0",CubeListBuilder.create()
             .texOffs(156,62).addBox(-6.5F,-2.3F,-1.5F,7F,3F,3F,new CubeDeformation(0F))
             .texOffs(178,62).addBox(-9.5F,-0.1F,-1.64F,5F,5F,3F,new CubeDeformation(0F))
@@ -75,6 +71,10 @@ public final class SpiderChestModel {
             .texOffs(32,105).addBox(-0.6F,-2.63F,-1.5F,7F,3F,3F,new CubeDeformation(0F))
             .texOffs(54,105).addBox(4.5F,-0.46F,-1.64F,5F,5F,3F,new CubeDeformation(0F))
             .texOffs(72,105).addBox(6.4F,3.29F,-1.78F,3F,3F,3F,new CubeDeformation(0F)),PartPose.offset(12.5F,-7F,8.9F));
+        PartDefinition lid=root.addOrReplaceChild("lid",CubeListBuilder.create()
+            .texOffs(0,62).addBox(-13F,-5.03F,-26F,26F,5F,26F,new CubeDeformation(0F)),PartPose.offset(0F,33.72F,13F));
+        PartDefinition head=lid.addOrReplaceChild("head",CubeListBuilder.create()
+            .texOffs(106,62).addBox(-7.5F,-8.9F,-5.2F,15F,9F,9F,new CubeDeformation(0F)),PartPose.offset(0F,-1F,-26F));
         PartDefinition eye_glow=head.addOrReplaceChild("eye_glow",CubeListBuilder.create()
             .texOffs(86,105).addBox(-6.2F,-6.5F,-5.55F,2F,2F,1F,new CubeDeformation(0F))
             .texOffs(94,105).addBox(-3.3F,-7.9F,-5.55F,3F,2F,1F,new CubeDeformation(0F))

@@ -10,46 +10,39 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.resources.ResourceLocation;
 public final class EndermanChestModel {
     public static final ModelLayerLocation LAYER_LOCATION=new ModelLayerLocation(new ResourceLocation(Stowcraft.MODID,"enderman_chest"),"main");
-    private final ModelPart base,lid,head,arm_left,arm_right,eye_glow;
+    private final ModelPart base,lid,arm_left,arm_right,eye_glow;
     private float openness;
     private double animationTime;
     public EndermanChestModel(ModelPart root){
         base=root.getChild("base");
         lid=root.getChild("lid");
-        head=lid.getChild("head");
         arm_left=base.getChild("arm_left");
         arm_right=base.getChild("arm_right");
-        eye_glow=head.getChild("eye_glow");
+        eye_glow=lid.getChild("eye_glow");
     }
     public static LayerDefinition createBodyLayer(){
         MeshDefinition mesh=new MeshDefinition(); PartDefinition root=mesh.getRoot();
         PartDefinition base=root.addOrReplaceChild("base",CubeListBuilder.create()
-            .texOffs(0,0).addBox(-11.82F,-8F,-11.8F,23F,2F,23F,new CubeDeformation(0F))
-            .texOffs(94,0).addBox(-12.1F,-19.77F,-12.13F,24F,12F,2F,new CubeDeformation(0F))
-            .texOffs(148,0).addBox(-11.9F,-19.82F,10.12F,24F,12F,2F,new CubeDeformation(0F))
-            .texOffs(202,0).addBox(-12.2F,-19.87F,-10.23F,2F,12F,20F,new CubeDeformation(0F))
-            .texOffs(0,34).addBox(10.2F,-19.92F,-9.95F,2F,12F,20F,new CubeDeformation(0F))
-            .texOffs(46,34).addBox(-10.15F,-9.15F,-10.14F,20F,1F,20F,new CubeDeformation(0F))
-            .texOffs(128,34).addBox(-7.4F,-16F,-13.25F,15F,4F,1F,new CubeDeformation(0F))
-            .texOffs(162,34).addBox(-9.4F,-15.35F,-12.93F,2F,3F,1F,new CubeDeformation(0F))
-            .texOffs(170,34).addBox(7.63F,-15.4F,-12.87F,2F,3F,1F,new CubeDeformation(0F))
-            .texOffs(98,68).addBox(-8.8F,-7.15F,-2.3F,3F,6F,5F,new CubeDeformation(0F))
-            .texOffs(116,68).addBox(-9.13F,-2.08F,-3.5F,4F,2F,7F,new CubeDeformation(0F))
-            .texOffs(140,68).addBox(4.7F,-7.15F,-2.3F,3F,6F,5F,new CubeDeformation(0F))
-            .texOffs(158,68).addBox(4.37F,-2.08F,-3.5F,4F,2F,7F,new CubeDeformation(0F)),PartPose.offset(0F,48F,0F));
+            .texOffs(0,0).addBox(-12F,-6F,-12F,24F,2F,24F,new CubeDeformation(0F))
+            .texOffs(98,0).addBox(-12F,-20F,-12F,24F,14F,2F,new CubeDeformation(0F))
+            .texOffs(152,0).addBox(-12F,-20F,10F,24F,14F,2F,new CubeDeformation(0F))
+            .texOffs(206,0).addBox(-12F,-20F,-10F,2F,14F,20F,new CubeDeformation(0F))
+            .texOffs(0,36).addBox(10F,-20F,-10F,2F,14F,20F,new CubeDeformation(0F))
+            .texOffs(46,36).addBox(-9.92F,-6.96F,-9.94F,20F,1F,20F,new CubeDeformation(0F))
+            .texOffs(226,36).addBox(-7F,-14F,-12.58F,14F,4F,1F,new CubeDeformation(0F))
+            .texOffs(0,72).addBox(-8F,-5F,-2.5F,3F,4F,4F,new CubeDeformation(0F))
+            .texOffs(16,72).addBox(-8.3F,-2.04F,-3.2F,4F,2F,6F,new CubeDeformation(0F))
+            .texOffs(38,72).addBox(5F,-5F,-2.5F,3F,4F,4F,new CubeDeformation(0F))
+            .texOffs(54,72).addBox(4.7F,-2.11F,-3.2F,4F,2F,6F,new CubeDeformation(0F)),PartPose.offset(0F,48F,0F));
         PartDefinition lid=root.addOrReplaceChild("lid",CubeListBuilder.create()
-            .texOffs(0,68).addBox(-12F,-6.03F,-24F,24F,6F,24F,new CubeDeformation(0F)),PartPose.offset(0F,27.72F,12F));
-        PartDefinition head=lid.addOrReplaceChild("head",CubeListBuilder.create()
-            .texOffs(182,68).addBox(-6.96F,-13F,-8.2F,14F,13F,13F,new CubeDeformation(0F)),PartPose.offset(0F,-3.9F,-18F));
+            .texOffs(128,36).addBox(-12F,-10F,-24F,24F,10F,24F,new CubeDeformation(0F)),PartPose.offset(0F,28F,12F));
         PartDefinition arm_left=base.addOrReplaceChild("arm_left",CubeListBuilder.create()
-            .texOffs(238,68).addBox(-1.6F,0.5F,-2F,3F,10F,5F,new CubeDeformation(0F))
-            .texOffs(0,100).addBox(-1.73F,9.5F,-2.18F,3F,4F,5F,new CubeDeformation(0F)),PartPose.offset(-12.7F,-19.78F,-2F));
+            .texOffs(76,72).addBox(-2.15F,-0.1F,-2F,3F,9F,4F,new CubeDeformation(0F)),PartPose.offset(-12.35F,-16F,-1F));
         PartDefinition arm_right=base.addOrReplaceChild("arm_right",CubeListBuilder.create()
-            .texOffs(18,100).addBox(-1.4F,0.5F,-2F,3F,10F,5F,new CubeDeformation(0F))
-            .texOffs(36,100).addBox(-1.53F,9.5F,-2.18F,3F,4F,5F,new CubeDeformation(0F)),PartPose.offset(12.7F,-19.78F,-2F));
-        PartDefinition eye_glow=head.addOrReplaceChild("eye_glow",CubeListBuilder.create()
-            .texOffs(54,100).addBox(-5.2F,-9.1F,-8.56F,3F,2F,1F,new CubeDeformation(0F))
-            .texOffs(64,100).addBox(2.2F,-9.1F,-8.56F,3F,2F,1F,new CubeDeformation(0F)),PartPose.offset(0F,0F,0F));
+            .texOffs(92,72).addBox(-0.85F,-0.1F,-2F,3F,9F,4F,new CubeDeformation(0F)),PartPose.offset(12.35F,-16F,-1F));
+        PartDefinition eye_glow=lid.addOrReplaceChild("eye_glow",CubeListBuilder.create()
+            .texOffs(108,72).addBox(-9F,-5.1F,-24.39F,6F,3F,1F,new CubeDeformation(0F))
+            .texOffs(124,72).addBox(3F,-5.1F,-24.39F,6F,3F,1F,new CubeDeformation(0F)),PartPose.offset(0F,0F,0F));
         return LayerDefinition.create(mesh,256,256);
     }
     public void setAnimation(float open,double time){
@@ -58,7 +51,6 @@ public final class EndermanChestModel {
         float strength=Math.max(0F,(open-.30F)/.70F);
         arm_left.xRot=-.72F*strength;
         arm_right.xRot=-.72F*strength+.07F*(float)Math.sin(time*.24D)*strength;
-        head.yRot=.07F*(float)Math.sin(time*.17D)*strength;
     }
     public void render(PoseStack pose,MultiBufferSource buffers,ResourceLocation texture,int light,int overlay){
         pose.pushPose(); pose.scale(.5F,.5F,.5F);
@@ -70,7 +62,7 @@ public final class EndermanChestModel {
         } finally {
             eye_glow.visible=true;
         }
-        pose.pushPose(); lid.translateAndRotate(pose); head.translateAndRotate(pose);
+        pose.pushPose(); lid.translateAndRotate(pose);
         eye_glow.render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(texture)),LightTexture.FULL_BRIGHT,overlay);
         pose.popPose();
         pose.popPose();
