@@ -59,9 +59,9 @@ public abstract class StowcraftContainerBlockEntity
         float after = entity.lid.getOpenness(1F);
         if (entity.soundsFollowLid()) {
             if (before == 0F && after > 0F)
-                level.playLocalSound(pos.getX()+.5, pos.getY()+.5, pos.getZ()+.5, entity.openingSound(), net.minecraft.sounds.SoundSource.BLOCKS, entity.soundVolume(), 1.35F, false);
+                level.playLocalSound(pos.getX()+.5, pos.getY()+.5, pos.getZ()+.5, entity.openingSound(), net.minecraft.sounds.SoundSource.BLOCKS, entity.soundVolume(), entity.lidOpeningPitch(), false);
             else if (before > 0F && after == 0F)
-                level.playLocalSound(pos.getX()+.5, pos.getY()+.5, pos.getZ()+.5, entity.closingSound(), net.minecraft.sounds.SoundSource.BLOCKS, entity.closingSoundVolume(), 1.15F, false);
+                level.playLocalSound(pos.getX()+.5, pos.getY()+.5, pos.getZ()+.5, entity.closingSound(), net.minecraft.sounds.SoundSource.BLOCKS, entity.closingSoundVolume(), entity.lidClosingPitch(), false);
         }
     }
 
@@ -76,6 +76,8 @@ public abstract class StowcraftContainerBlockEntity
 
     protected float soundPitch(net.minecraft.world.level.Level level) { return 0.95F + level.random.nextFloat() * 0.1F; }
     protected boolean soundsFollowLid() { return false; }
+    protected float lidOpeningPitch() { return 1.35F; }
+    protected float lidClosingPitch() { return 1.15F; }
     protected float soundVolume() { return 0.3F; }
     protected float closingSoundVolume() { return soundVolume(); }
     protected abstract net.minecraft.sounds.SoundEvent openingSound();

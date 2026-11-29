@@ -34,5 +34,7 @@
   "block.stowcraft.obsidian_reliquary": "Obsidian Void Reliquary",
   "block.stowcraft.crying_obsidian_reliquary": "Crying Obsidian Void Reliquary",
   "block.stowcraft.wool_chest": "Wool Chest",
-  "container.stowcraft.wool_chest": "Wool Chest"
+  "container.stowcraft.wool_chest": "Wool Chest",
+  "block.stowcraft.pig_chest": "Pig Chest",
+  "container.stowcraft.pig_chest": "Pig Chest"
 }
