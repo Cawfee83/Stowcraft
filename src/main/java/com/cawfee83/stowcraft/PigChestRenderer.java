@@ -65,7 +65,7 @@ public class PigChestRenderer
             poseStack.pushPose();
             poseStack.translate(0, 19.0 / 16.0, -6.87 / 16.0);
             poseStack.scale(scale, scale, scale);
-            font.drawInBatch(label, -width / 2.0F, -4.0F, 0xffff8fbc, false, poseStack.last().pose(), buffer, false, 0, packedLight);
+            font.drawInBatch(label, -width / 2.0F, -4.0F, 0xffffffff, false, poseStack.last().pose(), buffer, false, 0, packedLight);
             poseStack.popPose();
         }
         poseStack.popPose();
