@@ -1,6 +1,35 @@
 
 package com.cawfee83.stowcraft;
 
+import com.cawfee83.stowcraft.cryo.glacial.GlacialChestModel;
+import com.cawfee83.stowcraft.cryo.glacial.GlacialChestRenderer;
+
+import com.cawfee83.stowcraft.husbandry.chicken.ChickenChestModel;
+import com.cawfee83.stowcraft.husbandry.chicken.ChickenChestRenderer;
+import com.cawfee83.stowcraft.husbandry.pig.PigChestModel;
+import com.cawfee83.stowcraft.husbandry.pig.PigChestRenderer;
+import com.cawfee83.stowcraft.husbandry.cow.CowChestModel;
+import com.cawfee83.stowcraft.husbandry.cow.CowChestRenderer;
+import com.cawfee83.stowcraft.husbandry.sheep.SheepChestModel;
+import com.cawfee83.stowcraft.husbandry.sheep.SheepChestRenderer;
+import com.cawfee83.stowcraft.displaycase.DisplayCaseModel;
+import com.cawfee83.stowcraft.displaycase.DisplayCaseRenderer;
+import com.cawfee83.stowcraft.displaycase.DisplayCaseScreen;
+import com.cawfee83.stowcraft.fortress.FortressChestModel;
+import com.cawfee83.stowcraft.fortress.FortressChestRenderer;
+import com.cawfee83.stowcraft.log.LogChestModel;
+import com.cawfee83.stowcraft.log.LogChestRenderer;
+import com.cawfee83.stowcraft.metal.MetalChestModel;
+import com.cawfee83.stowcraft.metal.MetalChestRenderer;
+import com.cawfee83.stowcraft.mineral.MineralChestModel;
+import com.cawfee83.stowcraft.mineral.MineralChestRenderer;
+import com.cawfee83.stowcraft.coffer.StoneBrickCofferModel;
+import com.cawfee83.stowcraft.coffer.StoneBrickCofferRenderer;
+import com.cawfee83.stowcraft.reliquary.VoidReliquaryModel;
+import com.cawfee83.stowcraft.reliquary.VoidReliquaryRenderer;
+import com.cawfee83.stowcraft.common.StowcraftContainerScreen;
+
+
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -15,7 +44,7 @@ public class ClientModEvents {
     @SubscribeEvent
     public static void setup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.SATCHEL_MENU.get(), SatchelScreen::new);
+            net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.SATCHEL_MENU.get(), StowcraftContainerScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.DISPLAY_CASE_MENU.get(), DisplayCaseScreen::new);
         });
     }
@@ -24,16 +53,17 @@ public class ClientModEvents {
     public static void registerRenderers(
             EntityRenderersEvent.RegisterRenderers event) {
 
-        event.registerBlockEntityRenderer(Stowcraft.WOOL_CHEST_ENTITY.get(), WoolChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.WOOL_CHEST_ENTITY.get(), SheepChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.PIG_CHEST_ENTITY.get(), PigChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.CHICKEN_CHEST_ENTITY.get(), ChickenChestRenderer::new);
         event.registerBlockEntityRenderer(
                 Stowcraft.LEATHER_SATCHEL_ENTITY.get(),
-                LeatherSatchelRenderer::new);
+                CowChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.STONE_BRICK_COFFER_ENTITY.get(), StoneBrickCofferRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.LOG_CHEST_ENTITY.get(), LogChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.METAL_CHEST_ENTITY.get(), MetalChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.MINERAL_CHEST_ENTITY.get(), MineralChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.GLACIAL_CHEST_ENTITY.get(), GlacialChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.DISPLAY_CASE_ENTITY.get(), DisplayCaseRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.VOID_RELIQUARY_ENTITY.get(), VoidReliquaryRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.FORTRESS_CHEST_ENTITY.get(), FortressChestRenderer::new);
@@ -43,16 +73,17 @@ public class ClientModEvents {
     public static void registerLayerDefinitions(
             EntityRenderersEvent.RegisterLayerDefinitions event) {
 
-        event.registerLayerDefinition(WoolChestModel.LAYER_LOCATION, WoolChestModel::createBodyLayer);
+        event.registerLayerDefinition(SheepChestModel.LAYER_LOCATION, SheepChestModel::createBodyLayer);
         event.registerLayerDefinition(PigChestModel.LAYER_LOCATION, PigChestModel::createBodyLayer);
         event.registerLayerDefinition(ChickenChestModel.LAYER_LOCATION, ChickenChestModel::createBodyLayer);
         event.registerLayerDefinition(
-                LeatherSatchelModel.LAYER_LOCATION,
-                LeatherSatchelModel::createBodyLayer);
+                CowChestModel.LAYER_LOCATION,
+                CowChestModel::createBodyLayer);
         event.registerLayerDefinition(StoneBrickCofferModel.LAYER_LOCATION, StoneBrickCofferModel::createBodyLayer);
         event.registerLayerDefinition(LogChestModel.LAYER_LOCATION, LogChestModel::createBodyLayer);
         event.registerLayerDefinition(MetalChestModel.LAYER_LOCATION, MetalChestModel::createBodyLayer);
         event.registerLayerDefinition(MineralChestModel.LAYER_LOCATION, MineralChestModel::createBodyLayer);
+        event.registerLayerDefinition(GlacialChestModel.LAYER_LOCATION, GlacialChestModel::createBodyLayer);
         event.registerLayerDefinition(DisplayCaseModel.LAYER_LOCATION, DisplayCaseModel::createBodyLayer);
         event.registerLayerDefinition(VoidReliquaryModel.LAYER_LOCATION, VoidReliquaryModel::createBodyLayer);
         event.registerLayerDefinition(FortressChestModel.LAYER_LOCATION, FortressChestModel::createBodyLayer);

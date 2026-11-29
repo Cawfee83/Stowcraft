@@ -1,6 +1,49 @@
 
 package com.cawfee83.stowcraft;
 
+import com.cawfee83.stowcraft.cryo.glacial.GlacialChestBlock;
+import com.cawfee83.stowcraft.cryo.glacial.GlacialChestBlockEntity;
+import com.cawfee83.stowcraft.cryo.glacial.GlacialChestItemRenderer;
+
+import com.cawfee83.stowcraft.husbandry.chicken.ChickenChestBlock;
+import com.cawfee83.stowcraft.husbandry.chicken.ChickenChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.chicken.ChickenChestItemRenderer;
+import com.cawfee83.stowcraft.husbandry.pig.PigChestBlock;
+import com.cawfee83.stowcraft.husbandry.pig.PigChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.pig.PigChestItemRenderer;
+import com.cawfee83.stowcraft.husbandry.cow.CowChestBlock;
+import com.cawfee83.stowcraft.husbandry.cow.CowChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.cow.CowChestItemRenderer;
+import com.cawfee83.stowcraft.husbandry.sheep.SheepChestBlock;
+import com.cawfee83.stowcraft.husbandry.sheep.SheepChestBlockEntity;
+import com.cawfee83.stowcraft.husbandry.sheep.SheepChestItemRenderer;
+import com.cawfee83.stowcraft.displaycase.DisplayCaseBlock;
+import com.cawfee83.stowcraft.displaycase.DisplayCaseBlockEntity;
+import com.cawfee83.stowcraft.displaycase.DisplayCaseItemRenderer;
+import com.cawfee83.stowcraft.displaycase.DisplayCaseMenu;
+import com.cawfee83.stowcraft.displaycase.DisplayCaseNetwork;
+import com.cawfee83.stowcraft.fortress.FortressChestBlock;
+import com.cawfee83.stowcraft.fortress.FortressChestBlockEntity;
+import com.cawfee83.stowcraft.fortress.FortressChestItemRenderer;
+import com.cawfee83.stowcraft.log.LogChestBlock;
+import com.cawfee83.stowcraft.log.LogChestBlockEntity;
+import com.cawfee83.stowcraft.log.LogChestItemRenderer;
+import com.cawfee83.stowcraft.metal.MetalChestBlock;
+import com.cawfee83.stowcraft.metal.MetalChestBlockEntity;
+import com.cawfee83.stowcraft.metal.MetalChestItemRenderer;
+import com.cawfee83.stowcraft.mineral.MineralChestBlock;
+import com.cawfee83.stowcraft.mineral.MineralChestBlockEntity;
+import com.cawfee83.stowcraft.mineral.MineralChestItemRenderer;
+import com.cawfee83.stowcraft.coffer.StoneBrickCofferBlock;
+import com.cawfee83.stowcraft.coffer.StoneBrickCofferBlockEntity;
+import com.cawfee83.stowcraft.coffer.StoneBrickCofferItemRenderer;
+import com.cawfee83.stowcraft.reliquary.VoidReliquaryBlock;
+import com.cawfee83.stowcraft.reliquary.VoidReliquaryBlockEntity;
+import com.cawfee83.stowcraft.reliquary.VoidReliquaryItemRenderer;
+import com.cawfee83.stowcraft.common.StowcraftContainerMenu;
+import com.cawfee83.stowcraft.common.StowcraftContainerNetwork;
+
+
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -32,10 +75,6 @@ public class Stowcraft {
     public static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS =
             DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, MODID);
 
-    public static final RegistryObject<net.minecraft.sounds.SoundEvent> SATCHEL_OPEN =
-            SOUNDS.register("satchel_open", () -> new net.minecraft.sounds.SoundEvent(new net.minecraft.resources.ResourceLocation(MODID, "satchel_open")));
-    public static final RegistryObject<net.minecraft.sounds.SoundEvent> SATCHEL_CLOSE =
-            SOUNDS.register("satchel_close", () -> new net.minecraft.sounds.SoundEvent(new net.minecraft.resources.ResourceLocation(MODID, "satchel_close")));
 
     public static final RegistryObject<net.minecraft.sounds.SoundEvent> COFFER_OPEN =
             SOUNDS.register("coffer_open", () -> new net.minecraft.sounds.SoundEvent(new net.minecraft.resources.ResourceLocation(MODID, "coffer_open")));
@@ -44,7 +83,7 @@ public class Stowcraft {
 
     public static final RegistryObject<Block> LEATHER_SATCHEL =
             BLOCKS.register("leather_satchel",
-                    () -> new LeatherSatchelBlock(
+                    () -> new CowChestBlock(
                             BlockBehaviour.Properties.of(Material.WOOD)
                                     .strength(2.0F)
                                     .noOcclusion()));
@@ -61,24 +100,24 @@ public class Stowcraft {
                                 private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
                                 @Override
                                 public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                                    if (renderer == null) renderer = new LeatherSatchelItemRenderer();
+                                    if (renderer == null) renderer = new CowChestItemRenderer();
                                     return renderer;
                                 }
                             });
                         }
                     });
 
-    public static final RegistryObject<BlockEntityType<LeatherSatchelBlockEntity>>
+    public static final RegistryObject<BlockEntityType<CowChestBlockEntity>>
             LEATHER_SATCHEL_ENTITY =
             BLOCK_ENTITIES.register("leather_satchel",
                     () -> BlockEntityType.Builder.of(
-                            LeatherSatchelBlockEntity::new,
+                            CowChestBlockEntity::new,
                             LEATHER_SATCHEL.get()
                     ).build(null));
 
     public static final RegistryObject<Block> WOOL_CHEST =
             BLOCKS.register("wool_chest",
-                    () -> new WoolChestBlock(
+                    () -> new SheepChestBlock(
                             BlockBehaviour.Properties.of(Material.WOOL)
                                     .strength(1.0F).sound(net.minecraft.world.level.block.SoundType.WOOL)
                                     .noOcclusion()));
@@ -95,18 +134,18 @@ public class Stowcraft {
                                 private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
                                 @Override
                                 public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                                    if (renderer == null) renderer = new WoolChestItemRenderer();
+                                    if (renderer == null) renderer = new SheepChestItemRenderer();
                                     return renderer;
                                 }
                             });
                         }
                     });
 
-    public static final RegistryObject<BlockEntityType<WoolChestBlockEntity>>
+    public static final RegistryObject<BlockEntityType<SheepChestBlockEntity>>
             WOOL_CHEST_ENTITY =
             BLOCK_ENTITIES.register("wool_chest",
                     () -> BlockEntityType.Builder.of(
-                            WoolChestBlockEntity::new,
+                            SheepChestBlockEntity::new,
                             WOOL_CHEST.get()
                     ).build(null));
 
@@ -314,6 +353,37 @@ public class Stowcraft {
                     MINERAL_CHESTS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
 
+    public static final java.util.List<RegistryObject<Block>> GLACIAL_CHESTS = new java.util.ArrayList<>();
+    static {
+        for (String mineral : new String[]{"ice", "packed_ice", "blue_ice"}) {
+            String name = mineral + "_glacial_chest";
+            RegistryObject<Block> block = BLOCKS.register(name, () -> new GlacialChestBlock(
+                    BlockBehaviour.Properties.of(Material.ICE).strength(2.0F, 6.0F)
+                            .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.GLASS)
+                            .noOcclusion()));
+            GLACIAL_CHESTS.add(block);
+            ITEMS.register(name, () -> new BlockItem(block.get(),
+                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                @Override
+                public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+                    consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                        private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+                        @Override
+                        public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                            if (renderer == null) renderer = new GlacialChestItemRenderer();
+                            return renderer;
+                        }
+                    });
+                }
+            });
+        }
+    }
+    public static final RegistryObject<BlockEntityType<GlacialChestBlockEntity>> GLACIAL_CHEST_ENTITY =
+            BLOCK_ENTITIES.register("glacial_chest", () -> BlockEntityType.Builder.of(
+                    GlacialChestBlockEntity::new,
+                    GLACIAL_CHESTS.stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
+
     public static final java.util.List<RegistryObject<Block>> DISPLAY_CASES = new java.util.ArrayList<>();
     static {
         for (String material : new String[]{"iron","gold","copper","blackstone","diamond","quartz"}) {
@@ -471,7 +541,7 @@ public class Stowcraft {
 
 
     public static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, MODID);
-    public static final RegistryObject<net.minecraft.world.inventory.MenuType<SatchelMenu>> SATCHEL_MENU = MENUS.register("satchel", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(SatchelMenu::new));
+    public static final RegistryObject<net.minecraft.world.inventory.MenuType<StowcraftContainerMenu>> SATCHEL_MENU = MENUS.register("satchel", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(StowcraftContainerMenu::new));
 
     public static final RegistryObject<net.minecraft.world.inventory.MenuType<DisplayCaseMenu>> DISPLAY_CASE_MENU = MENUS.register("display_case", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(DisplayCaseMenu::new));
 
@@ -483,7 +553,7 @@ public class Stowcraft {
         BLOCK_ENTITIES.register(modEventBus);
         SOUNDS.register(modEventBus);
         MENUS.register(modEventBus);
-        SatchelNetwork.init();
+        StowcraftContainerNetwork.init();
         DisplayCaseNetwork.init();
     }
 }

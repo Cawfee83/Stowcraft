@@ -1,14 +1,4 @@
 {
-  "satchel_open": {
-    "sounds": [
-      "stowcraft:satchel_open"
-    ]
-  },
-  "satchel_close": {
-    "sounds": [
-      "stowcraft:satchel_close"
-    ]
-  },
   "coffer_open": {
     "sounds": [
       "stowcraft:coffer_open"

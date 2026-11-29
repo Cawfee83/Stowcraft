@@ -1,0 +1,25 @@
+package com.cawfee83.stowcraft.common;
+
+import com.cawfee83.stowcraft.Stowcraft;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.network.*;
+
+import java.util.function.Supplier;
+public class StowcraftContainerNetwork {
+    public static final net.minecraftforge.network.simple.SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(Stowcraft.MODID,"labels"), () -> "1", "1"::equals, "1"::equals);
+    public static void init() {
+        CHANNEL.registerMessage(0, Rename.class, (m,b)->{b.writeVarInt(m.id());b.writeUtf(m.label(),24);}, b->new Rename(b.readVarInt(),b.readUtf(24)), StowcraftContainerNetwork::handle, java.util.Optional.of(NetworkDirection.PLAY_TO_SERVER));
+    }
+    public record Rename(int id,String label) {}
+    private static void handle(Rename msg,Supplier<NetworkEvent.Context> supplier) {
+        var ctx=supplier.get();
+        ctx.enqueueWork(()->{
+            var player=ctx.getSender();
+            if(player!=null && player.containerMenu instanceof StowcraftContainerMenu menu && menu.containerId==msg.id() && menu.stillValid(player) && menu.getContainer() instanceof StowcraftContainerBlockEntity satchel) {
+                satchel.setLabel(net.minecraft.SharedConstants.filterText(msg.label()).trim());
+            }
+        });
+        ctx.setPacketHandled(true);
+    }
+}
