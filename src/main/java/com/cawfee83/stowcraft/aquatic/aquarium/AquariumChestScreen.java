@@ -1,6 +1,5 @@
 package com.cawfee83.stowcraft.aquatic.aquarium;
 
-import com.cawfee83.stowcraft.Stowcraft;
 import com.cawfee83.stowcraft.common.StowcraftContainerMenu;
 import com.cawfee83.stowcraft.common.StowcraftContainerScreen;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -9,11 +8,15 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.ItemStack;
+import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.math.Vector3f;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /** Three independent selectors above the regular 27-slot container. */
 public final class AquariumChestScreen extends StowcraftContainerScreen {
     private static final int HEADER=44;
+    private AquariumFishRenderer preview;
     private static final String[] TITLES={"Type","Body","Pattern"};
     public AquariumChestScreen(StowcraftContainerMenu menu,Inventory inv,Component title){super(menu,inv,title);}
     @Override protected int topExtension(){return HEADER;}
@@ -64,17 +67,29 @@ public final class AquariumChestScreen extends StowcraftContainerScreen {
     }
     @Override public void render(PoseStack pose,int mouseX,int mouseY,float partial){
         super.render(pose,mouseX,mouseY,partial);
-        ItemStack sample=new ItemStack(Stowcraft.AQUARIUM_CHESTS.get(0).get());
-        selection().write(sample.getOrCreateTagElement("BlockEntityTag"));
-        PoseStack mv=RenderSystem.getModelViewStack();
-        mv.pushPose();
+        if(preview==null) preview=new AquariumFishRenderer(minecraft.getEntityModels()::bakeLayer);
+        AquariumFish f=selection();
+        // GUI is Y-down, just like the vanilla fish model. Rotate 90 degrees to show its flank.
+        // Scale each shape independently and center its full silhouette (including the tail).
+        float pixelsPerUnit=f.large()?2.9F:3.4F;
+        float centerY=f.large()?19.5F:22F;
+        float centerZ=f.large()?2.5F:1.5F;
+        float tailAngle=.20F*(float)Math.sin((System.currentTimeMillis()%10000L)*.010D);
+        var buffers=minecraft.renderBuffers().bufferSource();
+        buffers.endBatch();
+        pose.pushPose();
         try {
-            mv.translate(leftPos+5,topPos-39,0);
-            mv.scale(2F,2F,1F);
-            RenderSystem.applyModelViewMatrix();
-            itemRenderer.renderAndDecorateItem(sample,0,0);
+            pose.translate(leftPos+21,topPos-22.5D,200D);
+            pose.scale(pixelsPerUnit*16F,pixelsPerUnit*16F,pixelsPerUnit*16F);
+            pose.mulPose(Vector3f.YP.rotationDegrees(90F));
+            pose.translate(0,-centerY/16F,-centerZ/16F);
+            Lighting.setupForFlatItems();
+            RenderSystem.enableDepthTest();
+            preview.render(f,tailAngle,pose,buffers,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY);
+            buffers.endBatch();
         } finally {
-            mv.popPose();RenderSystem.applyModelViewMatrix();
+            pose.popPose();
+            Lighting.setupFor3DItems();
         }
     }
     @Override protected boolean hasClickedOutside(double mouseX,double mouseY,int left,int top,int button){

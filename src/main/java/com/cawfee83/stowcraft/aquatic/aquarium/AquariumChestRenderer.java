@@ -4,8 +4,6 @@ import com.cawfee83.stowcraft.Stowcraft;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Vector3f;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -14,24 +12,11 @@ import net.minecraft.resources.ResourceLocation;
 
 public final class AquariumChestRenderer implements BlockEntityRenderer<AquariumChestBlockEntity> {
     private static final ResourceLocation TEXTURE = new ResourceLocation(Stowcraft.MODID,"textures/block/aquarium_chest.png");
-    private static final ResourceLocation[] FISH = {
-        new ResourceLocation("minecraft","textures/entity/fish/tropical_a.png"),
-        new ResourceLocation("minecraft","textures/entity/fish/tropical_b.png")
-    };
-    private static final ResourceLocation[][] PATTERNS = new ResourceLocation[2][6];
-    static {
-        for(int shape=0;shape<2;shape++) for(int i=0;i<6;i++)
-            PATTERNS[shape][i]=new ResourceLocation("minecraft","textures/entity/fish/tropical_"+(shape==0?"a":"b")+"_pattern_"+(i+1)+".png");
-    }
     private final AquariumChestModel model;
-    private final ModelPart[] fish=new ModelPart[2], fishPattern=new ModelPart[2], tail=new ModelPart[2], patternTail=new ModelPart[2];
+    private final AquariumFishRenderer fishRenderer;
     public AquariumChestRenderer(BlockEntityRendererProvider.Context context) {
         model=new AquariumChestModel(context.bakeLayer(AquariumChestModel.LAYER_LOCATION));
-        fish[0]=context.bakeLayer(ModelLayers.TROPICAL_FISH_SMALL);
-        fishPattern[0]=context.bakeLayer(ModelLayers.TROPICAL_FISH_SMALL_PATTERN);
-        fish[1]=context.bakeLayer(ModelLayers.TROPICAL_FISH_LARGE);
-        fishPattern[1]=context.bakeLayer(ModelLayers.TROPICAL_FISH_LARGE_PATTERN);
-        for(int i=0;i<2;i++){tail[i]=fish[i].getChild("tail");patternTail[i]=fishPattern[i].getChild("tail");}
+        fishRenderer=new AquariumFishRenderer(context::bakeLayer);
     }
     @Override public void render(AquariumChestBlockEntity chest,float partialTick,PoseStack pose,MultiBufferSource buffer,int light,int overlay) {
         pose.pushPose();
@@ -64,13 +49,8 @@ public final class AquariumChestRenderer implements BlockEntityRenderer<Aquarium
         pose.scale(scale,scale,scale);
         // Vanilla fish layer has its body centered at Y=22 model units.
         pose.translate(0,-(shape==0?22D:20D)/16D,0);
-        tail[shape].yRot=patternTail[shape].yRot=.55F*(float)Math.sin(time*.55D+phase);
-        float[] base=selection.bodyRGB();
-        float[] pattern=selection.patternRGB();
-        int variant=selection.texturePattern();
         int fishLight=net.minecraft.client.renderer.LightTexture.pack(Math.max(9,net.minecraft.client.renderer.LightTexture.block(light)), Math.max(9,net.minecraft.client.renderer.LightTexture.sky(light)));
-        fish[shape].render(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(FISH[shape])),fishLight,overlay,base[0],base[1],base[2],1F);
-        fishPattern[shape].render(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(PATTERNS[shape][variant])),fishLight,overlay,pattern[0],pattern[1],pattern[2],1F);
+        fishRenderer.render(selection,.55F*(float)Math.sin(time*.55D+phase),pose,buffer,fishLight,overlay);
         pose.popPose();
 
         // Render-only bubbles rise inside the aquarium and disappear below the waterline.
