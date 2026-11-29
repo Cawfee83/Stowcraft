@@ -24,6 +24,7 @@ public class ClientModEvents {
     public static void registerRenderers(
             EntityRenderersEvent.RegisterRenderers event) {
 
+        event.registerBlockEntityRenderer(Stowcraft.WOOL_CHEST_ENTITY.get(), WoolChestRenderer::new);
         event.registerBlockEntityRenderer(
                 Stowcraft.LEATHER_SATCHEL_ENTITY.get(),
                 LeatherSatchelRenderer::new);
@@ -40,6 +41,7 @@ public class ClientModEvents {
     public static void registerLayerDefinitions(
             EntityRenderersEvent.RegisterLayerDefinitions event) {
 
+        event.registerLayerDefinition(WoolChestModel.LAYER_LOCATION, WoolChestModel::createBodyLayer);
         event.registerLayerDefinition(
                 LeatherSatchelModel.LAYER_LOCATION,
                 LeatherSatchelModel::createBodyLayer);
