@@ -32,6 +32,8 @@ import com.cawfee83.stowcraft.husbandry.pig.PigChestRenderer;
 import com.cawfee83.stowcraft.husbandry.cow.CowChestModel;
 import com.cawfee83.stowcraft.husbandry.cow.CowChestRenderer;
 import com.cawfee83.stowcraft.husbandry.sheep.SheepChestModel;
+import com.cawfee83.stowcraft.husbandry.wolf.WolfChestModel;
+import com.cawfee83.stowcraft.husbandry.wolf.WolfChestRenderer;
 import com.cawfee83.stowcraft.husbandry.sheep.SheepChestRenderer;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseModel;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseRenderer;
@@ -78,6 +80,7 @@ public class ClientModEvents {
             EntityRenderersEvent.RegisterRenderers event) {
 
         event.registerBlockEntityRenderer(Stowcraft.WOOL_CHEST_ENTITY.get(), SheepChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.WOLF_CHEST_ENTITY.get(), WolfChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.PIG_CHEST_ENTITY.get(), PigChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.CHICKEN_CHEST_ENTITY.get(), ChickenChestRenderer::new);
         event.registerBlockEntityRenderer(
@@ -103,6 +106,7 @@ public class ClientModEvents {
             EntityRenderersEvent.RegisterLayerDefinitions event) {
 
         event.registerLayerDefinition(SheepChestModel.LAYER_LOCATION, SheepChestModel::createBodyLayer);
+        event.registerLayerDefinition(WolfChestModel.LAYER_LOCATION, WolfChestModel::createBodyLayer);
         event.registerLayerDefinition(PigChestModel.LAYER_LOCATION, PigChestModel::createBodyLayer);
         event.registerLayerDefinition(ChickenChestModel.LAYER_LOCATION, ChickenChestModel::createBodyLayer);
         event.registerLayerDefinition(
