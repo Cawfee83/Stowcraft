@@ -1,4 +1,3 @@
-
 package com.cawfee83.stowcraft;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -9,60 +8,43 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 
-public class LeatherSatchelModel {
-
-	public static final ModelLayerLocation LAYER_LOCATION =
-			new ModelLayerLocation(
-					new ResourceLocation(
-							Stowcraft.MODID, "leather_satchel"),
-					"main");
-
-	private final ModelPart lid;
-	private final ModelPart base;
-
-	public LeatherSatchelModel(ModelPart root) {
-		this.lid = root.getChild("lid");
-		this.base = root.getChild("base");
-	}
-
-	public static LayerDefinition createBodyLayer() {
-		MeshDefinition meshdefinition = new MeshDefinition();
-		PartDefinition partdefinition = meshdefinition.getRoot();
-
-		PartDefinition lid = partdefinition.addOrReplaceChild("lid", CubeListBuilder.create().texOffs(0, 0).addBox(-7.0F, -2.0F, -12.0F, 14.0F, 2.0F, 12.0F, new CubeDeformation(0.0F))
-		.texOffs(53, 13).addBox(-7.0F, -2.0F, -12.75F, 14.0F, 5.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(0, 29).addBox(3.0F, -3.0F, -13.0F, 2.0F, 1.0F, 13.0F, new CubeDeformation(0.0F))
-		.texOffs(31, 29).addBox(-5.0F, -3.0F, -13.0F, 2.0F, 1.0F, 13.0F, new CubeDeformation(0.0F))
-		.texOffs(62, 26).addBox(3.0F, -3.0F, -13.75F, 2.0F, 7.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(62, 35).addBox(-5.0F, -3.0F, -13.75F, 2.0F, 7.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(57, 65).addBox(3.0F, 1.0F, -13.75F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.25F))
-		.texOffs(64, 65).addBox(-5.0F, 1.0F, -13.75F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.25F)), PartPose.offset(0.0F, 12.0F, 6.0F));
-
-		PartDefinition base = partdefinition.addOrReplaceChild("base", CubeListBuilder.create().texOffs(56, 21).addBox(-5.0F, -6.0F, -6.1F, 10.0F, 3.0F, 0.0F, new CubeDeformation(0.0F))
-		.texOffs(46, 57).addBox(6.1F, -7.5F, -2.0F, 1.0F, 3.0F, 4.0F, new CubeDeformation(0.0F))
-		.texOffs(57, 57).addBox(-7.1F, -7.5F, -2.0F, 1.0F, 3.0F, 4.0F, new CubeDeformation(0.0F))
-		.texOffs(46, 65).addBox(-2.0F, -7.5F, 5.1F, 4.0F, 3.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(0, 15).addBox(-7.0F, -1.0F, -6.0F, 14.0F, 1.0F, 12.0F, new CubeDeformation(0.0F))
-		.texOffs(46, 44).addBox(-7.0F, -12.0F, -6.0F, 14.0F, 11.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(53, 0).addBox(-7.0F, -12.0F, 5.0F, 14.0F, 11.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(0, 44).addBox(6.0F, -12.0F, -5.0F, 1.0F, 11.0F, 10.0F, new CubeDeformation(0.0F))
-		.texOffs(23, 44).addBox(-7.0F, -12.0F, -5.0F, 1.0F, 11.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
-
-		return LayerDefinition.create(meshdefinition, 128, 128);
-	}
-
-
-	public void setLidAngle(float openness) {
-		lid.xRot = -openness * (float) (Math.PI / 2);
-	}
-
-	public void render(
-			PoseStack poseStack,
-			VertexConsumer consumer,
-			int light,
-			int overlay) {
-
-		base.render(poseStack, consumer, light, overlay);
-		lid.render(poseStack, consumer, light, overlay);
-	}
+public final class LeatherSatchelModel {
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation(Stowcraft.MODID, "leather_satchel"), "main");
+    private final ModelPart base, lid;
+    public LeatherSatchelModel(ModelPart root) { base = root.getChild("base"); lid = root.getChild("lid"); }
+    public static LayerDefinition createBodyLayer() {
+        MeshDefinition meshdefinition = new MeshDefinition();
+        PartDefinition partdefinition = meshdefinition.getRoot();
+        PartDefinition base = partdefinition.addOrReplaceChild("base", CubeListBuilder.create().texOffs(0, 0).addBox(3.0F, -3.0F, -5.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
+                .texOffs(14, 0).addBox(-6.0F, -3.0F, -5.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
+                .texOffs(28, 0).addBox(3.0F, -3.0F, 2.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
+                .texOffs(42, 0).addBox(-6.0F, -3.0F, 2.0F, 3.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
+                .texOffs(56, 0).addBox(-7.0F, -4.0F, -6.0F, 14.0F, 1.0F, 12.0F, new CubeDeformation(0.0F))
+                .texOffs(110, 0).addBox(-7.0F, -11.0F, -6.0F, 14.0F, 7.0F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(142, 0).addBox(-7.0F, -11.0F, 5.0F, 14.0F, 7.0F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(174, 0).addBox(6.0F, -11.0F, -5.0F, 1.0F, 7.0F, 10.0F, new CubeDeformation(0.0F))
+                .texOffs(198, 0).addBox(-7.0F, -11.0F, -5.0F, 1.0F, 7.0F, 10.0F, new CubeDeformation(0.0F))
+                .texOffs(222, 0).addBox(-3.0F, -6.0F, -7.0F, 6.0F, 2.0F, 1.0F, new CubeDeformation(-0.15F))
+                .texOffs(238, 0).addBox(-0.5F, -10.0F, 6.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(244, 0).addBox(-0.5F, -10.0F, 6.75F, 1.0F, 5.0F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(250, 0).addBox(-1.0F, -6.0F, 6.75F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
+        PartDefinition lid = partdefinition.addOrReplaceChild("lid", CubeListBuilder.create().texOffs(0, 19).addBox(-7.0F, -3.0F, -12.0F, 14.0F, 3.0F, 12.0F, new CubeDeformation(0.0F))
+                .texOffs(54, 19).addBox(-3.5F, -1.0F, -14.0F, 7.0F, 3.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(74, 19).addBox(3.0F, -2.0F, -12.15F, 2.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(82, 19).addBox(-5.0F, -2.0F, -12.15F, 2.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(90, 19).addBox(5.0F, -2.5F, -11.8F, 3.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(102, 19).addBox(-8.0F, -2.5F, -11.8F, 3.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(114, 19).addBox(5.65F, -2.0F, -11.95F, 2.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(122, 19).addBox(-7.65F, -2.0F, -11.95F, 2.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(130, 19).addBox(4.0F, -4.0F, -10.0F, 2.0F, 1.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(140, 19).addBox(-6.0F, -4.0F, -10.0F, 2.0F, 1.0F, 2.0F, new CubeDeformation(0.0F))
+                .texOffs(150, 19).addBox(5.0F, -5.0F, -10.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(156, 19).addBox(-6.0F, -5.0F, -10.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 13.0F, 6.0F));
+        return LayerDefinition.create(meshdefinition, 256, 256);
+    }
+    public void setLidAngle(float openness) { lid.xRot = -openness * (float)(Math.PI / 2); }
+    public void render(PoseStack pose, VertexConsumer consumer, int light, int overlay) {
+        base.render(pose, consumer, light, overlay);
+        lid.render(pose, consumer, light, overlay);
+    }
 }

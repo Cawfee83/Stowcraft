@@ -15,9 +15,6 @@ public class LeatherSatchelBlock extends StowcraftContainerBlock {
         return Stowcraft.LEATHER_SATCHEL_ENTITY.get();
     }
     @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
-        return switch (state.getValue(FACING)) {
-            case EAST, WEST -> Block.box(0, 0, 0.9, 16, 15, 15.1);
-            default -> Block.box(0.9, 0, 0, 15.1, 15, 16);
-        };
+        return Block.box(0,0,0,16,16,16);
     }
 }
