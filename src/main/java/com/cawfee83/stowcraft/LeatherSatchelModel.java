@@ -25,9 +25,9 @@ public final class LeatherSatchelModel {
                 .texOffs(174, 0).addBox(6.0F, -11.0F, -5.0F, 1.0F, 7.0F, 10.0F, new CubeDeformation(0.0F))
                 .texOffs(198, 0).addBox(-7.0F, -11.0F, -5.0F, 1.0F, 7.0F, 10.0F, new CubeDeformation(0.0F))
                 .texOffs(222, 0).addBox(-3.0F, -6.0F, -7.0F, 6.0F, 2.0F, 1.0F, new CubeDeformation(-0.15F))
-                .texOffs(238, 0).addBox(-0.5F, -10.0F, 6.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
+                .texOffs(238, 0).addBox(-0.5F, -10.0F, 6.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.03F))
                 .texOffs(244, 0).addBox(-0.5F, -10.0F, 6.75F, 1.0F, 5.0F, 1.0F, new CubeDeformation(0.0F))
-                .texOffs(250, 0).addBox(-1.0F, -6.0F, 6.75F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
+                .texOffs(250, 0).addBox(-1.0F, -6.0F, 6.75F, 2.0F, 2.0F, 1.0F, new CubeDeformation(0.06F)), PartPose.offset(0.0F, 24.0F, 0.0F));
         PartDefinition lid = partdefinition.addOrReplaceChild("lid", CubeListBuilder.create().texOffs(0, 19).addBox(-7.0F, -3.0F, -12.0F, 14.0F, 3.0F, 12.0F, new CubeDeformation(0.0F))
                 .texOffs(54, 19).addBox(-3.5F, -1.0F, -14.0F, 7.0F, 3.0F, 2.0F, new CubeDeformation(0.0F))
                 .texOffs(74, 19).addBox(3.0F, -2.0F, -12.15F, 2.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
