@@ -113,5 +113,7 @@
   "block.stowcraft.wither_skeleton_chest": "Wither Skeleton Chest",
   "container.stowcraft.wither_skeleton_chest": "Wither Skeleton Chest",
   "block.stowcraft.warden_chest": "Warden Chest",
-  "container.stowcraft.warden_chest": "Warden Chest"
+  "container.stowcraft.warden_chest": "Warden Chest",
+  "block.stowcraft.ender_dragon_chest": "Ender Dragon Chest",
+  "container.stowcraft.ender_dragon_chest": "Ender Dragon Chest"
 }
