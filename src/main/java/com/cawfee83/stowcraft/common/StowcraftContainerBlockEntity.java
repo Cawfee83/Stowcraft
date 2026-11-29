@@ -71,7 +71,7 @@ public abstract class StowcraftContainerBlockEntity
     public float getOpenNess(float partialTick) { return lid.getOpenness(partialTick); }
 
     private NonNullList<ItemStack> items =
-            NonNullList.withSize(27, ItemStack.EMPTY);
+            NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
 
     protected StowcraftContainerBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -133,7 +133,7 @@ public abstract class StowcraftContainerBlockEntity
         super.load(tag);
         label = tag.getString("SatchelLabel");
 
-        items = NonNullList.withSize(27, ItemStack.EMPTY);
+        items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
 
         if (!tryLoadLootTable(tag)) {
             ContainerHelper.loadAllItems(tag, items);

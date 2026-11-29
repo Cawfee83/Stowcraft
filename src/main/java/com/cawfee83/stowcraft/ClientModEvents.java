@@ -1,5 +1,7 @@
 
 package com.cawfee83.stowcraft;
+import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamModel;
+import com.cawfee83.stowcraft.aquatic.nautilus.NautilusClamRenderer;
 
 import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestModel;
 import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestRenderer;
@@ -54,6 +56,7 @@ public class ClientModEvents {
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.SATCHEL_MENU.get(), StowcraftContainerScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.DISPLAY_CASE_MENU.get(), DisplayCaseScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.AQUARIUM_CHEST_MENU.get(), AquariumChestScreen::new);
+            net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.NAUTILUS_CLAM_MENU.get(), StowcraftContainerScreen::new);
         });
     }
 
@@ -73,6 +76,7 @@ public class ClientModEvents {
         event.registerBlockEntityRenderer(Stowcraft.MINERAL_CHEST_ENTITY.get(), MineralChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.GLACIAL_CHEST_ENTITY.get(), GlacialChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.AQUARIUM_CHEST_ENTITY.get(), AquariumChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.NAUTILUS_CLAM_ENTITY.get(), NautilusClamRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.SNOWBOUND_CHEST_ENTITY.get(), SnowboundChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.DISPLAY_CASE_ENTITY.get(), DisplayCaseRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.VOID_RELIQUARY_ENTITY.get(), VoidReliquaryRenderer::new);
@@ -95,6 +99,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(MineralChestModel.LAYER_LOCATION, MineralChestModel::createBodyLayer);
         event.registerLayerDefinition(GlacialChestModel.LAYER_LOCATION, GlacialChestModel::createBodyLayer);
         event.registerLayerDefinition(AquariumChestModel.LAYER_LOCATION, AquariumChestModel::createBodyLayer);
+        event.registerLayerDefinition(NautilusClamModel.LAYER_LOCATION, NautilusClamModel::createBodyLayer);
         event.registerLayerDefinition(SnowboundChestModel.LAYER_LOCATION, SnowboundChestModel::createBodyLayer);
         event.registerLayerDefinition(DisplayCaseModel.LAYER_LOCATION, DisplayCaseModel::createBodyLayer);
         event.registerLayerDefinition(VoidReliquaryModel.LAYER_LOCATION, VoidReliquaryModel::createBodyLayer);
