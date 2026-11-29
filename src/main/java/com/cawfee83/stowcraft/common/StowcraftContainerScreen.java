@@ -52,17 +52,17 @@ public class StowcraftContainerScreen extends AbstractContainerScreen<StowcraftC
         }finally{
             RenderSystem.setShaderColor(1F,1F,1F,1F);RenderSystem.disableBlend();
         }
-        int y=topPos+166+extraRowsHeight();
+        int footerY=topPos+166+extraRowsHeight();
         // Non-overlapping strips avoid stacking translucent fills into an opaque footer.
-        fill(p,leftPos,y,leftPos+176,y+1,panelColor(0xff000000));
-        fill(p,leftPos,y+28,leftPos+176,y+29,panelColor(0xff000000));
-        fill(p,leftPos,y+1,leftPos+1,y+28,panelColor(0xff000000));
-        fill(p,leftPos+175,y+1,leftPos+176,y+28,panelColor(0xff000000));
-        fill(p,leftPos+1,y+1,leftPos+175,y+2,panelColor(0xffffffff));
-        fill(p,leftPos+1,y+2,leftPos+3,y+26,panelColor(0xffffffff));
-        fill(p,leftPos+3,y+2,leftPos+173,y+26,panelColor(0xffc6c6c6));
-        fill(p,leftPos+173,y+2,leftPos+175,y+26,panelColor(0xff555555));
-        fill(p,leftPos+1,y+26,leftPos+175,y+28,panelColor(0xff555555));
+        fill(p,leftPos,footerY,leftPos+176,footerY+1,panelColor(0xff000000));
+        fill(p,leftPos,footerY+28,leftPos+176,footerY+29,panelColor(0xff000000));
+        fill(p,leftPos,footerY+1,leftPos+1,footerY+28,panelColor(0xff000000));
+        fill(p,leftPos+175,footerY+1,leftPos+176,footerY+28,panelColor(0xff000000));
+        fill(p,leftPos+1,footerY+1,leftPos+175,footerY+2,panelColor(0xffffffff));
+        fill(p,leftPos+1,footerY+2,leftPos+3,footerY+26,panelColor(0xffffffff));
+        fill(p,leftPos+3,footerY+2,leftPos+173,footerY+26,panelColor(0xffc6c6c6));
+        fill(p,leftPos+173,footerY+2,leftPos+175,footerY+26,panelColor(0xff555555));
+        fill(p,leftPos+1,footerY+26,leftPos+175,footerY+28,panelColor(0xff555555));
     }
     @Override public void render(PoseStack p,int x,int y,float partial){
         if(StowcraftClientSettings.get().dimWorld())renderBackground(p);
