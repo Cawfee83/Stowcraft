@@ -15,11 +15,13 @@ public final class PrismarineChestRenderer implements BlockEntityRenderer<Prisma
     private final PrismarineBricksChestModel bricksModel;
     private final DarkPrismarineChestModel darkModel;
     private final SeaLanternChestModel seaLanternModel;
+    private final TidalChestModel tidalModel;
     public PrismarineChestRenderer(BlockEntityRendererProvider.Context context) {
         model = new PrismarineChestModel(context.bakeLayer(PrismarineChestModel.LAYER_LOCATION));
         bricksModel = new PrismarineBricksChestModel(context.bakeLayer(PrismarineBricksChestModel.LAYER_LOCATION));
         darkModel = new DarkPrismarineChestModel(context.bakeLayer(DarkPrismarineChestModel.LAYER_LOCATION));
         seaLanternModel = new SeaLanternChestModel(context.bakeLayer(SeaLanternChestModel.LAYER_LOCATION));
+        tidalModel = new TidalChestModel(context.bakeLayer(TidalChestModel.LAYER_LOCATION));
     }
     @Override public void render(PrismarineChestBlockEntity chest, float partialTick, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
         String variant = chest.variant();
@@ -29,7 +31,23 @@ public final class PrismarineChestRenderer implements BlockEntityRenderer<Prisma
         pose.mulPose(Vector3f.YP.rotationDegrees(180.0F - chest.getBlockState().getValue(PrismarineChestBlock.FACING).toYRot()));
         pose.scale(-1.0F, -1.0F, 1.0F);
         var consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(texture));
-        if (variant.equals("sea_lantern_chest")) {
+        if (variant.equals("tidal_chest")) {
+            float open = chest.getOpenNess(partialTick);
+            tidalModel.setOpenness(open);
+            tidalModel.render(pose, consumer, light, overlay);
+            if (open > .08F) {
+                double time = chest.getLevel() == null ? 0 : chest.getLevel().getGameTime() + partialTick;
+                float reveal = Math.max(0F, Math.min(1F, (open - .08F) / .65F));
+                float eased = reveal * reveal * (3F - 2F * reveal);
+                double height = 7.2D + 4.45D * eased + Math.sin(time * .09D) * .42D * eased;
+                pose.pushPose();
+                pose.translate(0, (24D - height) / 16D, 0);
+                pose.scale(eased, eased, eased);
+                pose.mulPose(Vector3f.YP.rotationDegrees((float)(time * 2D % 360D)));
+                tidalModel.renderOrb(pose, consumer, overlay);
+                pose.popPose();
+            }
+        } else if (variant.equals("sea_lantern_chest")) {
             seaLanternModel.setOpenness(chest.getOpenNess(partialTick));
             seaLanternModel.render(pose, consumer, light, overlay);
         } else if (variant.equals("dark_prismarine_chest")) {

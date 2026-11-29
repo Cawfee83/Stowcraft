@@ -21,4 +21,8 @@ public final class PrismarineChestBlock extends StowcraftContainerBlock {
     @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
         return Block.box(0, 0, 0, 16, 16, 16);
     }
+
+    @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(net.minecraft.world.level.Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide ? createTickerHelper(type, Stowcraft.PRISMARINE_CHEST_ENTITY.get(), PrismarineChestBlockEntity::clientTick) : null;
+    }
 }
