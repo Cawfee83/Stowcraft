@@ -1,6 +1,6 @@
 package com.cawfee83.stowcraft.compat;
 
-import com.cawfee83.stowcraft.DisplayCaseScreen;
+import com.cawfee83.stowcraft.displaycase.DisplayCaseScreen;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
