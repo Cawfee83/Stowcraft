@@ -20,10 +20,4 @@ public class HorseChestBlock extends StowcraftContainerBlock {
         return Stowcraft.HORSE_CHEST_ENTITY.get();
     }
     @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) { return Block.box(0,0,0,16,16,16); }
-    @Override public void animateTick(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
-        if (level.getBlockEntity(pos) instanceof HorseChestBlockEntity horse && horse.getOpenNess(1F) > .7F && random.nextInt(5)==0) {
-            level.addParticle(new net.minecraft.core.particles.DustParticleOptions(new com.mojang.math.Vector3f(.84F,.60F,.34F),.8F),
-                pos.getX()+.25+random.nextDouble()*.5, pos.getY()+1.0+random.nextDouble()*.35, pos.getZ()+.25+random.nextDouble()*.5,0,.025,0);
-        }
-    }
 }
