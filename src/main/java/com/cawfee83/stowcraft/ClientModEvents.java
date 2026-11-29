@@ -37,6 +37,9 @@ import com.cawfee83.stowcraft.husbandry.cat.CatChestModel;
 import com.cawfee83.stowcraft.husbandry.fox.FoxChestModel;
 import com.cawfee83.stowcraft.husbandry.rabbit.RabbitChestModel;
 import com.cawfee83.stowcraft.husbandry.frog.FrogChestModel;
+import com.cawfee83.stowcraft.husbandry.axolotl.AxolotlChestModel;
+import com.cawfee83.stowcraft.husbandry.axolotl.AxolotlChestRenderer;
+import com.cawfee83.stowcraft.husbandry.axolotl.AxolotlChestScreen;
 import com.cawfee83.stowcraft.husbandry.frog.FrogChestRenderer;
 import com.cawfee83.stowcraft.husbandry.frog.FrogChestScreen;
 import com.cawfee83.stowcraft.husbandry.rabbit.RabbitChestRenderer;
@@ -87,6 +90,7 @@ public class ClientModEvents {
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.FOX_CHEST_MENU.get(), FoxChestScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.RABBIT_CHEST_MENU.get(), RabbitChestScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.FROG_CHEST_MENU.get(), FrogChestScreen::new);
+            net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.AXOLOTL_CHEST_MENU.get(), AxolotlChestScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.NAUTILUS_CLAM_MENU.get(), StowcraftContainerScreen::new);
         });
     }
@@ -101,6 +105,7 @@ public class ClientModEvents {
         event.registerBlockEntityRenderer(Stowcraft.FOX_CHEST_ENTITY.get(), FoxChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.RABBIT_CHEST_ENTITY.get(), RabbitChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.FROG_CHEST_ENTITY.get(), FrogChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.AXOLOTL_CHEST_ENTITY.get(), AxolotlChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.PIG_CHEST_ENTITY.get(), PigChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.CHICKEN_CHEST_ENTITY.get(), ChickenChestRenderer::new);
         event.registerBlockEntityRenderer(
@@ -131,6 +136,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(FoxChestModel.LAYER_LOCATION, FoxChestModel::createBodyLayer);
         event.registerLayerDefinition(RabbitChestModel.LAYER_LOCATION, RabbitChestModel::createBodyLayer);
         event.registerLayerDefinition(FrogChestModel.LAYER_LOCATION, FrogChestModel::createBodyLayer);
+        event.registerLayerDefinition(AxolotlChestModel.LAYER_LOCATION, AxolotlChestModel::createBodyLayer);
         event.registerLayerDefinition(PigChestModel.LAYER_LOCATION, PigChestModel::createBodyLayer);
         event.registerLayerDefinition(ChickenChestModel.LAYER_LOCATION, ChickenChestModel::createBodyLayer);
         event.registerLayerDefinition(
