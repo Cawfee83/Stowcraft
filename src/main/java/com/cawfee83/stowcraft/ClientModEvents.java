@@ -1,6 +1,9 @@
 
 package com.cawfee83.stowcraft;
 
+import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestModel;
+import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestRenderer;
+
 import com.cawfee83.stowcraft.cryo.snowbound.SnowboundChestModel;
 import com.cawfee83.stowcraft.cryo.snowbound.SnowboundChestRenderer;
 
@@ -18,6 +21,7 @@ import com.cawfee83.stowcraft.husbandry.sheep.SheepChestRenderer;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseModel;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseRenderer;
 import com.cawfee83.stowcraft.displaycase.DisplayCaseScreen;
+import com.cawfee83.stowcraft.aquatic.aquarium.AquariumChestScreen;
 import com.cawfee83.stowcraft.fortress.FortressChestModel;
 import com.cawfee83.stowcraft.fortress.FortressChestRenderer;
 import com.cawfee83.stowcraft.log.LogChestModel;
@@ -49,6 +53,7 @@ public class ClientModEvents {
         event.enqueueWork(() -> {
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.SATCHEL_MENU.get(), StowcraftContainerScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.DISPLAY_CASE_MENU.get(), DisplayCaseScreen::new);
+            net.minecraft.client.gui.screens.MenuScreens.register(Stowcraft.AQUARIUM_CHEST_MENU.get(), AquariumChestScreen::new);
         });
     }
 
@@ -67,6 +72,7 @@ public class ClientModEvents {
         event.registerBlockEntityRenderer(Stowcraft.METAL_CHEST_ENTITY.get(), MetalChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.MINERAL_CHEST_ENTITY.get(), MineralChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.GLACIAL_CHEST_ENTITY.get(), GlacialChestRenderer::new);
+        event.registerBlockEntityRenderer(Stowcraft.AQUARIUM_CHEST_ENTITY.get(), AquariumChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.SNOWBOUND_CHEST_ENTITY.get(), SnowboundChestRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.DISPLAY_CASE_ENTITY.get(), DisplayCaseRenderer::new);
         event.registerBlockEntityRenderer(Stowcraft.VOID_RELIQUARY_ENTITY.get(), VoidReliquaryRenderer::new);
@@ -88,6 +94,7 @@ public class ClientModEvents {
         event.registerLayerDefinition(MetalChestModel.LAYER_LOCATION, MetalChestModel::createBodyLayer);
         event.registerLayerDefinition(MineralChestModel.LAYER_LOCATION, MineralChestModel::createBodyLayer);
         event.registerLayerDefinition(GlacialChestModel.LAYER_LOCATION, GlacialChestModel::createBodyLayer);
+        event.registerLayerDefinition(AquariumChestModel.LAYER_LOCATION, AquariumChestModel::createBodyLayer);
         event.registerLayerDefinition(SnowboundChestModel.LAYER_LOCATION, SnowboundChestModel::createBodyLayer);
         event.registerLayerDefinition(DisplayCaseModel.LAYER_LOCATION, DisplayCaseModel::createBodyLayer);
         event.registerLayerDefinition(VoidReliquaryModel.LAYER_LOCATION, VoidReliquaryModel::createBodyLayer);
