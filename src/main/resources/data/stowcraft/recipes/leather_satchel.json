@@ -1,11 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "LSL",
+    "LS ",
     "NCN",
-    "LSL"
+    " SL"
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "L": {
       "item": "minecraft:leather"
     },
@@ -14,9 +17,6 @@
     },
     "N": {
       "item": "minecraft:iron_nugget"
-    },
-    "C": {
-      "item": "minecraft:chest"
     }
   },
   "result": {

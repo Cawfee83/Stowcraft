@@ -1,19 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "BBB",
-    "ICI",
-    "BBB"
+    "SES",
+    " C ",
+    "SES"
   ],
   "key": {
-    "B": {
-      "item": "minecraft:end_stone"
-    },
-    "I": {
-      "item": "minecraft:ender_pearl"
-    },
     "C": {
       "item": "minecraft:chest"
+    },
+    "S": {
+      "item": "minecraft:sandstone"
+    },
+    "E": {
+      "item": "minecraft:bone_meal"
     }
   },
   "result": {

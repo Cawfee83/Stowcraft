@@ -2,24 +2,21 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "WAW",
-    "LCL",
-    "WBW"
+    " C ",
+    " B "
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "W": {
       "item": "minecraft:white_wool"
     },
     "A": {
-      "item": "minecraft:ghast_tear"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
-      "item": "minecraft:chest"
+      "item": "minecraft:gunpowder"
     },
     "B": {
-      "item": "minecraft:gunpowder"
+      "item": "minecraft:bone_meal"
     }
   },
   "result": {

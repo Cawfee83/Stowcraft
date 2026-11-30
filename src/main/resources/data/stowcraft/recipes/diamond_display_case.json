@@ -1,19 +1,22 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "MGM",
+    "NGN",
     "GCG",
-    "MGM"
+    "NDN"
   ],
   "key": {
-    "M": {
-      "item": "minecraft:diamond"
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
     },
     "G": {
       "item": "minecraft:glass_pane"
     },
-    "C": {
-      "item": "minecraft:chest"
+    "D": {
+      "item": "minecraft:diamond"
     }
   },
   "result": {

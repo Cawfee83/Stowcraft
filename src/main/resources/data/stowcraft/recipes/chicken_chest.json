@@ -1,19 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "EEE",
+    " E ",
     "FCF",
-    "EEE"
+    " E "
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "E": {
       "item": "minecraft:egg"
     },
     "F": {
       "item": "minecraft:feather"
-    },
-    "C": {
-      "item": "minecraft:chest"
     }
   },
   "result": {

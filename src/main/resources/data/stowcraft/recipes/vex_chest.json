@@ -6,20 +6,20 @@
     "WBW"
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "W": {
       "item": "minecraft:light_blue_wool"
     },
     "A": {
-      "item": "minecraft:iron_sword"
+      "item": "minecraft:iron_nugget"
     },
     "L": {
       "item": "minecraft:leather"
     },
-    "C": {
-      "item": "minecraft:chest"
-    },
     "B": {
-      "item": "minecraft:phantom_membrane"
+      "item": "minecraft:feather"
     }
   },
   "result": {

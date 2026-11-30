@@ -1,25 +1,22 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
+    "PBP",
+    "HCH",
+    "PPP"
   ],
   "key": {
-    "W": {
-      "item": "minecraft:beehive"
-    },
-    "A": {
-      "item": "minecraft:honeycomb"
-    },
-    "L": {
-      "item": "minecraft:oak_planks"
-    },
     "C": {
       "item": "minecraft:chest"
     },
-    "B": {
+    "P": {
       "item": "minecraft:oak_planks"
+    },
+    "B": {
+      "item": "minecraft:honeycomb"
+    },
+    "H": {
+      "item": "minecraft:honeycomb"
     }
   },
   "result": {

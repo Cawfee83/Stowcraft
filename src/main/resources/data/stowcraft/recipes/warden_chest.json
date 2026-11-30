@@ -1,25 +1,25 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "WAW",
+    "WBW",
     "LCL",
-    "WBW"
+    " G "
   ],
   "key": {
-    "W": {
-      "item": "minecraft:sculk"
+    "C": {
+      "item": "minecraft:chest"
     },
-    "A": {
-      "item": "minecraft:echo_shard"
+    "W": {
+      "item": "minecraft:cyan_wool"
+    },
+    "B": {
+      "item": "minecraft:black_dye"
     },
     "L": {
       "item": "minecraft:leather"
     },
-    "C": {
-      "item": "minecraft:chest"
-    },
-    "B": {
-      "item": "minecraft:sculk_catalyst"
+    "G": {
+      "item": "minecraft:glow_ink_sac"
     }
   },
   "result": {

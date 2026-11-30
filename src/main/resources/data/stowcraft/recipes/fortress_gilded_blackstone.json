@@ -1,19 +1,22 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "BBB",
+    "BGB",
     "ICI",
-    "BBB"
+    "BGB"
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "B": {
-      "item": "minecraft:gilded_blackstone"
+      "item": "minecraft:blackstone"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
     },
     "I": {
       "item": "minecraft:iron_bars"
-    },
-    "C": {
-      "item": "minecraft:chest"
     }
   },
   "result": {

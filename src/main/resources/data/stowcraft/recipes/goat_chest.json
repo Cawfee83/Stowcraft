@@ -6,17 +6,17 @@
     "WBW"
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "W": {
       "item": "minecraft:white_wool"
     },
     "A": {
-      "item": "minecraft:goat_horn"
+      "item": "minecraft:bone"
     },
     "L": {
       "item": "minecraft:leather"
-    },
-    "C": {
-      "item": "minecraft:chest"
     },
     "B": {
       "item": "minecraft:wheat"

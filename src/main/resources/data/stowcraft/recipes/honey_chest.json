@@ -1,25 +1,22 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
+    " Y ",
+    "PCP",
+    " B "
   ],
   "key": {
-    "W": {
-      "item": "minecraft:honey_block"
-    },
-    "A": {
-      "item": "minecraft:honey_bottle"
-    },
-    "L": {
-      "item": "minecraft:oak_planks"
-    },
     "C": {
       "item": "minecraft:chest"
     },
+    "Y": {
+      "item": "minecraft:yellow_wool"
+    },
+    "P": {
+      "item": "minecraft:oak_planks"
+    },
     "B": {
-      "item": "minecraft:honeycomb"
+      "item": "minecraft:honey_bottle"
     }
   },
   "result": {

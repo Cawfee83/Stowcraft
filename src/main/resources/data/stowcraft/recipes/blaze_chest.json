@@ -2,24 +2,21 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "WAW",
-    "LCL",
-    "WBW"
+    " C ",
+    " B "
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "W": {
       "item": "minecraft:yellow_wool"
     },
     "A": {
-      "item": "minecraft:blaze_rod"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
-      "item": "minecraft:chest"
+      "item": "minecraft:glowstone_dust"
     },
     "B": {
-      "item": "minecraft:blaze_powder"
+      "item": "minecraft:orange_dye"
     }
   },
   "result": {

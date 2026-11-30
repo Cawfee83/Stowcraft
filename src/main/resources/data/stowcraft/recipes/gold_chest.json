@@ -6,11 +6,11 @@
     "M M"
   ],
   "key": {
-    "M": {
-      "item": "minecraft:gold_ingot"
-    },
     "C": {
       "item": "minecraft:chest"
+    },
+    "M": {
+      "item": "minecraft:gold_nugget"
     },
     "N": {
       "item": "minecraft:iron_nugget"

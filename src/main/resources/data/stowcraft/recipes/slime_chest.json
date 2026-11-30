@@ -2,24 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "WAW",
-    "LCL",
-    "WBW"
+    " C ",
+    " W "
   ],
   "key": {
-    "W": {
-      "item": "minecraft:slime_block"
-    },
-    "A": {
-      "item": "minecraft:slime_ball"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
     "C": {
       "item": "minecraft:chest"
     },
-    "B": {
+    "W": {
       "item": "minecraft:lime_wool"
+    },
+    "A": {
+      "item": "minecraft:slime_ball"
     }
   },
   "result": {

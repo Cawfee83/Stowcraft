@@ -1,16 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "SSS",
-    "SCS",
-    "SSS"
+    "PSP",
+    " C ",
+    "PSP"
   ],
   "key": {
-    "S": {
-      "item": "minecraft:snow_block"
-    },
     "C": {
       "item": "minecraft:chest"
+    },
+    "P": {
+      "item": "minecraft:spruce_planks"
+    },
+    "S": {
+      "item": "minecraft:snow_block"
     }
   },
   "result": {
