@@ -1,24 +1,21 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
+    "IRI",
+    " C ",
+    " T "
   ],
   "key": {
-    "W": {
-      "item": "minecraft:iron_ingot"
-    },
-    "A": {
-      "item": "minecraft:red_dye"
-    },
-    "L": {
-      "item": "minecraft:iron_ingot"
-    },
     "C": {
       "item": "minecraft:chest"
     },
-    "B": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:red_dye"
+    },
+    "T": {
       "item": "minecraft:tripwire_hook"
     }
   },

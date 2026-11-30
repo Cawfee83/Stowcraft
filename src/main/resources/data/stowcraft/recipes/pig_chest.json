@@ -1,19 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "WPW",
+    "W W",
     "PCP",
-    "WPW"
+    "W W"
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "W": {
       "item": "minecraft:pink_wool"
     },
     "P": {
       "item": "minecraft:porkchop"
-    },
-    "C": {
-      "item": "minecraft:chest"
     }
   },
   "result": {

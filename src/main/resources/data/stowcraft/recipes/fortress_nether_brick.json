@@ -1,19 +1,22 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "BBB",
+    "BNB",
     "ICI",
-    "BBB"
+    " N "
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "B": {
       "item": "minecraft:nether_bricks"
     },
+    "N": {
+      "item": "minecraft:netherrack"
+    },
     "I": {
       "item": "minecraft:iron_bars"
-    },
-    "C": {
-      "item": "minecraft:chest"
     }
   },
   "result": {

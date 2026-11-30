@@ -6,14 +6,14 @@
     "M M"
   ],
   "key": {
-    "M": {
-      "item": "minecraft:iron_ingot"
-    },
     "C": {
       "item": "minecraft:chest"
     },
-    "N": {
+    "M": {
       "item": "minecraft:iron_nugget"
+    },
+    "N": {
+      "item": "minecraft:stone_button"
     }
   },
   "result": {

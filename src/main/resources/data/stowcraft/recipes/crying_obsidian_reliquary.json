@@ -1,19 +1,22 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "BBB",
-    "ICI",
-    "BBB"
+    "DPD",
+    " C ",
+    "DOD"
   ],
   "key": {
-    "B": {
-      "item": "minecraft:crying_obsidian"
-    },
-    "I": {
-      "item": "minecraft:ender_pearl"
-    },
     "C": {
       "item": "minecraft:chest"
+    },
+    "D": {
+      "item": "minecraft:cobbled_deepslate"
+    },
+    "P": {
+      "item": "minecraft:purple_dye"
+    },
+    "O": {
+      "item": "minecraft:coal"
     }
   },
   "result": {

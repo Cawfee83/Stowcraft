@@ -2,24 +2,21 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "WAW",
-    "LCL",
-    "WBW"
+    " C ",
+    " B "
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "W": {
-      "item": "minecraft:magma_block"
+      "item": "minecraft:blackstone"
     },
     "A": {
       "item": "minecraft:magma_cream"
     },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
-      "item": "minecraft:chest"
-    },
     "B": {
-      "item": "minecraft:blackstone"
+      "item": "minecraft:orange_dye"
     }
   },
   "result": {

@@ -6,20 +6,20 @@
     "WBW"
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "W": {
       "item": "minecraft:sand"
     },
     "A": {
-      "item": "minecraft:hay_block"
+      "item": "minecraft:wheat"
     },
     "L": {
       "item": "minecraft:leather"
     },
-    "C": {
-      "item": "minecraft:chest"
-    },
     "B": {
-      "item": "minecraft:leather"
+      "item": "minecraft:string"
     }
   },
   "result": {

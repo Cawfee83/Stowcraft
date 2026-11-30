@@ -6,6 +6,9 @@
     "WBW"
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "W": {
       "item": "minecraft:black_wool"
     },
@@ -15,11 +18,8 @@
     "L": {
       "item": "minecraft:leather"
     },
-    "C": {
-      "item": "minecraft:chest"
-    },
     "B": {
-      "item": "minecraft:obsidian"
+      "item": "minecraft:purple_dye"
     }
   },
   "result": {

@@ -1,25 +1,25 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
+    "SDS",
+    "KCK",
+    " O "
   ],
   "key": {
-    "W": {
-      "item": "minecraft:prismarine"
-    },
-    "A": {
-      "item": "minecraft:prismarine_shard"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
     "C": {
       "item": "minecraft:chest"
     },
-    "B": {
-      "item": "minecraft:prismarine_crystals"
+    "S": {
+      "item": "minecraft:stone_bricks"
+    },
+    "D": {
+      "item": "minecraft:cyan_dye"
+    },
+    "K": {
+      "item": "minecraft:kelp"
+    },
+    "O": {
+      "item": "minecraft:orange_dye"
     }
   },
   "result": {

@@ -1,25 +1,25 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
+    "IPI",
+    "NCN",
+    " R "
   ],
   "key": {
-    "W": {
-      "item": "minecraft:iron_block"
-    },
-    "A": {
-      "item": "minecraft:piston"
-    },
-    "L": {
-      "item": "minecraft:iron_ingot"
-    },
     "C": {
       "item": "minecraft:chest"
     },
-    "B": {
-      "item": "minecraft:redstone_block"
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "R": {
+      "item": "minecraft:redstone"
     }
   },
   "result": {

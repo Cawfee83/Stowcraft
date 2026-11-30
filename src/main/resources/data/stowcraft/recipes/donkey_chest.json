@@ -6,6 +6,9 @@
     "GHG"
   ],
   "key": {
+    "C": {
+      "item": "minecraft:chest"
+    },
     "G": {
       "item": "minecraft:gray_wool"
     },
@@ -15,11 +18,8 @@
     "L": {
       "item": "minecraft:leather"
     },
-    "C": {
-      "item": "minecraft:chest"
-    },
     "H": {
-      "item": "minecraft:hay_block"
+      "item": "minecraft:wheat"
     }
   },
   "result": {
