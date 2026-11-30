@@ -241,6 +241,13 @@ public class Stowcraft {
 
     public static final String MODID = "stowcraft";
 
+    public static final CreativeModeTab STOWCRAFT_TAB = new CreativeModeTab(MODID) {
+        @Override
+        public net.minecraft.world.item.ItemStack makeIcon() {
+            return new net.minecraft.world.item.ItemStack(LEATHER_SATCHEL_ITEM.get());
+        }
+    };
+
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, MODID);
 
@@ -271,7 +278,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             LEATHER_SATCHEL.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -305,7 +312,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             WOOL_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -339,7 +346,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             WOLF_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -373,7 +380,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             CAT_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -407,7 +414,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             FOX_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -441,7 +448,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             RABBIT_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -475,7 +482,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             FROG_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -509,7 +516,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             AXOLOTL_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -543,7 +550,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             PIG_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -577,7 +584,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             PANDA_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -611,7 +618,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             POLAR_BEAR_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -645,7 +652,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             BEE_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -679,7 +686,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             HORSE_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -713,7 +720,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             WARDEN_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -747,7 +754,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             WITHER_SKELETON_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -781,7 +788,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             WITCH_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -815,7 +822,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             MAGMA_CUBE_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -849,7 +856,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             SLIME_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -883,7 +890,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             GHAST_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -917,7 +924,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             BLAZE_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -951,7 +958,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             ZOMBIFIED_PIGLIN_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -985,7 +992,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             ENDERMAN_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1019,7 +1026,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             ENDER_DRAGON_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1053,7 +1060,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             WITHER_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1087,7 +1094,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             TOOLBOX_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1121,7 +1128,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             PISTON_VAULT_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1155,7 +1162,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             SECURITY_VAULT_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1189,7 +1196,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             COMPRESSOR_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1223,7 +1230,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             BATTERY_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1257,7 +1264,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             GEARBOX_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1291,7 +1298,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             HAZARD_LOCKER_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1325,7 +1332,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             STEEL_CRATE_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1359,7 +1366,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             BEEHIVE_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1393,7 +1400,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             HONEYCOMB_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1427,7 +1434,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             HONEY_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1461,7 +1468,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             STRIDER_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1495,7 +1502,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             VILLAGER_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1529,7 +1536,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             BAT_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1563,7 +1570,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             PARROT_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1597,7 +1604,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             PHANTOM_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1631,7 +1638,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             VEX_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1665,7 +1672,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             GUARDIAN_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1699,7 +1706,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             SPIDER_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1733,7 +1740,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             CREEPER_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1767,7 +1774,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             SKELETON_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1801,7 +1808,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             ZOMBIE_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1835,7 +1842,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             CAMEL_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1869,7 +1876,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             MOOSHROOM_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1903,7 +1910,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             LLAMA_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1937,7 +1944,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             TURTLE_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -1971,7 +1978,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             GOAT_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2005,7 +2012,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             DONKEY_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2039,7 +2046,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             CHICKEN_CHEST.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2073,7 +2080,7 @@ public class Stowcraft {
                     () -> new BlockItem(
                             STONE_BRICK_COFFER.get(),
                             new Item.Properties()
-                                    .tab(CreativeModeTab.TAB_DECORATIONS)) {
+                                    .tab(STOWCRAFT_TAB)) {
                         @Override
                         public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                             consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2095,7 +2102,7 @@ public class Stowcraft {
             RegistryObject<Block> block = BLOCKS.register(name, () -> new StoneBrickCofferBlock(
                 BlockBehaviour.Properties.of(Material.STONE).strength(2.0F, 6.0F).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.STONE).noOcclusion()));
             STONE_COFFERS.add(block);
-            ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+            ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
                         private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
@@ -2124,7 +2131,7 @@ public class Stowcraft {
             RegistryObject<Block> block = BLOCKS.register(name, () -> new LogChestBlock(
                 BlockBehaviour.Properties.of(Material.WOOD).strength(2.5F).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion()));
             LOG_CHESTS.add(block);
-            ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+            ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
                         private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
@@ -2148,7 +2155,7 @@ public class Stowcraft {
             RegistryObject<Block> block = BLOCKS.register(name, () -> new MetalChestBlock(
                 BlockBehaviour.Properties.of(Material.METAL).strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.METAL).noOcclusion()));
             METAL_CHESTS.add(block);
-            ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+            ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
                         private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
@@ -2176,7 +2183,7 @@ public class Stowcraft {
                             .noOcclusion()));
             MINERAL_CHESTS.add(block);
             ITEMS.register(name, () -> new BlockItem(block.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override
                 public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2207,7 +2214,7 @@ public class Stowcraft {
                             .noOcclusion()));
             GLACIAL_CHESTS.add(block);
             ITEMS.register(name, () -> new BlockItem(block.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override
                 public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2237,7 +2244,7 @@ public class Stowcraft {
                             .noOcclusion()));
             AQUARIUM_CHESTS.add(block);
             ITEMS.register(name, () -> new BlockItem(block.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override
                 public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2267,7 +2274,7 @@ public class Stowcraft {
                             .noOcclusion()));
             NAUTILUS_CLAMS.add(block);
             ITEMS.register(name, () -> new BlockItem(block.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override
                 public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2299,7 +2306,7 @@ public class Stowcraft {
                             .noOcclusion()));
             SNOWBOUND_CHESTS.add(block);
             ITEMS.register(name, () -> new BlockItem(block.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override
                 public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2329,7 +2336,7 @@ public class Stowcraft {
                             .noOcclusion()));
             PRISMARINE_CHESTS.add(block);
             ITEMS.register(name, () -> new BlockItem(block.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override
                 public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2358,7 +2365,7 @@ public class Stowcraft {
                             .noOcclusion()));
             CORAL_CHESTS.add(block);
             ITEMS.register(name, () -> new BlockItem(block.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override
                 public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2389,7 +2396,7 @@ public class Stowcraft {
                             .noOcclusion()));
             DISPLAY_CASES.add(block);
             ITEMS.register(name, () -> new BlockItem(block.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
                         private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
@@ -2418,7 +2425,7 @@ public class Stowcraft {
     public static final RegistryObject<Item> FORTRESS_NETHER_BRICK_ITEM =
             ITEMS.register("fortress_nether_brick", () -> new BlockItem(
                     FORTRESS_NETHER_BRICK.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override public void initializeClient(
                         java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2441,7 +2448,7 @@ public class Stowcraft {
     public static final RegistryObject<Item> FORTRESS_RED_NETHER_BRICK_ITEM =
             ITEMS.register("fortress_red_nether_brick", () -> new BlockItem(
                     FORTRESS_RED_NETHER_BRICK.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override public void initializeClient(
                         java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2464,7 +2471,7 @@ public class Stowcraft {
     public static final RegistryObject<Item> FORTRESS_POLISHED_BLACKSTONE_BRICK_ITEM =
             ITEMS.register("fortress_polished_blackstone_brick", () -> new BlockItem(
                     FORTRESS_POLISHED_BLACKSTONE_BRICK.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override public void initializeClient(
                         java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2487,7 +2494,7 @@ public class Stowcraft {
     public static final RegistryObject<Item> FORTRESS_GILDED_BLACKSTONE_ITEM =
             ITEMS.register("fortress_gilded_blackstone", () -> new BlockItem(
                     FORTRESS_GILDED_BLACKSTONE.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override public void initializeClient(
                         java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
@@ -2514,7 +2521,7 @@ public class Stowcraft {
                             .noOcclusion()));
             VOID_RELIQUARYS.add(block);
             ITEMS.register(name, () -> new BlockItem(block.get(),
-                    new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)) {
+                    new Item.Properties().tab(STOWCRAFT_TAB)) {
                 @Override
                 public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
                     consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
