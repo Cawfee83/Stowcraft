@@ -11,9 +11,10 @@ import net.minecraft.resources.ResourceLocation;
 public final class VillagerChestModel {
     public static final ModelLayerLocation LAYER_LOCATION=new ModelLayerLocation(new ResourceLocation(Stowcraft.MODID,"villager_chest"),"main");
     private final ModelPart base,lid;
+    private final ModelPart nose;
     public VillagerChestModel(ModelPart root){
         base=root.getChild("base");
-        lid=root.getChild("lid");
+        lid=root.getChild("lid"); nose = lid.getChild("nose");
     }
     public static LayerDefinition createBodyLayer(){
         MeshDefinition mesh=new MeshDefinition(); PartDefinition root=mesh.getRoot();
@@ -35,12 +36,14 @@ public final class VillagerChestModel {
         PartDefinition lid=root.addOrReplaceChild("lid",CubeListBuilder.create()
             .texOffs(128,33).addBox(-12F,-9F,-24F,24F,9F,24F,new CubeDeformation(0F))
             .texOffs(0,112).addBox(-8.5F,-21F,-25F,17F,17F,16F,new CubeDeformation(0F))
-            .texOffs(80,112).addBox(-2F,-12.4F,-28F,4F,13F,4F,new CubeDeformation(0F)),PartPose.offset(0F,31F,12F));
+            ,PartPose.offset(0F,31F,12F));
+                lid.addOrReplaceChild("nose", CubeListBuilder.create().texOffs(80, 112).addBox(-2F,0F,-2F,4F,13F,4F,new CubeDeformation(0F)), PartPose.offset(0F, -12.4F, -26F));
         return LayerDefinition.create(mesh,256,256);
     }
     public void setAnimation(float open,double time){
         lid.xRot=-(1F-(float)Math.pow(1F-open,3))*(float)Math.toRadians(82);
         float strength=Math.max(0F,(open-.25F)/.75F);
+        nose.zRot=.11F*(float)Math.sin(time*.3D)*strength;
 
     }
     public void render(PoseStack pose,MultiBufferSource buffers,ResourceLocation texture,int light,int overlay){

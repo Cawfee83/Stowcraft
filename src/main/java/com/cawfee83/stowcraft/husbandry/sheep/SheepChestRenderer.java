@@ -52,7 +52,8 @@ public class SheepChestRenderer
         poseStack.scale(-1.0F, -1.0F, 1.0F);
 
         float openness = satchel.getOpenNess(partialTick);
-        model.setLidAngle(1.0F - (float)Math.pow(1.0F - openness, 3));
+        double time = satchel.getLevel() == null ? 0D : satchel.getLevel().getGameTime() + partialTick;
+        model.setAnimation(openness, time);
 
         model.render(
                 poseStack,

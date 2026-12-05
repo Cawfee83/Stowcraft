@@ -24,7 +24,8 @@ public final class AquariumChestRenderer implements BlockEntityRenderer<Aquarium
         pose.mulPose(Vector3f.YP.rotationDegrees(180F-chest.getBlockState().getValue(AquariumChestBlock.FACING).toYRot()));
         pose.scale(-1F,-1F,1F);
         model.setOpenness(chest.getOpenNess(partialTick));
-        model.renderFrame(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),light,overlay);
+        int tankLight = net.minecraft.client.renderer.LightTexture.pack(Math.max(12, net.minecraft.client.renderer.LightTexture.block(light)), net.minecraft.client.renderer.LightTexture.sky(light));
+        model.renderFrame(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),tankLight,overlay);
 
         // No entity is spawned: the vanilla model swims inside a bounded parametric path.
         // Position controls swimming phase only; the selected appearance travels with the item.
@@ -49,7 +50,7 @@ public final class AquariumChestRenderer implements BlockEntityRenderer<Aquarium
         pose.scale(scale,scale,scale);
         // Vanilla fish layer has its body centered at Y=22 model units.
         pose.translate(0,-(shape==0?22D:20D)/16D,0);
-        int fishLight=net.minecraft.client.renderer.LightTexture.pack(Math.max(9,net.minecraft.client.renderer.LightTexture.block(light)), Math.max(9,net.minecraft.client.renderer.LightTexture.sky(light)));
+        int fishLight=net.minecraft.client.renderer.LightTexture.pack(15, net.minecraft.client.renderer.LightTexture.sky(light));
         fishRenderer.render(selection,.55F*(float)Math.sin(time*.55D+phase),pose,buffer,fishLight,overlay);
         pose.popPose();
 
@@ -65,7 +66,7 @@ public final class AquariumChestRenderer implements BlockEntityRenderer<Aquarium
             pose.popPose();
         }
 
-        model.renderGlass(pose,buffer.getBuffer(AquariumGlassRenderType.glass(TEXTURE)),light,overlay);
+        model.renderGlass(pose,buffer.getBuffer(AquariumGlassRenderType.glass(TEXTURE)),tankLight,overlay);
         String label=chest.getLabel();
         if(!label.isEmpty()) {
             var font=Minecraft.getInstance().font;
