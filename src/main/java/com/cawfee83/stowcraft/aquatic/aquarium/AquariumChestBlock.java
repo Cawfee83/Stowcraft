@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class AquariumChestBlock extends StowcraftContainerBlock {
-    public AquariumChestBlock(BlockBehaviour.Properties properties) { super(properties); }
+    public AquariumChestBlock(BlockBehaviour.Properties properties) { super(properties.lightLevel(state -> 12)); }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new AquariumChestBlockEntity(pos, state);
     }

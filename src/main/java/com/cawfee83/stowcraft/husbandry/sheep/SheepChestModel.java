@@ -14,7 +14,8 @@ import net.minecraft.resources.ResourceLocation;
 public final class SheepChestModel {
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation(Stowcraft.MODID, "wool_chest"), "main");
     private final ModelPart base, lid;
-    public SheepChestModel(ModelPart root) { base = root.getChild("base"); lid = root.getChild("lid"); }
+    private final ModelPart tail;
+    public SheepChestModel(ModelPart root) { base = root.getChild("base"); lid = root.getChild("lid"); tail = base.getChild("tail"); }
     public static LayerDefinition createBodyLayer() {
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
@@ -28,7 +29,7 @@ public final class SheepChestModel {
                 .texOffs(118, 0).addBox(6.0F, -11.0F, -5.0F, 1.0F, 7.0F, 10.0F, new CubeDeformation(0.0F))
                 .texOffs(142, 0).addBox(-7.0F, -11.0F, -5.0F, 1.0F, 7.0F, 10.0F, new CubeDeformation(0.0F))
                 .texOffs(56, 128).addBox(-3.0F, -6.0F, -7.0F, 6.0F, 2.0F, 1.0F, new CubeDeformation(-0.15F))
-                .texOffs(166, 0).addBox(-1.5F, -10.0F, 5.6F, 3.0F, 3.0F, 2.0F, new CubeDeformation(0.0F))
+                
                 .texOffs(12, 19).addBox(-7.18F, -7.3F, -5.0F, 1.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
                 .texOffs(22, 19).addBox(-7.38F, -6.8F, -4.5F, 1.0F, 2.0F, 2.0F, new CubeDeformation(0.0F))
                 .texOffs(12, 19).addBox(-7.18F, -7.3F, 2.0F, 1.0F, 3.0F, 3.0F, new CubeDeformation(0.0F))
@@ -86,9 +87,14 @@ public final class SheepChestModel {
                 .texOffs(62, 19).addBox(2.5F, -3.78F, -2.6F, 2.0F, 1.0F, 2F, new CubeDeformation(0.0F))
                 .texOffs(48, 19).addBox(-5.0F, -3.42F, -3.1F, 3.0F, 1.0F, 3F, new CubeDeformation(0.0F))
                 .texOffs(62, 19).addBox(-4.5F, -3.78F, -2.6F, 2.0F, 1.0F, 2F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 13.0F, 6.0F));
+                base.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(166, 0).addBox(-1.5F,-1F,-0.4F, 3.0F, 3.0F, 2.0F, new CubeDeformation(0.0F)), PartPose.offset(0F, -9F, 6F));
         return LayerDefinition.create(meshdefinition, 256, 256);
     }
-    public void setLidAngle(float openness) { lid.xRot = -openness * (float)(Math.PI / 2); }
+    public void setAnimation(float open, double time) {
+        float openness = 1.0F - (float)Math.pow(1.0F - open, 3);
+        lid.xRot = -openness * (float)(Math.PI / 2);
+        tail.yRot=.28F*(float)Math.sin(time*.32D)*open;
+    }
     public void render(PoseStack pose, VertexConsumer consumer, int light, int overlay) {
         base.render(pose, consumer, light, overlay);
         lid.render(pose, consumer, light, overlay);
