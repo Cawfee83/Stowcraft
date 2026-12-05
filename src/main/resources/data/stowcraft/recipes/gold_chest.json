@@ -1,21 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "M M",
-    "NCN",
-    "M M"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "M": {
+    {
       "item": "minecraft:gold_nugget"
-    },
-    "N": {
-      "item": "minecraft:iron_nugget"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:gold_chest",
     "count": 1

@@ -1,21 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    " E ",
-    "FCF",
-    " E "
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "E": {
-      "item": "minecraft:egg"
-    },
-    "F": {
+    {
       "item": "minecraft:feather"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:chicken_chest",
     "count": 1

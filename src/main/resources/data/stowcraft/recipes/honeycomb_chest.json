@@ -1,24 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    " Y ",
-    "PCP",
-    " H "
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "Y": {
-      "item": "minecraft:yellow_wool"
-    },
-    "P": {
-      "item": "minecraft:oak_planks"
-    },
-    "H": {
+    {
       "item": "minecraft:honeycomb"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:honeycomb_chest",
     "count": 1

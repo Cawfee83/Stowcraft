@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "W": {
+    {
       "item": "minecraft:green_wool"
     },
-    "A": {
-      "item": "minecraft:kelp"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "B": {
+    {
       "item": "minecraft:seagrass"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:turtle_chest",
     "count": 1

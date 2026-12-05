@@ -1,21 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "MGM",
-    "GCG",
-    "MGM"
-  ],
-  "key": {
-    "M": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:chest"
+    },
+    {
       "item": "minecraft:quartz"
     },
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "C": {
-      "item": "minecraft:chest"
+    {
+      "item": "minecraft:glass"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:quartz_display_case",
     "count": 1

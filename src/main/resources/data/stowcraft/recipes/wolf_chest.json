@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WBW",
-    "LCL",
-    "WRW"
-  ],
-  "key": {
-    "W": {
-      "item": "minecraft:white_wool"
-    },
-    "B": {
-      "item": "minecraft:bone"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "R": {
-      "item": "minecraft:red_dye"
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:white_wool"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:wolf_chest",
     "count": 1

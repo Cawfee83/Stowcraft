@@ -1,21 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SSS",
-    "NCN",
-    "SSS"
-  ],
-  "key": {
-    "S": {
-      "item": "minecraft:polished_blackstone_bricks"
-    },
-    "N": {
-      "item": "minecraft:iron_nugget"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
+    },
+    {
+      "item": "minecraft:blackstone"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:blackstone_coffer",
     "count": 1

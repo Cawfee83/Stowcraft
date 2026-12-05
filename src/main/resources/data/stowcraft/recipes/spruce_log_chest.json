@@ -1,24 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "PLP",
-    "NCN",
-    "PLP"
-  ],
-  "key": {
-    "P": {
-      "item": "minecraft:spruce_planks"
-    },
-    "L": {
-      "item": "minecraft:spruce_log"
-    },
-    "N": {
-      "item": "minecraft:iron_nugget"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
+    },
+    {
+      "item": "minecraft:spruce_log"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:spruce_log_chest",
     "count": 1

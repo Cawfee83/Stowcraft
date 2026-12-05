@@ -1,24 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WBW",
-    "LCL",
-    "WBW"
-  ],
-  "key": {
-    "W": {
-      "item": "minecraft:white_wool"
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:chest"
     },
-    "B": {
+    {
       "item": "minecraft:bamboo"
     },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
-      "item": "minecraft:chest"
+    {
+      "item": "minecraft:white_wool"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:panda_chest",
     "count": 1

@@ -1,24 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WAW",
-    " C ",
-    " B "
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "W": {
-      "item": "minecraft:blackstone"
-    },
-    "A": {
+    {
       "item": "minecraft:magma_cream"
-    },
-    "B": {
-      "item": "minecraft:orange_dye"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:magma_cube_chest",
     "count": 1

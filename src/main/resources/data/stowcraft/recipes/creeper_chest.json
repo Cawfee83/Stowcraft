@@ -1,27 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
-  ],
-  "key": {
-    "W": {
-      "item": "minecraft:green_wool"
-    },
-    "A": {
-      "item": "minecraft:gunpowder"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "B": {
-      "item": "minecraft:lime_wool"
+    {
+      "item": "minecraft:gunpowder"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:creeper_chest",
     "count": 1

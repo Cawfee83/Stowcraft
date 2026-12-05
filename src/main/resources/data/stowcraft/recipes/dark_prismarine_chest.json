@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SDS",
-    "KCK",
-    "SNS"
-  ],
-  "key": {
-    "S": {
-      "item": "minecraft:stone_bricks"
-    },
-    "D": {
-      "item": "minecraft:black_dye"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "K": {
-      "item": "minecraft:kelp"
+    {
+      "item": "minecraft:prismarine"
     },
-    "N": {
-      "item": "minecraft:gold_nugget"
+    {
+      "item": "minecraft:black_dye"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:dark_prismarine_chest",
     "count": 1

@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "GFG",
-    "GCG",
-    "KSK"
-  ],
-  "key": {
-    "G": {
-      "item": "minecraft:glass_pane"
-    },
-    "F": {
-      "item": "minecraft:tropical_fish_bucket"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "K": {
-      "item": "minecraft:kelp"
+    {
+      "item": "minecraft:glass"
     },
-    "S": {
-      "item": "minecraft:sand"
+    {
+      "item": "minecraft:tropical_fish"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:aquarium_chest",
     "count": 1

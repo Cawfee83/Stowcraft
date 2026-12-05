@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WFW",
-    "LCL",
-    "WRW"
-  ],
-  "key": {
-    "W": {
-      "item": "minecraft:white_wool"
-    },
-    "F": {
-      "item": "minecraft:cod"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "R": {
-      "item": "minecraft:red_dye"
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:cod"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:cat_chest",
     "count": 1

@@ -1,21 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "M M",
-    "NCN",
-    "M M"
-  ],
-  "key": {
-    "M": {
-      "item": "minecraft:copper_ingot"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "N": {
-      "item": "minecraft:iron_nugget"
+    {
+      "item": "minecraft:copper_ingot"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:copper_chest",
     "count": 1

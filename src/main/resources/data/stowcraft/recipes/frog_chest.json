@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WSW",
-    "LCL",
-    "WPW"
-  ],
-  "key": {
-    "W": {
-      "item": "minecraft:white_wool"
-    },
-    "S": {
-      "item": "minecraft:slime_ball"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "P": {
-      "item": "minecraft:lily_pad"
+    {
+      "item": "minecraft:green_dye"
+    },
+    {
+      "item": "minecraft:slime_ball"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:frog_chest",
     "count": 1

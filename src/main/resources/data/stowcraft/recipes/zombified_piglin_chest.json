@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
-  ],
-  "key": {
-    "W": {
-      "item": "minecraft:pink_wool"
-    },
-    "A": {
-      "item": "minecraft:gold_nugget"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "B": {
+    {
       "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "minecraft:gold_nugget"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:zombified_piglin_chest",
     "count": 1

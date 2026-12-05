@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "GSG",
-    "LCL",
-    "GHG"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "G": {
+    {
       "item": "minecraft:gray_wool"
     },
-    "S": {
-      "item": "minecraft:string"
-    },
-    "L": {
+    {
       "item": "minecraft:leather"
-    },
-    "H": {
-      "item": "minecraft:wheat"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:donkey_chest",
     "count": 1

@@ -1,27 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "BRB",
-    "ICI",
-    " N "
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "B": {
-      "item": "minecraft:nether_bricks"
-    },
-    "R": {
-      "item": "minecraft:red_dye"
-    },
-    "I": {
-      "item": "minecraft:iron_bars"
-    },
-    "N": {
-      "item": "minecraft:netherrack"
+    {
+      "item": "minecraft:red_nether_bricks"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:fortress_red_nether_brick",
     "count": 1

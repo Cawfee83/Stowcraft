@@ -1,27 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "IPI",
-    "NCN",
-    " R "
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "P": {
+    {
       "item": "minecraft:piston"
-    },
-    "N": {
-      "item": "minecraft:iron_nugget"
-    },
-    "R": {
-      "item": "minecraft:redstone"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:piston_vault_chest",
     "count": 1

@@ -1,24 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "IRI",
-    " C ",
-    " T "
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "I": {
+    {
       "item": "minecraft:iron_ingot"
     },
-    "R": {
-      "item": "minecraft:red_dye"
-    },
-    "T": {
-      "item": "minecraft:tripwire_hook"
+    {
+      "item": "minecraft:stick"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:toolbox_chest",
     "count": 1

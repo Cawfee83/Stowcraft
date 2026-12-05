@@ -1,24 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "DPD",
-    " C ",
-    "DOD"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "D": {
-      "item": "minecraft:cobbled_deepslate"
+    {
+      "item": "minecraft:obsidian"
     },
-    "P": {
+    {
       "item": "minecraft:purple_dye"
-    },
-    "O": {
-      "item": "minecraft:coal"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:crying_obsidian_reliquary",
     "count": 1

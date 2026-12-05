@@ -1,24 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SES",
-    "MCM",
-    "SES"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "S": {
-      "item": "minecraft:sandstone"
-    },
-    "E": {
-      "item": "minecraft:purple_dye"
-    },
-    "M": {
-      "item": "minecraft:magenta_dye"
+    {
+      "item": "minecraft:purpur_block"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:purpur_reliquary",
     "count": 1

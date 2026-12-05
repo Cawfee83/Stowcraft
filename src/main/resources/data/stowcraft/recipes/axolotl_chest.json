@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WFW",
-    "LCL",
-    "WAW"
-  ],
-  "key": {
-    "W": {
-      "item": "minecraft:white_wool"
-    },
-    "F": {
-      "item": "minecraft:tropical_fish"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "A": {
-      "item": "minecraft:clay_ball"
+    {
+      "item": "minecraft:pink_dye"
+    },
+    {
+      "item": "minecraft:water_bucket"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:axolotl_chest",
     "count": 1

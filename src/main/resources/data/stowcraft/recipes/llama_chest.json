@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "W": {
+    {
       "item": "minecraft:white_wool"
     },
-    "A": {
-      "item": "minecraft:cyan_carpet"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "B": {
-      "item": "minecraft:wheat"
+    {
+      "item": "minecraft:hay_block"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:llama_chest",
     "count": 1

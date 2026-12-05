@@ -1,24 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "BNB",
-    "ICI",
-    " N "
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "B": {
+    {
       "item": "minecraft:nether_bricks"
     },
-    "N": {
-      "item": "minecraft:netherrack"
-    },
-    "I": {
+    {
       "item": "minecraft:iron_bars"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:fortress_nether_brick",
     "count": 1
