@@ -1,27 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
-  ],
-  "key": {
-    "W": {
-      "item": "minecraft:black_wool"
-    },
-    "A": {
-      "item": "minecraft:spider_eye"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "B": {
-      "item": "minecraft:string"
+    {
+      "item": "minecraft:spider_eye"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:spider_chest",
     "count": 1

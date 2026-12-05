@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WBW",
-    "LCL",
-    "WOW"
-  ],
-  "key": {
-    "W": {
-      "item": "minecraft:white_wool"
-    },
-    "B": {
-      "item": "minecraft:sweet_berries"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "O": {
-      "item": "minecraft:orange_dye"
+    {
+      "item": "minecraft:orange_wool"
+    },
+    {
+      "item": "minecraft:sweet_berries"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:fox_chest",
     "count": 1

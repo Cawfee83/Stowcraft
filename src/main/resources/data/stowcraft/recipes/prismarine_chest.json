@@ -1,24 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SDS",
-    "KCK",
-    "SDS"
-  ],
-  "key": {
-    "S": {
-      "item": "minecraft:stone_bricks"
-    },
-    "D": {
-      "item": "minecraft:cyan_dye"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "K": {
-      "item": "minecraft:kelp"
+    {
+      "item": "minecraft:prismarine"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:prismarine_chest",
     "count": 1

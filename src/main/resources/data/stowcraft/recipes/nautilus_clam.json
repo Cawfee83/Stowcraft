@@ -1,24 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SBS",
-    "CKC",
-    "SBS"
-  ],
-  "key": {
-    "S": {
-      "item": "minecraft:sand"
-    },
-    "B": {
-      "item": "minecraft:bone_meal"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "K": {
-      "item": "minecraft:kelp"
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:sand"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:nautilus_clam",
     "count": 1

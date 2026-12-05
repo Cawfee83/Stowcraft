@@ -1,30 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SGS",
-    "KCK",
-    "ILI"
-  ],
-  "key": {
-    "S": {
-      "item": "minecraft:stone_bricks"
-    },
-    "G": {
-      "item": "minecraft:glow_ink_sac"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "K": {
-      "item": "minecraft:kelp"
+    {
+      "item": "minecraft:prismarine_shard"
     },
-    "I": {
-      "item": "minecraft:glass_pane"
-    },
-    "L": {
+    {
       "item": "minecraft:glowstone_dust"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:sea_lantern_chest",
     "count": 1

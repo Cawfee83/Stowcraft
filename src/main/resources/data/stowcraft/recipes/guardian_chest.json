@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SDS",
-    "KCK",
-    " O "
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "S": {
-      "item": "minecraft:stone_bricks"
+    {
+      "item": "minecraft:prismarine_shard"
     },
-    "D": {
-      "item": "minecraft:cyan_dye"
-    },
-    "K": {
-      "item": "minecraft:kelp"
-    },
-    "O": {
+    {
       "item": "minecraft:orange_dye"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:guardian_chest",
     "count": 1

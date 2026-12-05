@@ -1,21 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "MGM",
-    "GCG",
-    "MGM"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "M": {
-      "item": "minecraft:iron_nugget"
+    {
+      "item": "minecraft:iron_ingot"
     },
-    "G": {
-      "item": "minecraft:glass_pane"
+    {
+      "item": "minecraft:glass"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:iron_display_case",
     "count": 1

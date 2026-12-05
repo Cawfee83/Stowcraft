@@ -1,24 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "PLP",
-    "NCN",
-    "PLP"
-  ],
-  "key": {
-    "P": {
-      "item": "minecraft:dark_oak_planks"
-    },
-    "L": {
-      "item": "minecraft:dark_oak_log"
-    },
-    "N": {
-      "item": "minecraft:iron_nugget"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
+    },
+    {
+      "item": "minecraft:dark_oak_log"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:dark_oak_log_chest",
     "count": 1

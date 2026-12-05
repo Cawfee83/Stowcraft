@@ -1,22 +1,15 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "M M",
-    "NCN",
-    "M M"
-  ],
-  "key": {
-    "M": {
-      "item": "minecraft:lapis_lazuli"
-    },
-    "N": {
-      "item": "minecraft:iron_nugget"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
     }
-  },
+  ],
   "result": {
-    "item": "stowcraft:lapis_chest"
+    "item": "stowcraft:lapis_chest",
+    "count": 1
   }
 }

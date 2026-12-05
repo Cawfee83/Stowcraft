@@ -1,24 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SQS",
-    "NCN",
-    "SQS"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "S": {
-      "item": "minecraft:stone_bricks"
-    },
-    "Q": {
+    {
       "item": "minecraft:quartz"
-    },
-    "N": {
-      "item": "minecraft:iron_nugget"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:quartz_coffer",
     "count": 1

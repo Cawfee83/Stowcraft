@@ -1,24 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    " Y ",
-    "PCP",
-    " B "
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "Y": {
-      "item": "minecraft:yellow_wool"
-    },
-    "P": {
-      "item": "minecraft:oak_planks"
-    },
-    "B": {
+    {
       "item": "minecraft:honey_bottle"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:honey_chest",
     "count": 1

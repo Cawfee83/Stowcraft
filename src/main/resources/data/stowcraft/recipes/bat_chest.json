@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
-  ],
-  "key": {
-    "W": {
-      "item": "minecraft:brown_wool"
-    },
-    "A": {
-      "item": "minecraft:leather"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "B": {
-      "item": "minecraft:spider_eye"
+    {
+      "item": "minecraft:brown_wool"
+    },
+    {
+      "item": "minecraft:leather"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:bat_chest",
     "count": 1

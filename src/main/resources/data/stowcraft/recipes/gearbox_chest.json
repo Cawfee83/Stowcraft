@@ -1,24 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    " I ",
-    "UCU",
-    " R "
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "I": {
-      "item": "minecraft:iron_ingot"
+    {
+      "item": "minecraft:iron_nugget"
     },
-    "U": {
-      "item": "minecraft:copper_ingot"
-    },
-    "R": {
+    {
       "item": "minecraft:redstone"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:gearbox_chest",
     "count": 1

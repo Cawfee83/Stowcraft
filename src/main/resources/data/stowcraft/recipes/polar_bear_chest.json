@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WFW",
-    "LCL",
-    "WSW"
-  ],
-  "key": {
-    "W": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:chest"
+    },
+    {
       "item": "minecraft:white_wool"
     },
-    "F": {
-      "item": "minecraft:salmon"
-    },
-    "S": {
+    {
       "item": "minecraft:snowball"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
-      "item": "minecraft:chest"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:polar_bear_chest",
     "count": 1

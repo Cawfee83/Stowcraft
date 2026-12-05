@@ -1,24 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "PLP",
-    "NCN",
-    "PLP"
-  ],
-  "key": {
-    "P": {
-      "item": "minecraft:birch_planks"
-    },
-    "L": {
-      "item": "minecraft:birch_log"
-    },
-    "N": {
-      "item": "minecraft:iron_nugget"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
+    },
+    {
+      "item": "minecraft:birch_log"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:birch_log_chest",
     "count": 1

@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
-  ],
-  "key": {
-    "W": {
-      "item": "minecraft:blue_wool"
-    },
-    "A": {
-      "item": "minecraft:phantom_membrane"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "B": {
-      "item": "minecraft:bone"
+    {
+      "item": "minecraft:blue_dye"
+    },
+    {
+      "item": "minecraft:feather"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:phantom_chest",
     "count": 1

@@ -1,24 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WBW",
-    " C ",
-    " A "
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "W": {
-      "item": "minecraft:white_wool"
-    },
-    "B": {
+    {
       "item": "minecraft:bone"
-    },
-    "A": {
-      "item": "minecraft:arrow"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:skeleton_chest",
     "count": 1

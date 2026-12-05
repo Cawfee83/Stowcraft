@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SDS",
-    "KCK",
-    "PDP"
-  ],
-  "key": {
-    "S": {
-      "item": "minecraft:sand"
-    },
-    "D": {
-      "item": "minecraft:gray_dye"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "K": {
-      "item": "minecraft:kelp"
+    {
+      "item": "minecraft:gray_dye"
     },
-    "P": {
-      "item": "minecraft:sea_pickle"
+    {
+      "item": "minecraft:sand"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:dead_coral_chest",
     "count": 1

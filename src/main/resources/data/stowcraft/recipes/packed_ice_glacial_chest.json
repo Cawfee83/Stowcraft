@@ -1,21 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "GSG",
-    " C ",
-    "GSG"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "G": {
-      "item": "minecraft:glass_pane"
+    {
+      "item": "minecraft:light_blue_dye"
     },
-    "S": {
-      "item": "minecraft:snow_block"
+    {
+      "item": "minecraft:snowball"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:packed_ice_glacial_chest",
     "count": 1

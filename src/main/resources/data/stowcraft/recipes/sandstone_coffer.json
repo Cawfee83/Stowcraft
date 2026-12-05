@@ -1,21 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "SSS",
-    "NCN",
-    "SSS"
-  ],
-  "key": {
-    "S": {
-      "item": "minecraft:cut_sandstone"
-    },
-    "N": {
-      "item": "minecraft:iron_nugget"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
+    },
+    {
+      "item": "minecraft:sandstone"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:sandstone_coffer",
     "count": 1

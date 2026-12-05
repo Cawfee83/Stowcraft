@@ -1,24 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "BBB",
-    " C ",
-    "NSN"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "B": {
-      "item": "minecraft:black_wool"
-    },
-    "N": {
+    {
       "item": "minecraft:bone"
     },
-    "S": {
-      "item": "minecraft:charcoal"
+    {
+      "item": "minecraft:black_dye"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:wither_chest",
     "count": 1

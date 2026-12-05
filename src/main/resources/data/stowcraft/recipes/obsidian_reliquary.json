@@ -1,24 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "DBD",
-    " C ",
-    "DOD"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "D": {
-      "item": "minecraft:cobbled_deepslate"
-    },
-    "B": {
-      "item": "minecraft:black_dye"
-    },
-    "O": {
-      "item": "minecraft:coal"
+    {
+      "item": "minecraft:obsidian"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:obsidian_reliquary",
     "count": 1

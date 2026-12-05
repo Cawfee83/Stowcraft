@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "W": {
-      "item": "minecraft:light_blue_wool"
+    {
+      "item": "minecraft:light_gray_dye"
     },
-    "A": {
+    {
       "item": "minecraft:iron_nugget"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "B": {
-      "item": "minecraft:feather"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:vex_chest",
     "count": 1

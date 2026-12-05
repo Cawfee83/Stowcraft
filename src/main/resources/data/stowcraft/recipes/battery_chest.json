@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "IRI",
-    " C ",
-    "NUN"
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "R": {
+    {
       "item": "minecraft:redstone"
     },
-    "N": {
-      "item": "minecraft:iron_nugget"
-    },
-    "U": {
+    {
       "item": "minecraft:copper_ingot"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:battery_chest",
     "count": 1

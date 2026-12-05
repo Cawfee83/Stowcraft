@@ -1,27 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WAW",
-    "LCL",
-    "WBW"
-  ],
-  "key": {
-    "W": {
-      "item": "minecraft:cyan_wool"
-    },
-    "A": {
-      "item": "minecraft:rotten_flesh"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "B": {
-      "item": "minecraft:green_wool"
+    {
+      "item": "minecraft:rotten_flesh"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:zombie_chest",
     "count": 1

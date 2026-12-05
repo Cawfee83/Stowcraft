@@ -1,21 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "WAW",
-    " C ",
-    " W "
-  ],
-  "key": {
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
     },
-    "W": {
-      "item": "minecraft:lime_wool"
-    },
-    "A": {
+    {
       "item": "minecraft:slime_ball"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:slime_chest",
     "count": 1

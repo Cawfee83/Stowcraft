@@ -1,24 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "PLP",
-    "NCN",
-    "PLP"
-  ],
-  "key": {
-    "P": {
-      "item": "minecraft:jungle_planks"
-    },
-    "L": {
-      "item": "minecraft:jungle_log"
-    },
-    "N": {
-      "item": "minecraft:iron_nugget"
-    },
-    "C": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
       "item": "minecraft:chest"
+    },
+    {
+      "item": "minecraft:jungle_log"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:jungle_log_chest",
     "count": 1

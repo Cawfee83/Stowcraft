@@ -1,27 +1,16 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "YHY",
-    "LCL",
-    "YFY"
-  ],
-  "key": {
-    "Y": {
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:chest"
+    },
+    {
       "item": "minecraft:yellow_wool"
     },
-    "H": {
+    {
       "item": "minecraft:honeycomb"
-    },
-    "F": {
-      "tag": "minecraft:flowers"
-    },
-    "L": {
-      "item": "minecraft:leather"
-    },
-    "C": {
-      "item": "minecraft:chest"
     }
-  },
+  ],
   "result": {
     "item": "stowcraft:bee_chest",
     "count": 1
