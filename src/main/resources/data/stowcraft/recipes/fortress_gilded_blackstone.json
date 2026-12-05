@@ -5,10 +5,10 @@
       "item": "minecraft:chest"
     },
     {
-      "item": "minecraft:blackstone"
+      "item": "minecraft:gilded_blackstone"
     },
     {
-      "item": "minecraft:gold_nugget"
+      "item": "minecraft:iron_bars"
     }
   ],
   "result": {
